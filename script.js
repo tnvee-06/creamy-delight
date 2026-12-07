@@ -1,7 +1,7 @@
 /* =========================================================
    CREAMY DELIGHT — script.js
    Small, commented JavaScript for:
-   1. loader + intro (plays once per visit, can be skipped)
+   1. opening film lives in assets/js/intro.js
    2. live "open now" status + countdown
    3. menu (from the owner's official menu), search, tabs
    4. WhatsApp order basket
@@ -20,34 +20,6 @@ const $ = s => document.querySelector(s);
 function waLink(text){ return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`; }
 function rupees(n){ return '₹' + n.toLocaleString('en-IN'); }
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),1800); }
-
-/* =========================================================
-   1. LOADER + INTRO
-   ========================================================= */
-window.addEventListener('load', () => {
-  setTimeout(() => $('#loader').classList.add('gone'), 900);
-  let seen = false;
-  try { seen = sessionStorage.getItem('cdIntroSeen') === '1'; } catch(e){}
-  if (seen || reduceMotion) endIntro(); else setTimeout(playIntro, 1100);
-});
-
-let introTimers = [];
-function playIntro(){
-  const intro = $('#intro');
-  document.body.classList.add('intro-on');
-  intro.className = '';
-  // each step adds a class; the CSS does the animation
-  const steps = [['s1',200],['s2',1300],['s3',2400],['s4',3600],['s5',6100],['s6',7000]];
-  steps.forEach(([cls,t]) => introTimers.push(setTimeout(() => intro.classList.add(cls), t)));
-  introTimers.push(setTimeout(endIntro, 8800));
-}
-function endIntro(){
-  introTimers.forEach(clearTimeout); introTimers = [];
-  document.body.classList.remove('intro-on');
-  try { sessionStorage.setItem('cdIntroSeen','1'); } catch(e){}
-}
-$('#skipIntro').addEventListener('click', endIntro);
-$('#replayIntro').addEventListener('click', () => { window.scrollTo(0,0); playIntro(); });
 
 /* =========================================================
    2. LIVE OPEN / CLOSED STATUS (Indian time)

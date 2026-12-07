@@ -1,0 +1,122 @@
+/* =========================================================
+   CREAMY DELIGHT — Opening experience (intro.css)
+   Self-contained: only styles #cdIntro and its loader.
+   Acts (classes added by intro.js on #cdIntro):
+     is-loading → act-cake → act-breath → act-dive → act-world → act-logo → act-text → act-cta → is-leaving
+   ========================================================= */
+:root{
+  --cd-sky:#A9D6F0; --cd-sky-l:#BFE2F5; --cd-navy:#13294B; --cd-navy-d:#0B1A33;
+  --cd-rose:#F4AEB6; --cd-mauve:#D5A6CB; --cd-ger:#F3A0B1; --cd-garnet:#DDA0A8;
+  --cd-head:"Bodoni Moda", Georgia, serif; --cd-sub:"Yeseva One", Georgia, serif; --cd-body:"Instrument Serif", Georgia, serif;
+  --cd-ease:cubic-bezier(.65,0,.35,1);
+}
+/* The intro only exists when intro.js says so — if the script fails, the homepage is simply there. */
+#cdIntro{display:none}
+html.cd-intro body{overflow:hidden}
+html.cd-intro #cdIntro{display:block}
+#cdIntro{position:fixed;inset:0;z-index:1000;overflow:hidden;color:#fff;font-family:var(--cd-body);
+  background:#050608}
+#cdIntro *{box-sizing:border-box}
+#cdIntro img{max-width:none}
+
+/* ---------- Skip (always visible, easy to tap) ---------- */
+.cd-skip{position:absolute;top:max(16px, env(safe-area-inset-top));right:16px;z-index:50;min-height:44px;padding:0 20px;border:0;border-radius:99px;
+  background:rgba(255,255,255,.92);color:var(--cd-navy);font:16px var(--cd-sub);cursor:pointer;box-shadow:0 6px 18px rgba(11,26,51,.25)}
+.cd-skip:focus-visible,.cd-cta:focus-visible{outline:3px solid var(--cd-ger);outline-offset:3px}
+
+/* ---------- 0. Tiny loader: a little cake assembles ---------- */
+.cd-loader{position:absolute;inset:0;z-index:40;display:grid;place-items:center;align-content:center;gap:14px;background:#F4FAFE;color:var(--cd-navy);transition:opacity .45s}
+.cd-loader p{font:20px var(--cd-body);font-style:italic}
+.cd-mini{width:84px;height:84px;position:relative}
+.cd-mini i{position:absolute;left:50%;border-radius:6px;transform:translateX(-50%);opacity:0;animation:cd-stack 1.6s var(--cd-ease) infinite}
+.cd-mini .l1{bottom:4px;width:76px;height:22px;background:var(--cd-sky);animation-delay:0s}
+.cd-mini .l2{bottom:26px;width:62px;height:20px;background:#fff;animation-delay:.18s}
+.cd-mini .l3{bottom:46px;width:48px;height:18px;background:var(--cd-rose);animation-delay:.36s}
+.cd-mini .c{bottom:64px;width:6px;height:16px;background:var(--cd-navy);border-radius:3px;animation-delay:.54s}
+.cd-mini .f{bottom:80px;width:8px;height:11px;background:#FFB347;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation-delay:.7s}
+@keyframes cd-stack{0%{opacity:0;transform:translate(-50%,-26px)}18%,78%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}
+#cdIntro.is-go .cd-loader{opacity:0;pointer-events:none}
+
+/* ---------- 1. Real footage: one candle in the dark ----------
+   --fx/--fy = where the flame is on screen (set by intro.js from the video's geometry), --fw = flame size */
+.cd-cam{position:absolute;inset:0;opacity:0;transform-origin:var(--fx,50%) var(--fy,30%);will-change:transform}
+.cd-candle{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:filter 1s ease}
+.cd-cam::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(75% 60% at var(--fx,50%) var(--fy,30%), transparent 40%, rgba(5,6,8,.65) 100%)}
+#cdIntro.act-cake .cd-cam{opacity:1;transform:scale(1.25);transition:opacity 1.1s ease, transform 3.4s cubic-bezier(.3,0,.35,1)}
+#cdIntro.act-breath .cd-cam{transform:scale(1.55);transition:transform 1.8s var(--cd-ease)}
+/* the flame goes out: its light leaves the cupcake, the flame is snuffed */
+.cd-snuff{position:absolute;left:var(--fx);top:var(--fy);width:var(--fw,60px);height:calc(var(--fw,60px)*1.7);translate:-50% -58%;border-radius:50%;
+  background:radial-gradient(closest-side,#050608 58%,rgba(5,6,8,0));opacity:0;transition:opacity .5s ease}
+#cdIntro.act-out .cd-snuff{opacity:1}
+#cdIntro.act-out .cd-candle{filter:brightness(.3) saturate(.7)}
+.cd-line{position:absolute;bottom:9%;left:0;right:0;z-index:4;text-align:center;font:italic clamp(22px,5.5vw,34px) var(--cd-body);color:#F7E9EC;opacity:0;transition:opacity .9s}
+#cdIntro.act-cake .cd-line{opacity:1}
+#cdIntro.act-out .cd-line{opacity:0;transition-duration:.4s}
+
+/* the breath: soft wind from off-screen left, ending at the flame (no person shown) */
+.cd-breath{position:absolute;left:0;top:var(--fy,30%);width:calc(var(--fx,50%) + 10px);height:110px;translate:0 -50%;opacity:0;pointer-events:none;z-index:3}
+.cd-breath path{fill:none;stroke:rgba(235,246,252,.9);stroke-width:4;stroke-linecap:round;stroke-dasharray:130 500;stroke-dashoffset:130;filter:blur(.5px)}
+#cdIntro.act-breath .cd-breath{opacity:1}
+#cdIntro.act-breath .cd-breath path{animation:cd-blow 1.1s ease-out forwards}
+#cdIntro.act-breath .cd-breath path:nth-child(2){animation-delay:.12s}
+#cdIntro.act-breath .cd-breath path:nth-child(3){animation-delay:.24s}
+@keyframes cd-blow{0%{opacity:0}15%{opacity:1}100%{stroke-dashoffset:-470;opacity:0}}
+/* smoke rising from the wick */
+.cd-smoke{position:absolute;left:var(--fx);top:calc(var(--fy) + var(--fw,60px)*.5);width:calc(var(--fw,60px)*1.6);height:calc(var(--fw,60px)*4.4);translate:-50% -100%;z-index:3;overflow:visible;pointer-events:none}
+.cd-smoke path{fill:none;stroke:rgba(215,224,236,.8);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:180;stroke-dashoffset:180;opacity:0;filter:blur(.6px)}
+#cdIntro.act-out .cd-smoke path{animation:cd-smoke 2s ease-out .15s forwards}
+#cdIntro.act-out .cd-smoke path:nth-child(2){animation-delay:.35s}
+@keyframes cd-smoke{0%{opacity:.95;stroke-dashoffset:180}70%{opacity:.6}100%{opacity:0;stroke-dashoffset:0;transform:translateY(-18px)}}
+
+/* ---------- 2. Through the flame ----------
+   the camera dives into the smoke at the wick; the light (real sparkler footage, blended as pure light)
+   blooms from that point and the Creamy Delight world opens out of it */
+#cdIntro.act-dive .cd-cam{transform:scale(7);opacity:0;transition:transform 1.2s cubic-bezier(.55,0,.85,.35), opacity .5s ease .7s}
+#cdIntro.act-dive .cd-smoke{opacity:0;transition:opacity .6s ease .3s}
+.cd-sparks{position:absolute;left:var(--fx);top:var(--fy);width:min(92vmin,560px);aspect-ratio:1;translate:-50% -50%;z-index:8;pointer-events:none;
+  object-fit:cover;mix-blend-mode:screen;border-radius:50%;opacity:0;transform:scale(.15);
+  -webkit-mask:radial-gradient(closest-side,#000 55%,transparent);mask:radial-gradient(closest-side,#000 55%,transparent)}
+#cdIntro.act-dive .cd-sparks{opacity:1;transform:scale(1.5);transition:opacity .4s ease, transform 1.3s cubic-bezier(.3,0,.3,1)}
+#cdIntro.act-world .cd-sparks{opacity:0;transform:scale(3.2);transition:opacity 1s ease .2s, transform 1.3s ease}
+.cd-world{position:absolute;inset:0;z-index:5;
+  background:radial-gradient(circle at var(--fx,50%) var(--fy,40%), #FFFFFF 0%, #FFF7EC 18%, #E3F2FB 45%, #BFE2F5 75%, #A9D6F0 100%);
+  clip-path:circle(0 at var(--fx,50%) var(--fy,40%));opacity:0}
+#cdIntro.act-dive .cd-world{opacity:1;clip-path:circle(150vmax at var(--fx,50%) var(--fy,40%));transition:clip-path 1.4s cubic-bezier(.7,0,.3,1) .5s, opacity .2s ease .45s}
+
+/* ---------- 3. Logo reveal ---------- */
+.cd-hello{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.2svh,18px);
+  padding:70px 24px 40px;text-align:center;color:var(--cd-navy);opacity:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 38%, #FFFFFF 0%, #E3F2FB 40%, #BFE2F5 72%, #A9D6F0 100%)}
+#cdIntro.act-logo .cd-hello{opacity:1;pointer-events:auto;transition:opacity .8s ease}
+.cd-logo-wrap{position:relative;width:min(54vw,240px,30svh);aspect-ratio:1;display:grid;place-items:center;margin:0 0 clamp(18px,4svh,34px)}
+#cdIntro.act-logo .cd-logo{position:relative;width:100%;height:auto;aspect-ratio:1;opacity:0;transform:scale(.72);filter:blur(10px) drop-shadow(0 16px 24px rgba(19,41,75,.22))}
+#cdIntro.act-logo .cd-logo{opacity:1;transform:scale(1);filter:blur(0) drop-shadow(0 16px 24px rgba(19,41,75,.22));transition:opacity .9s ease .3s, transform 1.1s cubic-bezier(.2,1.25,.4,1) .3s, filter 1s ease .3s}
+.cd-gelato{width:clamp(38px,9vw,52px);height:auto;margin-bottom:-4px;opacity:0;transform:translateY(10px)}
+#cdIntro.act-text .cd-gelato{opacity:1;transform:none;transition:all .8s var(--cd-ease)}
+#cdIntro.is-static .cd-gelato{opacity:1;transform:none}
+.cd-welcome{font:800 clamp(30px,7.6vw,58px)/1.02 var(--cd-head);letter-spacing:-.01em;max-width:12em}
+.cd-tag{font:clamp(20px,4.8vw,28px) var(--cd-sub)}
+.cd-greet{font:italic clamp(18px,4.6vw,22px) var(--cd-body);opacity:.85}
+.cd-welcome,.cd-tag,.cd-greet,.cd-cta{opacity:0;transform:translateY(14px)}
+#cdIntro.act-text .cd-welcome{opacity:1;transform:none;transition:all .8s var(--cd-ease)}
+#cdIntro.act-text .cd-tag{opacity:1;transform:none;transition:all .8s var(--cd-ease) .2s}
+#cdIntro.act-text .cd-greet{opacity:.85;transform:none;transition:all .8s var(--cd-ease) .4s}
+.cd-cta{margin-top:6px;min-height:52px;padding:0 30px;border:0;border-radius:99px;background:var(--cd-navy);color:#fff;font:19px var(--cd-sub);cursor:pointer;
+  box-shadow:0 14px 28px -10px rgba(19,41,75,.55)}
+.cd-cta span{display:inline-block;transition:transform .3s}
+.cd-cta:hover span{transform:translateX(5px)}
+#cdIntro.act-cta .cd-cta{opacity:1;transform:none;transition:all .7s var(--cd-ease)}
+
+/* ---------- 4. Leaving: the welcome lifts away to show the homepage ---------- */
+#cdIntro.is-leaving{opacity:0;transform:scale(1.04);transition:opacity .7s ease, transform .7s ease;pointer-events:none}
+
+/* ---------- Reduced motion: a calm, still welcome ---------- */
+#cdIntro.is-static .cd-cam,#cdIntro.is-static .cd-world,#cdIntro.is-static .cd-line,#cdIntro.is-static .cd-sparks,#cdIntro.is-static .cd-smoke,#cdIntro.is-static .cd-breath{display:none}
+#cdIntro.is-static *,#cdIntro.is-static{animation:none!important;transition:opacity .3s ease!important}
+#cdIntro.is-static .cd-logo{filter:drop-shadow(0 16px 24px rgba(19,41,75,.22))}
+#cdIntro.is-static .cd-welcome,#cdIntro.is-static .cd-tag,#cdIntro.is-static .cd-cta,#cdIntro.is-static .cd-logo{transform:none}
+@media (prefers-reduced-motion:reduce){#cdIntro *{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+/* ---------- Short phones ---------- */
+@media (max-height:620px){.cd-line{bottom:5%}.cd-hello{padding-top:64px}}
