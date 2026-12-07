@@ -101,22 +101,27 @@ html.cd-intro #cdIntro{display:block}
 .cd-hello > *:not(canvas){position:relative;z-index:1}
 .cd-fireworks{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 
-.cd-logo-wrap{--L:min(44vw,210px,25svh);position:relative;width:var(--L);aspect-ratio:1;display:grid;place-items:center;margin:calc(var(--L)*.42) 0 calc(var(--L)*.5)}
+.cd-logo-wrap{--L:min(44vw,210px,25svh);position:relative;width:var(--L);aspect-ratio:1;display:grid;place-items:center;margin:calc(var(--L)*.68) 0 calc(var(--L)*.44)}
+/* a soft sunrise glow behind the logo so it shines out of the sky */
+.cd-logo-wrap::before{content:"";position:absolute;inset:-38%;border-radius:50%;z-index:0;opacity:0;
+  background:radial-gradient(closest-side, rgba(255,236,224,.75) 0%, rgba(246,185,168,.45) 40%, rgba(213,143,174,.18) 65%, rgba(213,143,174,0) 100%)}
+#cdIntro.act-logo .cd-logo-wrap::before{opacity:1;transition:opacity 1.2s ease .2s;animation:cd-breathe 3.6s ease-in-out 1.4s infinite alternate}
+@keyframes cd-breathe{from{transform:scale(.94)}to{transform:scale(1.08)}}
 .cd-logo{position:relative;z-index:2;width:100%;height:auto;aspect-ratio:1;border-radius:50%;opacity:0;transform:scale(.6);
-  box-shadow:0 0 0 6px rgba(255,255,255,.85), 0 18px 40px rgba(11,26,51,.45)}
+  box-shadow:0 0 0 3px rgba(255,255,255,.55), 0 0 34px 6px rgba(255,214,196,.55), 0 18px 40px rgba(11,26,51,.35)}
 #cdIntro.act-logo .cd-logo{opacity:1;transform:scale(1);transition:opacity .6s ease .2s, transform 1s cubic-bezier(.2,1.5,.4,1) .2s}
 
-/* cute bakery items circling the logo — the ring turns slowly, each item stays upright and bobs */
-.cd-orbit{position:absolute;inset:0;z-index:3;animation:cd-turn 28s linear infinite}
-.cd-orbit span{--a:calc(var(--i) * 51.43deg);position:absolute;left:50%;top:50%;width:calc(var(--L)*.26);aspect-ratio:1;margin:calc(var(--L)*-.13) 0 0 calc(var(--L)*-.13);
-  transform:rotate(var(--a)) translateY(calc(var(--L)*-.84)) rotate(calc(var(--a) * -1))}
-.cd-orbit i{display:block;width:100%;height:100%;animation:cd-turn 28s linear infinite reverse}
-.cd-orbit img{display:block;width:100%;height:100%;opacity:0;transform:scale(0);background:#fff;border-radius:50%;padding:12%;
-  box-shadow:0 8px 18px rgba(11,26,51,.3)}
-#cdIntro.act-logo .cd-orbit img{animation:cd-popin .6s cubic-bezier(.2,1.6,.4,1) forwards, cd-bob 2.4s ease-in-out infinite alternate;animation-delay:calc(.6s + var(--i)*.12s), calc(1.3s + var(--i)*.3s)}
-@keyframes cd-turn{to{transform:rotate(360deg)}}
+/* cute bakery treats floating freely around the logo, each in its own little glow of light */
+.cd-treats{position:absolute;inset:0;z-index:3;pointer-events:none}
+.cd-treats span{position:absolute;left:calc(var(--x)*var(--L));top:calc(var(--y)*var(--L));width:calc(var(--s)*var(--L));aspect-ratio:1;
+  opacity:0;transform:scale(0)}
+.cd-treats span::before{content:"";position:absolute;inset:-45%;border-radius:50%;
+  background:radial-gradient(closest-side, rgba(255,244,240,.85) 0%, rgba(255,214,206,.45) 45%, rgba(255,214,206,0) 100%)}
+.cd-treats img{position:relative;display:block;width:100%;height:100%}
+#cdIntro.act-logo .cd-treats span{animation:cd-popin .7s cubic-bezier(.2,1.6,.4,1) forwards, cd-drift2 calc(3.2s + var(--i)*.45s) ease-in-out infinite alternate;
+  animation-delay:calc(.6s + var(--i)*.12s), calc(1.3s + var(--i)*.12s)}
 @keyframes cd-popin{to{opacity:1;transform:scale(1)}}
-@keyframes cd-bob{from{opacity:1;transform:translateY(-4px) rotate(-6deg)}to{opacity:1;transform:translateY(4px) rotate(6deg)}}
+@keyframes cd-drift2{0%{opacity:1;transform:translate(0,0) rotate(-7deg)}50%{opacity:1;transform:translate(6px,-9px) rotate(4deg)}100%{opacity:1;transform:translate(-5px,6px) rotate(8deg)}}
 .cd-welcome{text-shadow:0 2px 14px rgba(11,26,51,.45);font:800 clamp(30px,7.6vw,58px)/1.02 var(--cd-head);letter-spacing:-.01em;max-width:12em}
 .cd-tag{text-shadow:0 2px 10px rgba(11,26,51,.4);font:clamp(20px,4.8vw,28px) var(--cd-sub)}
 .cd-greet{font:italic clamp(18px,4.6vw,22px) var(--cd-body);opacity:.9}
@@ -136,7 +141,7 @@ html.cd-intro #cdIntro{display:block}
 /* ---------- Reduced motion: a calm, still welcome ---------- */
 #cdIntro.is-static .cd-cam,#cdIntro.is-static .cd-world,#cdIntro.is-static .cd-line,#cdIntro.is-static .cd-sparks,#cdIntro.is-static .cd-smoke,#cdIntro.is-static .cd-breath{display:none}
 #cdIntro.is-static *,#cdIntro.is-static{animation:none!important;transition:opacity .3s ease!important}
-#cdIntro.is-static .cd-orbit img{opacity:1;transform:none}
+#cdIntro.is-static .cd-treats span{opacity:1;transform:none}
 #cdIntro.is-static .cd-welcome,#cdIntro.is-static .cd-tag,#cdIntro.is-static .cd-cta,#cdIntro.is-static .cd-logo{transform:none}
 @media (prefers-reduced-motion:reduce){#cdIntro *{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 

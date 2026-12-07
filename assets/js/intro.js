@@ -90,16 +90,16 @@
       if (t > next) { launch(); next = t + 450 + Math.random() * 650; }
       ctx.globalCompositeOperation = 'destination-out';            // fade old trails
       ctx.fillStyle = 'rgba(0,0,0,.2)'; ctx.fillRect(0, 0, W, H);
-      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalCompositeOperation = 'source-over';
       for (var r = rockets.length - 1; r >= 0; r--) {
         var k = rockets[r]; k.y -= Math.max(3, (k.y - k.ty) * 0.06);
-        ctx.globalAlpha = 0.9; ctx.fillStyle = k.c; ctx.beginPath(); ctx.arc(k.x, k.y, 1.6, 0, 6.283); ctx.fill();
+        ctx.globalAlpha = 0.5; ctx.fillStyle = k.c; ctx.beginPath(); ctx.arc(k.x, k.y, 1.4, 0, 6.283); ctx.fill();
         if (k.y - k.ty < 4) { burst(k.x, k.y, k.c); rockets.splice(r, 1); }
       }
       for (var i = sparks.length - 1; i >= 0; i--) {
         var p = sparks[i]; p.vx *= 0.985; p.vy = p.vy * 0.985 + 0.03; p.x += p.vx; p.y += p.vy; p.life -= 0.011;
         if (p.life <= 0) { sparks.splice(i, 1); continue; }
-        ctx.globalAlpha = p.life; ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, 1.9, 0, 6.283); ctx.fill();
+        ctx.globalAlpha = p.life * 0.55; ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, 1.7, 0, 6.283); ctx.fill();
       }
       ctx.globalAlpha = 1;
       requestAnimationFrame(frame);
