@@ -101,7 +101,7 @@ html.cd-intro #cdIntro{display:block}
 .cd-hello > *:not(canvas){position:relative;z-index:1}
 .cd-fireworks{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 
-.cd-logo-wrap{--L:min(44vw,210px,25svh);position:relative;width:var(--L);aspect-ratio:1;display:grid;place-items:center;margin:calc(var(--L)*.68) 0 calc(var(--L)*.44)}
+.cd-logo-wrap{--L:min(44vw,210px,25svh);position:relative;width:var(--L);aspect-ratio:1;display:grid;place-items:center;margin:calc(var(--L)*.52) 0 calc(var(--L)*.52)}
 /* a soft sunrise glow behind the logo so it shines out of the sky */
 .cd-logo-wrap::before{content:"";position:absolute;inset:-38%;border-radius:50%;z-index:0;opacity:0;
   background:radial-gradient(closest-side, rgba(255,236,224,.75) 0%, rgba(246,185,168,.45) 40%, rgba(213,143,174,.18) 65%, rgba(213,143,174,0) 100%)}
@@ -111,17 +111,14 @@ html.cd-intro #cdIntro{display:block}
   box-shadow:0 0 0 5px #fff, 0 0 0 9px rgba(244,174,182,.55), 0 0 40px 10px rgba(255,214,196,.45), 0 20px 44px rgba(11,26,51,.35)}
 #cdIntro.act-logo .cd-logo{opacity:1;transform:scale(1);transition:opacity .6s ease .2s, transform 1s cubic-bezier(.2,1.5,.4,1) .2s}
 
-/* cute bakery treats floating freely around the logo, each in its own little glow of light */
+/* bakery treats held still in a perfect circle around the logo (the logo is the centre) */
 .cd-treats{position:absolute;inset:0;z-index:3;pointer-events:none}
-.cd-treats span{position:absolute;left:calc(var(--x)*var(--L));top:calc(var(--y)*var(--L));width:calc(var(--s)*var(--L));aspect-ratio:1;
-  opacity:0;transform:scale(0)}
+.cd-treats span{--a:calc(var(--i) * 51.4286deg);position:absolute;left:50%;top:50%;width:calc(var(--L)*.25);aspect-ratio:1;margin:calc(var(--L)*-.125) 0 0 calc(var(--L)*-.125);
+  transform:rotate(var(--a)) translateY(calc(var(--L)*-.84)) rotate(calc(var(--a) * -1));opacity:0}
 .cd-treats span::before{content:"";position:absolute;inset:-22%;border-radius:50%;
   background:radial-gradient(closest-side, rgba(255,246,242,.9) 0%, rgba(255,226,220,.55) 50%, rgba(255,214,206,0) 100%)}
 .cd-treats img{position:relative;display:block;width:100%;height:100%}
-#cdIntro.act-logo .cd-treats span{animation:cd-popin .7s cubic-bezier(.2,1.6,.4,1) forwards, cd-drift2 calc(3.2s + var(--i)*.45s) ease-in-out infinite alternate;
-  animation-delay:calc(.6s + var(--i)*.12s), calc(1.3s + var(--i)*.12s)}
-@keyframes cd-popin{to{opacity:1;transform:scale(1)}}
-@keyframes cd-drift2{0%{opacity:1;transform:translate(0,0) rotate(-7deg)}50%{opacity:1;transform:translate(6px,-9px) rotate(4deg)}100%{opacity:1;transform:translate(-5px,6px) rotate(8deg)}}
+#cdIntro.act-logo .cd-treats span{opacity:1;transition:opacity .8s ease;transition-delay:calc(.5s + var(--i)*.08s)}
 .cd-welcome{text-shadow:0 2px 14px rgba(11,26,51,.45);font:800 clamp(30px,7.6vw,58px)/1.02 var(--cd-head);letter-spacing:-.01em;max-width:12em}
 .cd-tag{text-shadow:0 2px 10px rgba(11,26,51,.4);font:clamp(20px,4.8vw,28px) var(--cd-sub)}
 .cd-greet{font:italic clamp(18px,4.6vw,22px) var(--cd-body);opacity:.9}
@@ -129,21 +126,11 @@ html.cd-intro #cdIntro{display:block}
 #cdIntro.act-text .cd-welcome{opacity:1;transform:none;transition:all .8s var(--cd-ease)}
 #cdIntro.act-text .cd-tag{opacity:1;transform:none;transition:all .8s var(--cd-ease) .2s}
 #cdIntro.act-text .cd-greet{opacity:.9;transform:none;transition:all .8s var(--cd-ease) .4s}
-/* "Explore the bakery" — a plain tie-dye button (sky blue + white + the pastels) with a cute bow on one end */
-.cd-cta{position:relative;margin-top:10px;min-height:58px;padding:0 34px;display:inline-flex;align-items:center;gap:10px;cursor:pointer;
-  border:3px solid #fff;border-radius:99px;color:var(--cd-navy);font:20px var(--cd-sub);
-  background:
-    radial-gradient(38% 70% at 12% 30%, #F4AEB6 0%, rgba(244,174,182,0) 100%),
-    radial-gradient(34% 80% at 88% 75%, #D5A6CB 0%, rgba(213,166,203,0) 100%),
-    radial-gradient(30% 70% at 62% 15%, #F3A0B1 0%, rgba(243,160,177,0) 100%),
-    radial-gradient(40% 90% at 40% 85%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 100%),
-    linear-gradient(100deg, #BFE2F5, #A9D6F0 60%, #CDE8F8);
-  box-shadow:0 16px 30px -8px rgba(11,26,51,.6), 0 0 0 1px rgba(19,41,75,.08)}
-.cd-cta b{font-weight:400}
-.cd-cta span{display:inline-block;transition:transform .3s}
+/* "Explore the bakery" — the original: a clean navy pill with white type */
+.cd-cta{margin-top:10px;min-height:54px;padding:0 32px;border:0;border-radius:99px;background:var(--cd-navy);color:#fff;font:19px var(--cd-sub);cursor:pointer;
+  box-shadow:0 14px 30px -10px rgba(11,26,51,.6)}
+.cd-cta span{display:inline-block;margin-left:4px;transition:transform .3s}
 .cd-cta:hover span{transform:translateX(5px)}
-.cd-cta:active{scale:.96}
-.cd-bow{position:absolute;right:-22px;top:-24px;width:58px;height:auto;transform:rotate(18deg);pointer-events:none}
 #cdIntro.act-cta .cd-cta{opacity:1;transform:none;transition:all .7s var(--cd-ease)}
 
 /* ---------- 4. Leaving: the welcome lifts away to show the homepage ---------- */
@@ -152,7 +139,7 @@ html.cd-intro #cdIntro{display:block}
 /* ---------- Reduced motion: a calm, still welcome ---------- */
 #cdIntro.is-static .cd-cam,#cdIntro.is-static .cd-world,#cdIntro.is-static .cd-line,#cdIntro.is-static .cd-sparks,#cdIntro.is-static .cd-smoke,#cdIntro.is-static .cd-breath{display:none}
 #cdIntro.is-static *,#cdIntro.is-static{animation:none!important;transition:opacity .3s ease!important}
-#cdIntro.is-static .cd-treats span{opacity:1;transform:none}
+#cdIntro.is-static .cd-treats span{opacity:1}
 #cdIntro.is-static .cd-welcome,#cdIntro.is-static .cd-tag,#cdIntro.is-static .cd-cta,#cdIntro.is-static .cd-logo{transform:none}
 @media (prefers-reduced-motion:reduce){#cdIntro *{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 
