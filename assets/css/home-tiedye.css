@@ -1,0 +1,22 @@
+/* =========================================================
+   Creamy Delight — homepage tie-dye (loaded after style.css)
+   The whole page scrolls over one continuous tie-dye: natural sky blue leads (~65%),
+   with soft blots of white, tea rose, dahlia mauve, geranium and garnet rose.
+   ========================================================= */
+body{
+  background-color:#A9D6F0;
+  background-image:
+    radial-gradient(34% 16% at 10% 18%, rgba(244,174,182,.85) 0%, rgba(244,174,182,0) 100%),
+    radial-gradient(30% 14% at 88% 30%, rgba(213,166,203,.8) 0%, rgba(213,166,203,0) 100%),
+    radial-gradient(42% 18% at 55% 46%, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 100%),
+    radial-gradient(28% 13% at 18% 64%, rgba(243,160,177,.7) 0%, rgba(243,160,177,0) 100%),
+    radial-gradient(32% 14% at 82% 76%, rgba(221,160,168,.75) 0%, rgba(221,160,168,0) 100%),
+    radial-gradient(40% 16% at 40% 88%, rgba(191,226,245,.95) 0%, rgba(191,226,245,0) 100%),
+    radial-gradient(30% 12% at 70% 8%, rgba(255,255,255,.7) 0%, rgba(255,255,255,0) 100%),
+    linear-gradient(180deg, #B3DDF2 0%, #A9D6F0 35%, #BFE2F5 60%, #A9D6F0 100%);
+  background-size:100% 1500px;
+  background-repeat:repeat-y;
+}
+/* let the tie-dye run through the light sections (navy story + footer stay as anchors) */
+.hero,.journey,.label-sec,.why,.gelato,.cookies,.counter,.breads,.menu,.soon,.custom,.reviews,.visit,.insta{background:transparent!important}
+.gelato .cup,.gelato .sec-title,.gelato .sec-sub,.soon{color:var(--navy)}
