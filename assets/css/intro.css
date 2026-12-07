@@ -107,16 +107,16 @@ html.cd-intro #cdIntro{display:block}
   background:radial-gradient(closest-side, rgba(255,236,224,.75) 0%, rgba(246,185,168,.45) 40%, rgba(213,143,174,.18) 65%, rgba(213,143,174,0) 100%)}
 #cdIntro.act-logo .cd-logo-wrap::before{opacity:1;transition:opacity 1.2s ease .2s;animation:cd-breathe 3.6s ease-in-out 1.4s infinite alternate}
 @keyframes cd-breathe{from{transform:scale(.94)}to{transform:scale(1.08)}}
-.cd-logo{position:relative;z-index:2;width:100%;height:auto;aspect-ratio:1;border-radius:50%;opacity:0;transform:scale(.6);
-  box-shadow:0 0 0 3px rgba(255,255,255,.55), 0 0 34px 6px rgba(255,214,196,.55), 0 18px 40px rgba(11,26,51,.35)}
+.cd-logo{position:relative;z-index:2;display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;opacity:0;transform:scale(.6);
+  box-shadow:0 0 0 5px #fff, 0 0 0 9px rgba(244,174,182,.55), 0 0 40px 10px rgba(255,214,196,.45), 0 20px 44px rgba(11,26,51,.35)}
 #cdIntro.act-logo .cd-logo{opacity:1;transform:scale(1);transition:opacity .6s ease .2s, transform 1s cubic-bezier(.2,1.5,.4,1) .2s}
 
 /* cute bakery treats floating freely around the logo, each in its own little glow of light */
 .cd-treats{position:absolute;inset:0;z-index:3;pointer-events:none}
 .cd-treats span{position:absolute;left:calc(var(--x)*var(--L));top:calc(var(--y)*var(--L));width:calc(var(--s)*var(--L));aspect-ratio:1;
   opacity:0;transform:scale(0)}
-.cd-treats span::before{content:"";position:absolute;inset:-45%;border-radius:50%;
-  background:radial-gradient(closest-side, rgba(255,244,240,.85) 0%, rgba(255,214,206,.45) 45%, rgba(255,214,206,0) 100%)}
+.cd-treats span::before{content:"";position:absolute;inset:-22%;border-radius:50%;
+  background:radial-gradient(closest-side, rgba(255,246,242,.9) 0%, rgba(255,226,220,.55) 50%, rgba(255,214,206,0) 100%)}
 .cd-treats img{position:relative;display:block;width:100%;height:100%}
 #cdIntro.act-logo .cd-treats span{animation:cd-popin .7s cubic-bezier(.2,1.6,.4,1) forwards, cd-drift2 calc(3.2s + var(--i)*.45s) ease-in-out infinite alternate;
   animation-delay:calc(.6s + var(--i)*.12s), calc(1.3s + var(--i)*.12s)}
@@ -129,10 +129,23 @@ html.cd-intro #cdIntro{display:block}
 #cdIntro.act-text .cd-welcome{opacity:1;transform:none;transition:all .8s var(--cd-ease)}
 #cdIntro.act-text .cd-tag{opacity:1;transform:none;transition:all .8s var(--cd-ease) .2s}
 #cdIntro.act-text .cd-greet{opacity:.9;transform:none;transition:all .8s var(--cd-ease) .4s}
-.cd-cta{margin-top:6px;min-height:52px;padding:0 30px;border:0;border-radius:99px;background:#fff;color:var(--cd-navy);font:19px var(--cd-sub);cursor:pointer;
-  box-shadow:0 14px 30px -8px rgba(11,26,51,.5)}
-.cd-cta span{display:inline-block;transition:transform .3s}
+/* "Explore the bakery" — a little frosted, sprinkled treat of a button that jiggles like jelly */
+.cd-cta{margin-top:8px;min-height:58px;padding:0 26px 0 14px;display:inline-flex;align-items:center;gap:10px;cursor:pointer;
+  border:3px solid #fff;border-radius:99px;color:var(--cd-navy);font:20px var(--cd-sub);
+  background:
+    radial-gradient(circle, rgba(255,255,255,.75) 1.4px, transparent 1.9px) 0 0/15px 15px,
+    radial-gradient(circle, rgba(213,166,203,.9) 1.3px, transparent 1.8px) 7px 8px/15px 15px,
+    linear-gradient(120deg, #FFD9BE 0%, #F7B7C0 45%, #E3AFD3 100%);
+  box-shadow:0 0 0 5px rgba(244,174,182,.4), 0 16px 30px -8px rgba(11,26,51,.55), inset 0 -4px 0 rgba(19,41,75,.12)}
+.cd-cta b{font-weight:400}
+.cd-cta-ico{width:34px;height:34px;flex:none;background:#fff;border-radius:50%;padding:4px;animation:cd-wiggle 1.6s ease-in-out infinite}
+.cd-cta span{display:inline-block;transition:transform .3s;animation:cd-nudge 1.6s ease-in-out infinite}
 .cd-cta:hover span{transform:translateX(5px)}
+.cd-cta:active{scale:.94}
+#cdIntro.act-cta .cd-cta{animation:cd-jelly 3s ease-in-out 1.2s infinite}
+@keyframes cd-wiggle{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg) translateY(-2px)}}
+@keyframes cd-nudge{0%,100%{translate:0}50%{translate:5px}}
+@keyframes cd-jelly{0%,72%,100%{scale:1}78%{scale:1.08 .92}84%{scale:.95 1.06}90%{scale:1.03 .97}95%{scale:.99 1.01}}
 #cdIntro.act-cta .cd-cta{opacity:1;transform:none;transition:all .7s var(--cd-ease)}
 
 /* ---------- 4. Leaving: the welcome lifts away to show the homepage ---------- */
