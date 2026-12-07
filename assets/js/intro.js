@@ -66,6 +66,46 @@
   function playVideo(v) { if (!v) return; try { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
   function stopVideos() { [candle, sparks].forEach(function (v) { if (v) try { v.pause(); } catch (e) {} }); }
 
+  // Fireworks over the night sky behind the logo: rockets rise and burst in the brand's pastels
+  var fwCanvas = intro.querySelector('.cd-fireworks'), fwOn = false;
+  function fireworks() {
+    if (!fwCanvas || reduce || !fwCanvas.getContext) return;
+    var ctx = fwCanvas.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1), W = 0, H = 0;
+    var cols = ['#F4AEB6', '#D5A6CB', '#F3A0B1', '#BFE2F5', '#FFFFFF', '#FFD3B0'];
+    var rockets = [], sparks = [], next = 0;
+    function size() { W = fwCanvas.clientWidth; H = fwCanvas.clientHeight; fwCanvas.width = W * dpr; fwCanvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    function pick() { return cols[Math.floor(Math.random() * cols.length)]; }
+    function launch() { rockets.push({ x: W * (0.12 + Math.random() * 0.76), y: H, ty: H * (0.08 + Math.random() * 0.34), c: pick() }); }
+    function burst(x, y, c) {
+      var c2 = pick(), n = 40 + Math.floor(Math.random() * 24);
+      for (var i = 0; i < n; i++) {
+        var a = (i / n) * Math.PI * 2, sp = 1.4 + Math.random() * 2.2;
+        sparks.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, c: i % 3 ? c : c2 });
+      }
+    }
+    size(); window.addEventListener('resize', size);
+    fwOn = true;
+    (function frame(t) {
+      if (!fwOn) { ctx.clearRect(0, 0, W, H); return; }
+      if (t > next) { launch(); next = t + 450 + Math.random() * 650; }
+      ctx.globalCompositeOperation = 'destination-out';            // fade old trails
+      ctx.fillStyle = 'rgba(0,0,0,.2)'; ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'lighter';
+      for (var r = rockets.length - 1; r >= 0; r--) {
+        var k = rockets[r]; k.y -= Math.max(3, (k.y - k.ty) * 0.06);
+        ctx.globalAlpha = 0.9; ctx.fillStyle = k.c; ctx.beginPath(); ctx.arc(k.x, k.y, 1.6, 0, 6.283); ctx.fill();
+        if (k.y - k.ty < 4) { burst(k.x, k.y, k.c); rockets.splice(r, 1); }
+      }
+      for (var i = sparks.length - 1; i >= 0; i--) {
+        var p = sparks[i]; p.vx *= 0.985; p.vy = p.vy * 0.985 + 0.03; p.x += p.vx; p.y += p.vy; p.life -= 0.011;
+        if (p.life <= 0) { sparks.splice(i, 1); continue; }
+        ctx.globalAlpha = p.life; ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, 1.9, 0, 6.283); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(frame);
+    })(0);
+  }
+
   /* ---------- the film ---------- */
   function play() {
     if (!running) return;
@@ -76,7 +116,7 @@
     at(2700, function () { act('act-breath'); });                   // a gentle breath from off-screen
     at(3150, function () { act('act-out'); });                      // flame snuffed, its light leaves, smoke rises
     at(4300, function () { act('act-dive'); playVideo(sparks); });  // travel through the flame: light fills the screen
-    at(5900, function () { act('act-logo'); candle.pause(); });     // …and it becomes Creamy Delight: the original logo
+    at(5900, function () { act('act-logo'); candle.pause(); fireworks(); });  // …it becomes Creamy Delight: logo, bakery friends, fireworks
     at(6600, function () { act('act-text'); });                     // Welcome / Naturally Delicious / greeting
     at(7100, function () { act('act-cta'); enterBtn.focus({ preventScroll: true }); });
   }
@@ -104,6 +144,7 @@
     timers.forEach(clearTimeout); timers = [];
     remember();
     stopVideos();
+    fwOn = false;
     intro.classList.add('is-leaving');
     setTimeout(function () {
       root.classList.remove('cd-intro');
