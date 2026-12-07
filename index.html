@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creamy Delight · Naturally Delicious · Kondapur, Hyderabad</title>
+<meta name="description" content="Creamy Delight — Italian gelato and an artisan bakery in Kondapur, Hyderabad. Organic whole wheat, freshly ground. No maida. Zero preservatives. Pure veg.">
+<meta name="theme-color" content="#B3DDF2">
+<!-- Link preview (WhatsApp / Instagram / LinkedIn) -->
+<meta property="og:title" content="Creamy Delight — Naturally Delicious">
+<meta property="og:description" content="Italian gelato & artisan bakery in Kondapur. Organic whole wheat, freshly ground. No maida. Zero preservatives.">
+<meta property="og:image" content="https://tnvee-06.github.io/creamy-delight/assets/img/og-image.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Poppins:wght@400;500;600&family=Caveat:wght@500;700&family=Anton&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="intro-on">
+
+<!-- ============ 1. LOADER: a gelato cup that dances while the page loads ============ -->
+<div id="loader" aria-hidden="true">
+  <svg class="dance-cup" viewBox="0 0 120 150">
+    <circle cx="60" cy="46" r="26" fill="#F6D2D5"/>
+    <circle cx="40" cy="62" r="22" fill="#B3DDF2"/>
+    <circle cx="80" cy="62" r="22" fill="#EBD3E3"/>
+    <circle cx="60" cy="22" r="6" fill="#DA3D58"/>
+    <path d="M22 72 H98 L88 140 H32 Z" fill="#13294B"/>
+    <path d="M30 88 H90" stroke="#B3DDF2" stroke-width="4" stroke-dasharray="6 6"/>
+    <circle cx="50" cy="108" r="3.5" fill="#fff"/><circle cx="70" cy="108" r="3.5" fill="#fff"/>
+    <path d="M50 118 Q60 126 70 118" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </svg>
+  <p>Scooping something fresh…</p>
+</div>
+
+<!-- ============ 2. INTRO: candles → breath → through the flame → desserts → logo ============ -->
+<div id="intro" aria-label="Opening animation">
+  <button id="skipIntro" class="skip">Skip intro →</button>
+  <div class="stage">
+    <svg class="kid" viewBox="0 0 200 220" aria-hidden="true">
+      <path fill-opacity=".92" d="M200 220 V120 C200 70 165 40 125 40 C90 40 70 62 66 88 C64 100 58 104 50 108 C44 111 46 118 52 120 L58 122 C56 128 56 134 60 138 C56 142 58 148 64 150 C62 160 70 168 82 166 L100 162 C104 180 100 200 92 220 Z" fill="#07101F"/>
+      <path d="M125 40 C150 20 190 30 196 66" fill="none" stroke="#07101F" stroke-width="14" stroke-linecap="round"/>
+    </svg>
+    <div class="breath" aria-hidden="true"><i></i><i></i><i></i></div>
+    <svg class="cake" viewBox="0 0 320 300" aria-hidden="true">
+      <g class="candles">
+        <g class="candle" transform="translate(110 40)"><rect x="-6" y="0" width="12" height="70" rx="3" fill="#DC7178"/><path class="flame" d="M0 -30 C10 -16 10 -6 0 0 C-10 -6 -10 -16 0 -30Z" fill="#F7C35B"/><path class="smoke" d="M0 -6 C-8 -20 8 -30 0 -46 C-8 -60 6 -70 0 -84" stroke="#8FA4BC" stroke-width="3" fill="none"/></g>
+        <g class="candle hero-candle" transform="translate(160 30)"><rect x="-6" y="0" width="12" height="80" rx="3" fill="#A64F82"/><path class="flame" d="M0 -34 C11 -18 11 -6 0 0 C-11 -6 -11 -18 0 -34Z" fill="#F7C35B"/></g>
+        <g class="candle" transform="translate(210 40)"><rect x="-6" y="0" width="12" height="70" rx="3" fill="#DA3D58"/><path class="flame" d="M0 -30 C10 -16 10 -6 0 0 C-10 -6 -10 -16 0 -30Z" fill="#F7C35B"/><path class="smoke" d="M0 -6 C8 -20 -8 -30 0 -46 C8 -60 -6 -70 0 -84" stroke="#8FA4BC" stroke-width="3" fill="none"/></g>
+      </g>
+      <rect x="60" y="110" width="200" height="70" rx="14" fill="#fff"/>
+      <path d="M60 130 Q80 150 100 130 T140 130 T180 130 T220 130 T260 130" fill="none" stroke="#F6D2D5" stroke-width="12"/>
+      <rect x="40" y="180" width="240" height="80" rx="16" fill="#B3DDF2"/>
+      <path d="M40 200 Q65 222 90 200 T140 200 T190 200 T240 200 T290 200" fill="none" stroke="#fff" stroke-width="12"/>
+      <ellipse cx="160" cy="270" rx="150" ry="16" fill="#F2C14E"/>
+    </svg>
+    <p class="intro-line">Make a wish…</p>
+  </div>
+  <!-- the dive through the flame -->
+  <div class="tunnel" aria-hidden="true">
+    <div class="streaks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <img class="fly f1" src="assets/img/gelato-pistachio.jpg" alt="">
+    <img class="fly f2" src="assets/img/cake-belgian.jpg" alt="">
+    <img class="fly f3" src="assets/img/croissant-butter.jpg" alt="">
+    <img class="fly f4" src="assets/img/cookie-oatmeal.jpg" alt="">
+  </div>
+  <div class="hello">
+    <img src="assets/img/logo.png" alt="Creamy Delight — Naturally Delicious" class="hello-logo">
+    <p class="hello-word">Welcome to Creamy Deligh<span class="smiley-t" aria-label="t">t<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#F2C14E"/><circle cx="14" cy="16" r="3" fill="#13294B"/><circle cx="26" cy="16" r="3" fill="#13294B"/><path d="M12 24 Q20 32 28 24" stroke="#13294B" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span></p>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="nav" id="top">
+  <a href="#top" class="nav-logo" aria-label="Creamy Delight home"><img src="assets/img/logo.png" alt="Creamy Delight logo"></a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#story">Story</a><a href="#gelato">Gelato</a><a href="#menu">Menu</a><a href="#cakes">Custom cakes</a><a href="#visit">Visit</a>
+  </nav>
+  <button class="nav-order" id="openCart" aria-label="Open your order">Order <span class="count" id="cartCount">0</span></button>
+</header>
+
+<main>
+<!-- ============ 3. HERO: real cakes on gold boards, sliding and swapping ============ -->
+<section class="hero">
+  <div class="status-chip" id="statusChip"><i></i><span>Checking if we're open…</span></div>
+  <h1 class="hero-title">Made fresh,<br><em>naturally.<svg viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M5 18 C60 2,110 30,170 14 S290 4,395 16"/></svg></em></h1>
+  <p class="hero-sub">Italian gelato &amp; artisan bakery · Kondapur · since 2024</p>
+
+  <div class="plates" aria-label="Some of our cakes">
+    <div class="plate p-left"><img src="assets/img/plate-vanilla.png" alt="Vanilla cream cake with gold pearls"></div>
+    <div class="plate p-right"><img src="assets/img/plate-caramel.png" alt="Caramel swirl cake"></div>
+    <div class="plate p-center"><img id="centerPlate" src="assets/img/plate-chocolate.png" alt="Chocolate cake with hazelnuts"></div>
+    <svg class="ring" viewBox="0 0 560 560" aria-hidden="true"><defs><path id="ringPath" d="M280,280 m-250,0 a250,250 0 1,1 500,0 a250,250 0 1,1 -500,0"/></defs>
+      <text><textPath href="#ringPath">CREAMY DELIGHT ✦ MADE FRESH ✦ NO MAIDA ✦ ZERO PRESERVATIVES ✦ PURE VEG ✦ </textPath></text></svg>
+    <span class="sticker s-veg">PURE<br>VEG</span>
+    <span class="sticker s-maida"><svg viewBox="0 0 100 100"><polygon points="50,2 58,20 77,9 75,30 96,30 84,47 98,62 78,66 84,86 64,80 56,98 46,82 28,94 27,73 7,72 17,55 3,40 23,35 18,14 38,20"/></svg><b>NO<br>MAIDA</b></span>
+    <span class="sticker s-google">4.9 ★ on Google</span>
+  </div>
+
+  <div class="hero-cta">
+    <a href="#menu" class="btn btn-navy">See the menu</a>
+    <a href="#" class="btn btn-white js-wa" data-msg="Hi Creamy Delight! I'd like to order…">Order on WhatsApp</a>
+  </div>
+</section>
+
+<!-- moving tape banners -->
+<div class="tapes" aria-hidden="true">
+  <div class="tape t1"><div>GELATO ✦ CAKES ✦ BREADS ✦ COOKIES ✦ CROISSANTS ✦ PIZZAS ✦ GELATO ✦ CAKES ✦ BREADS ✦ COOKIES ✦ CROISSANTS ✦ PIZZAS ✦&nbsp;</div></div>
+  <div class="tape t2"><div>FRESHLY GROUND WHEAT ✦ BAKED NEXT MORNING ✦ SWEETENED WITH MISHRI ✦ FRESHLY GROUND WHEAT ✦ BAKED NEXT MORNING ✦ SWEETENED WITH MISHRI ✦&nbsp;</div></div>
+</div>
+
+<!-- ============ 4. THE LINE: UK → US → India, drawing itself ============ -->
+<section class="journey" id="journey">
+  <svg class="skyline" viewBox="0 0 1200 260" aria-hidden="true">
+    <!-- London: Big Ben -->
+    <path class="draw" d="M40 250 H1160"/>
+    <path class="draw" d="M120 250 V110 H160 V250 M120 110 L140 60 L160 110 M140 60 V40 M128 150 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0 M140 150 V142 M140 150 H146 M70 250 V190 H100 V250 M175 250 V170 H215 V250 M215 200 H240 V250"/>
+    <!-- New York: Statue of Liberty + towers -->
+    <path class="draw" d="M470 250 L485 170 H515 L530 250 M488 170 L492 130 Q500 118 508 130 L512 170 M500 126 V112 M488 116 L478 102 M494 112 L490 96 M506 112 L510 96 M512 116 L522 102 M512 140 L540 92 M536 92 L544 84 M540 74 a6 8 0 1 0 0.1 0 M380 250 V140 H410 V250 M415 250 V110 H440 V250 M560 250 V150 H590 V250 M595 250 V120 H620 V250"/>
+    <!-- India: wheat fields + Charminar -->
+    <path class="draw" d="M820 250 V150 M920 250 V150 M820 150 Q870 110 920 150 M800 250 V140 M940 250 V140 M800 140 V118 M940 140 V118 M796 118 h8 M936 118 h8 M845 250 V200 Q870 175 895 200 V250 M820 170 H920"/>
+    <path class="draw" d="M1000 250 Q1020 230 1040 250 Q1060 230 1080 250 Q1100 230 1120 250 M1030 250 C1028 220 1040 200 1036 180 M1036 180 l-8 -6 M1036 188 l8 -6 M1036 196 l-8 -6 M1090 250 C1088 225 1098 205 1094 186 M1094 186 l-8 -6 M1094 194 l8 -6"/>
+  </svg>
+  <h2 class="journey-line">
+    <span>Born in the <em>UK.</em></span>
+    <span>Refined in the <em>US.</em></span>
+    <span>Freshly churned in <em>India.</em></span>
+  </h2>
+  <p class="journey-note">— written on our café wall in Kondapur</p>
+</section>
+
+<!-- ============ 5. OUR STORY ============ -->
+<section class="story" id="story">
+  <div class="story-head">
+    <span class="big b1">OUR</span>
+    <img class="story-float sf1 back" src="assets/img/gelato-pistachio.jpg" alt="">
+    <img class="story-float sf2" src="assets/img/croissant-butter.jpg" alt="">
+    <span class="big b2">STORY</span>
+    <p class="story-quote">"Why can't we do something healthy with atta?"</p>
+    <img class="story-float sf3" src="assets/img/plate-strawberry.png" alt="">
+  </div>
+
+  <ol class="timeline">
+    <li class="reveal"><span class="when">The UK · 5 years</span><h3>It started with reading labels.</h3><p>When our daughter was little, we were living in the UK. Researching the food we were buying, we learned how much of it carried preservatives and chemicals that harm our health. That's where our journey began — slowly, with research.</p></li>
+    <li class="reveal"><span class="when">The US · 5 more years</span><h3>Maida and vegetable oils, everywhere.</h3><p>Five more years abroad showed us the same thing. None of it was good for us — or for our kids.</p></li>
+    <li class="reveal"><span class="when">The question</span><h3>Why not atta?</h3><p>So we asked ourselves one simple question — why can't we make something healthy with atta? Many, many trials later, we had our answer.</p></li>
+    <li class="reveal"><span class="when">End of 2024</span><h3>Creamy Delight begins.</h3><p>In our central kitchen in Nizampet, Rama Devi and team start baking — every sponge, every loaf, every scoop made fresh.</p></li>
+    <li class="reveal"><span class="when">March 2026</span><h3>Our Kondapur café opens.</h3><p>Our proudest moment so far. The doors opened, and new faces kept walking in to try.</p></li>
+    <li class="reveal"><span class="when">Today</span><h3>250+ families, coming back.</h3><p>Our motive was never profit. It's to put as much healthy food as we can in front of families and kids — and to keep it naturally delicious.</p></li>
+  </ol>
+</section>
+
+<!-- ============ 6. WHAT'S NOT INSIDE: an honest label ============ -->
+<section class="label-sec" id="label">
+  <div class="label-card reveal">
+    <p class="label-kicker">Read our label</p>
+    <h2>What's inside.<br><em>And what never is.</em></h2>
+    <div class="label-cols">
+      <div>
+        <h4>Made with</h4>
+        <ul class="ticks">
+          <li>Organic whole wheat from Vikarabad farmers, through DDS</li>
+          <li>Wheat freshly ground the evening before, baked next morning</li>
+          <li>A2 ghee or butter, real fruit, Belgian chocolate</li>
+          <li>Mishri instead of refined white sugar</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contains no</h4>
+        <ul class="crosses">
+          <li>Maida</li><li>Preservatives</li><li>Artificial colours</li><li>Refined white sugar</li>
+        </ul>
+      </div>
+    </div>
+    <p class="label-why"><b>Why grind fresh?</b> Like jowar flour, wheat flour loses its nutrition and texture once it sits. Ground fresh, it keeps its goodness — and the taste and flavour come through.</p>
+    <p class="label-foot">Every ingredient is printed on our pack labels · Pure veg · FSSAI 13624034000806 · Sanozen Foods LLP</p>
+  </div>
+  <figure class="label-photo reveal"><img src="assets/img/label-raagi.jpg" alt="Creamy Delight's printed label for Multi Grain Raagi Bread, listing every ingredient"><figcaption>Our real label, listing every ingredient</figcaption></figure>
+</section>
+
+<!-- ============ 7. WHY CHOOSE US: three icons pop ============ -->
+<section class="why" id="why">
+  <h2 class="sec-title">Why people <em>come back</em></h2>
+  <div class="why-grid">
+    <div class="why-card pop"><svg viewBox="0 0 64 64"><path d="M32 58 V20 M32 26 l-10 -8 M32 34 l10 -8 M32 42 l-10 -8 M32 50 l10 -8 M32 20 l-6 -10 M32 20 l6 -10"/></svg><h3>Freshly ground wheat</h3><p>Organic whole wheat, ground the evening before and baked the next morning.</p></div>
+    <div class="why-card pop"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22"/><path d="M17 47 L47 17"/></svg><h3>Nothing to hide</h3><p>No maida, no preservatives, no artificial colours. Every ingredient on the label.</p></div>
+    <div class="why-card pop"><svg viewBox="0 0 64 64"><path d="M14 30 Q32 10 50 30 Z M14 30 H50 M20 30 L26 54 H38 L44 30 M26 40 H38"/></svg><h3>Tasted by our regulars first</h3><p>New items go to weekend tastings with our regulars before they reach the counter.</p></div>
+  </div>
+</section>
+
+<!-- ============ 8a. GELATO: dancing cups ============ -->
+<section class="gelato" id="gelato">
+  <h2 class="sec-title light">Italian gelato, <em>freshly churned</em></h2>
+  <p class="sec-sub light">17 flavours · Signature ₹175 · Classic ₹150 · tap a cup</p>
+  <div class="cups" id="cups"></div>
+  <p class="tub-note">Take-away tubs — Signature: 210 g ₹395 · 420 g ₹745 · 850 g ₹1375 &nbsp;|&nbsp; Classic: 210 g ₹345 · 420 g ₹645 · 850 g ₹1175</p>
+</section>
+
+<!-- ============ 8b. COOKIES: the stack ============ -->
+<section class="cookies" id="cookies">
+  <div class="cookie-copy">
+    <h2 class="sec-title">The cookie <em>tower</em></h2>
+    <p>Packs of 10, baked with whole wheat and no maida.</p>
+  </div>
+  <div class="stack">
+    <div class="ck ck1"><img src="assets/img/cookie-oatmeal.jpg" alt="Oatmeal cookie"><span class="arrow a-right">Oatmeal · ₹300</span></div>
+    <div class="ck ck2"><img src="assets/img/cookie-choc-chip.jpg" alt="Chocolate chip cookie"><span class="arrow a-left">Chocolate Chip · ₹450</span></div>
+    <div class="ck ck3"><div class="ck-illus" role="img" aria-label="Raggi Jaggery cookie"></div><span class="arrow a-right">Raggi Jaggery · ₹300</span></div>
+  </div>
+</section>
+
+<!-- ============ 8c. CAKES: the counter ============ -->
+<section class="counter" id="healthy-cakes">
+  <h2 class="sec-title">Healthy cakes, <em>by the kilo</em></h2>
+  <p class="sec-sub">Organic whole wheat · A2 ghee / butter · real fruit · swipe the counter</p>
+  <div class="counter-track" id="cakeTrack"></div>
+</section>
+
+<!-- ============ 8d. BREADS ============ -->
+<section class="breads" id="breads">
+  <h2 class="sec-title">Bread that <em>rises</em> with you</h2>
+  <div class="bread-row">
+    <figure class="rise"><img src="assets/img/bread-whole-wheat.jpg" alt="Organic whole wheat bread"><figcaption>Organic Whole Wheat <b>₹150</b></figcaption></figure>
+    <figure class="rise"><img src="assets/img/bread-multigrain.jpg" alt="Organic multigrain bread"><figcaption>Organic Multigrain <b>₹185</b></figcaption></figure>
+    <figure class="rise"><img src="assets/img/bread-sourdough.jpg" alt="Organic sourdough bread"><figcaption>Organic Sourdough <b>₹350</b></figcaption></figure>
+    <figure class="rise"><img src="assets/img/croissant-butter.jpg" alt="Organic whole wheat butter croissant"><figcaption>Whole-wheat Croissants <b>New favourite</b></figcaption></figure>
+  </div>
+  <p class="burger-note"><b>Our burger isn't what you'd expect.</b> A <em>baked</em> high-protein rajma patty — never deep-fried — with a creamy sauce of paneer, red bell peppers and cashew, made fresh in our kitchen. A good one for a weekend family visit.</p>
+</section>
+
+<!-- ============ 9. FULL MENU ============ -->
+<section class="menu" id="menu">
+  <h2 class="sec-title">The whole <em>menu</em></h2>
+  <div class="menu-tools">
+    <input type="search" id="menuSearch" placeholder="Search — try 'mango' or 'sourdough'" aria-label="Search the menu">
+    <div class="tabs" id="menuTabs" role="tablist"></div>
+  </div>
+  <div class="menu-list" id="menuList"></div>
+  <p class="menu-note">Prices in ₹ · Cake pre-orders: call or WhatsApp 95507 06888</p>
+</section>
+
+<!-- coming soon -->
+<section class="soon">
+  <p class="soon-kicker">Next from our kitchen</p>
+  <h2>Apple Danish <em>is on its way.</em></h2>
+  <p>We don't launch everything at once. New bakes go to our regulars first, at weekend tastings — we listen, tweak, and only then put the perfect version on the counter.</p>
+</section>
+
+<!-- ============ 10. CUSTOM CAKES ============ -->
+<section class="custom" id="cakes">
+  <h2 class="sec-title">Celebration cakes, <em>made from scratch</em></h2>
+  <div class="custom-gallery">
+    <img src="assets/img/custom-1.jpg" alt="Chocolate cake topped with fresh strawberries"><img src="assets/img/custom-2.jpg" alt="Chocolate birthday cake with gold pearls"><img src="assets/img/custom-3.jpg" alt="Cream cake with mango piping"><img src="assets/img/custom-4.jpg" alt="Caramel swirl cake"><img src="assets/img/custom-5.jpg" alt="Strawberry cream cake on a gold board">
+  </div>
+  <div class="custom-grid">
+    <blockquote class="flower-story reveal">
+      <p>A customer once asked for real flowers on her cake — no artificial ones. Flowers are often sprayed, so Rama Devi went shop to shop, sent photos, and picked them up fresh that morning. She cleaned every stem and wrapped each one so not a drop of flower water could touch the cake — then asked the family to lift off the cream wherever the flowers sat before serving the kids.</p>
+      <cite>Because nobody, anywhere, should have a problem with our cake.</cite>
+    </blockquote>
+    <form class="enquiry reveal" id="cakeForm" novalidate>
+      <h3>Plan your cake</h3>
+      <p class="hint">Every sponge is baked fresh after you order — give us at least <b>24 hours</b>. For detailed designs, tell us earlier.</p>
+      <label>Occasion<input name="occasion" required placeholder="Birthday, anniversary…"></label>
+      <label>Date needed<input name="date" type="date" required></label>
+      <label>Size<select name="size"><option>0.5 kg</option><option selected>1 kg</option><option>1.5 kg</option><option>2 kg or more</option></select></label>
+      <label>Flavour<select name="flavour" id="flavourSelect"></select></label>
+      <label>Anything else?<textarea name="notes" rows="2" placeholder="Design idea, message on the cake…"></textarea></label>
+      <p class="form-error" id="formError" role="alert"></p>
+      <button class="btn btn-navy" type="submit">Send on WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ 11. REVIEWS: potion bottles ============ -->
+<section class="reviews" id="reviews">
+  <h2 class="sec-title">We have a message <em>for you</em></h2>
+  <p class="sec-sub">4.9 ★ from 65 Google reviews · pull a cork</p>
+  <div class="bottles" id="bottles"></div>
+  <div class="letter" id="letter" role="dialog" aria-live="polite" hidden>
+    <button class="letter-close" id="letterClose" aria-label="Close">×</button>
+    <p class="letter-stars">★★★★★</p>
+    <p class="letter-text" id="letterText"></p>
+    <p class="letter-from" id="letterFrom"></p>
+  </div>
+</section>
+
+<!-- ============ 12. VISIT ============ -->
+<section class="visit" id="visit">
+  <div class="visit-card reveal">
+    <p class="label-kicker">Visit the café</p>
+    <h2>Kondapur, <em>till midnight.</em></h2>
+    <p class="addr" id="addr">G3, Ground Floor, SMR Vinay Iconia Plaza, Botanical Garden Road, opp. Aparna Luxor Apartments, Kondapur, Hyderabad</p>
+    <p class="hours">Open every day · 8 AM – 12 midnight</p>
+    <div class="countdown" id="countdown"></div>
+    <div class="visit-btns">
+      <a class="btn btn-navy" href="https://maps.app.goo.gl/UXYoqAKsunfEuxSb9" target="_blank" rel="noopener">Get directions</a>
+      <a class="btn btn-white" href="tel:+919550706888">Call 95507 06888</a>
+      <button class="btn btn-white" id="copyAddr">Copy address</button>
+    </div>
+    <p class="small">Also delivering on <a href="https://www.swiggy.com/menu/1362829" target="_blank" rel="noopener">Swiggy →</a></p>
+  </div>
+  <div class="map-wrap reveal"><iframe title="Creamy Delight on Google Maps" loading="lazy" src="https://www.google.com/maps?q=Creamy+Delight+SMR+Vinay+Iconia+Plaza+Kondapur+Hyderabad&output=embed"></iframe></div>
+</section>
+
+<!-- ============ 13. INSTAGRAM ============ -->
+<section class="insta" id="insta">
+  <div class="insta-copy">
+    <h2 class="sec-title">Follow the <em>fresh batches</em></h2>
+    <p>New bakes, gelato drops and weekend tastings — first on Instagram.</p>
+    <a class="btn btn-navy" href="https://www.instagram.com/delight.me.in/" target="_blank" rel="noopener">@delight.me.in</a>
+  </div>
+  <div class="phone">
+    <div class="phone-top"><img src="assets/img/logo.png" alt=""><b>delight.me.in</b></div>
+    <div class="bars"><i></i><i></i><i></i><i></i></div>
+    <div class="story-frames">
+      <img src="assets/img/cake-mango.jpg" alt="Mango cake">
+      <img src="assets/img/gelato-ferrero.jpg" alt="Ferrero Rocher gelato">
+      <img src="assets/img/jar-belgian.jpg" alt="Belgian chocolate jar">
+      <img src="assets/img/croissant-chocolate.jpg" alt="Chocolate croissant">
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER with hanging tags ============ -->
+<footer class="foot">
+  <div class="tags" aria-hidden="true"><span>Creamy Delight</span><span>Naturally Delicious</span><span>Creamy Delight</span><span>Since 2024</span><span>Creamy Delight</span></div>
+  <img src="assets/img/logo.png" alt="Creamy Delight logo" class="foot-logo">
+  <p class="foot-line">Made fresh, with organic whole wheat — by Rama Devi and team.</p>
+  <p class="foot-small">Kondapur, Hyderabad · 95507 06888 · <a href="https://www.instagram.com/delight.me.in/" target="_blank" rel="noopener">Instagram</a> · FSSAI 13624034000806</p>
+  <p class="foot-small credit">A student project by Tanvee, IIM Bangalore (IIMBx Web Development), built with the owner's permission. <button id="replayIntro" class="linkish">Replay the intro</button></p>
+</footer>
+
+<!-- floating WhatsApp -->
+<a href="#" class="wa-float js-wa" data-msg="Hi Creamy Delight! I'd like to order…" aria-label="Order on WhatsApp">
+  <svg viewBox="0 0 32 32"><path fill="#fff" d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.4.7 4.7 1.9 6.6L3 29l7.1-2.2c1.8 1 3.8 1.5 5.9 1.5 7 0 12.6-5.6 12.6-12.6S23 3 16 3zm0 22.9c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.2 1.3 1.4-4.1-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.5 9.8 10.2 5.1 16 5.1s10.5 4.7 10.5 10.4S21.8 25.9 16 25.9zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg>
+</a>
+
+<!-- order drawer -->
+<aside class="cart" id="cart" aria-label="Your order" hidden>
+  <div class="cart-head"><h3>Your order</h3><button id="closeCart" aria-label="Close">×</button></div>
+  <ul id="cartItems"></ul>
+  <p class="cart-total">Total <b id="cartTotal">₹0</b></p>
+  <p class="cart-note">You'll confirm on WhatsApp — pay at pickup or as the café confirms.</p>
+  <button class="btn btn-navy" id="sendOrder">Send order on WhatsApp</button>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
