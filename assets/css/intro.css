@@ -129,23 +129,21 @@ html.cd-intro #cdIntro{display:block}
 #cdIntro.act-text .cd-welcome{opacity:1;transform:none;transition:all .8s var(--cd-ease)}
 #cdIntro.act-text .cd-tag{opacity:1;transform:none;transition:all .8s var(--cd-ease) .2s}
 #cdIntro.act-text .cd-greet{opacity:.9;transform:none;transition:all .8s var(--cd-ease) .4s}
-/* "Explore the bakery" — a little frosted, sprinkled treat of a button that jiggles like jelly */
-.cd-cta{margin-top:8px;min-height:58px;padding:0 26px 0 14px;display:inline-flex;align-items:center;gap:10px;cursor:pointer;
+/* "Explore the bakery" — a plain tie-dye button (sky blue + white + the pastels) with a cute bow on one end */
+.cd-cta{position:relative;margin-top:10px;min-height:58px;padding:0 34px;display:inline-flex;align-items:center;gap:10px;cursor:pointer;
   border:3px solid #fff;border-radius:99px;color:var(--cd-navy);font:20px var(--cd-sub);
   background:
-    radial-gradient(circle, rgba(255,255,255,.75) 1.4px, transparent 1.9px) 0 0/15px 15px,
-    radial-gradient(circle, rgba(213,166,203,.9) 1.3px, transparent 1.8px) 7px 8px/15px 15px,
-    linear-gradient(120deg, #FFD9BE 0%, #F7B7C0 45%, #E3AFD3 100%);
-  box-shadow:0 0 0 5px rgba(244,174,182,.4), 0 16px 30px -8px rgba(11,26,51,.55), inset 0 -4px 0 rgba(19,41,75,.12)}
+    radial-gradient(38% 70% at 12% 30%, #F4AEB6 0%, rgba(244,174,182,0) 100%),
+    radial-gradient(34% 80% at 88% 75%, #D5A6CB 0%, rgba(213,166,203,0) 100%),
+    radial-gradient(30% 70% at 62% 15%, #F3A0B1 0%, rgba(243,160,177,0) 100%),
+    radial-gradient(40% 90% at 40% 85%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 100%),
+    linear-gradient(100deg, #BFE2F5, #A9D6F0 60%, #CDE8F8);
+  box-shadow:0 16px 30px -8px rgba(11,26,51,.6), 0 0 0 1px rgba(19,41,75,.08)}
 .cd-cta b{font-weight:400}
-.cd-cta-ico{width:34px;height:34px;flex:none;background:#fff;border-radius:50%;padding:4px;animation:cd-wiggle 1.6s ease-in-out infinite}
-.cd-cta span{display:inline-block;transition:transform .3s;animation:cd-nudge 1.6s ease-in-out infinite}
+.cd-cta span{display:inline-block;transition:transform .3s}
 .cd-cta:hover span{transform:translateX(5px)}
-.cd-cta:active{scale:.94}
-#cdIntro.act-cta .cd-cta{animation:cd-jelly 3s ease-in-out 1.2s infinite}
-@keyframes cd-wiggle{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg) translateY(-2px)}}
-@keyframes cd-nudge{0%,100%{translate:0}50%{translate:5px}}
-@keyframes cd-jelly{0%,72%,100%{scale:1}78%{scale:1.08 .92}84%{scale:.95 1.06}90%{scale:1.03 .97}95%{scale:.99 1.01}}
+.cd-cta:active{scale:.96}
+.cd-bow{position:absolute;right:-22px;top:-24px;width:58px;height:auto;transform:rotate(18deg);pointer-events:none}
 #cdIntro.act-cta .cd-cta{opacity:1;transform:none;transition:all .7s var(--cd-ease)}
 
 /* ---------- 4. Leaving: the welcome lifts away to show the homepage ---------- */
