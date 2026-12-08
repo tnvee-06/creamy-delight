@@ -72,3 +72,43 @@
 @media (max-width:420px){.vz-acts .vz-btn{flex:1;justify-content:center;padding:0 14px}.vz-status{gap:12px;padding:14px}.vz-clock{width:54px;height:54px}}
 @media (prefers-reduced-motion:reduce){.vz *{animation:none!important;transition:none!important}.vz-open,.vz-art,.vz-info,.vz-pin{opacity:1!important;transform:none!important}.vz-route{stroke-dashoffset:0}}
 .vz{display:block!important}.vz .vz-ic.vzig{background:linear-gradient(135deg,#F58529,#DD2A7B 55%,#8134AF)!important;opacity:1!important}
+
+/* ===== livelier café scene ===== */
+.vz-sun{transform-box:fill-box;transform-origin:center;animation:sunGlow 4s ease-in-out infinite alternate}
+@keyframes sunGlow{to{transform:scale(1.15);opacity:.75}}
+.vz-cloud{animation:cloud 26s linear infinite}
+.vz-cloud.c1{transform:translate(-80px,40px)}.vz-cloud.c2{animation-duration:36s;animation-delay:-14s}
+@keyframes cloud{from{transform:translate(-80px,var(--cy,40px))}to{transform:translate(560px,var(--cy,40px))}}
+.vz-cloud.c1{--cy:38px}.vz-cloud.c2{--cy:18px}
+.vz-birds{animation:birds 14s linear infinite}
+@keyframes birds{0%{transform:translate(-60px,70px)}50%{transform:translate(260px,40px)}100%{transform:translate(580px,64px)}}
+.vz-birds path{animation:flap .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes flap{to{transform:scaleY(.4)}}
+.vz-lane{animation:lane 1.2s linear infinite}
+@keyframes lane{to{stroke-dashoffset:-32}}
+.vz-win{animation:winLit 5s ease-in-out infinite}
+.vz-win.w1{animation-delay:-1s}.vz-win.w2{animation-delay:-2.6s}.vz-win.w3{animation-delay:-3.8s}
+@keyframes winLit{0%,40%{fill:#DDEBF5}50%,85%{fill:#FFE7A8}100%{fill:#DDEBF5}}
+.vz-bulbs circle{fill:#FFD978;stroke:#13294B;stroke-width:.8;animation:bulb 1.4s ease-in-out infinite}
+.vz-bulbs .b1{fill:#F4AEB6;animation-delay:.45s}.vz-bulbs .b2{fill:#A9D6F0;animation-delay:.9s}
+@keyframes bulb{0%,100%{opacity:.45}50%{opacity:1;filter:drop-shadow(0 0 3px #FFD978)}}
+.vz-open-sign{transform-box:fill-box;transform-origin:50% 0;animation:swing 2.4s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(6deg)}50%{transform:rotate(-6deg)}}
+.vz-opentxt{font:700 7.5px "DM Sans",system-ui,sans-serif;letter-spacing:.12em;fill:#2E7D4F}
+.vz-hearts path{opacity:0;animation:heart 3.6s ease-out infinite}
+.vz-hearts .h1{animation-delay:0s}.vz-hearts .h2{animation-delay:1.2s}.vz-hearts .h3{animation-delay:2.4s}
+@keyframes heart{0%{transform:translate(318px,256px) scale(.6);opacity:0}15%{opacity:1}100%{transform:translate(var(--hx,330px),200px) scale(1.2);opacity:0}}
+.vz-hearts .h2{--hx:300px}.vz-hearts .h3{--hx:345px}
+.vz-flow{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:4 10;stroke-linecap:round;opacity:0;animation:flowR 1s linear infinite}
+.vz-art.in .vz-flow{opacity:.9;transition:opacity .4s ease 2.2s}
+@keyframes flowR{to{stroke-dashoffset:-28}}
+.vz-scooter{animation:ride 9s linear infinite;animation-delay:1s}
+@keyframes ride{0%{transform:translate(-60px,318px)}45%{transform:translate(250px,318px)}55%{transform:translate(250px,318px)}100%{transform:translate(580px,318px)}}
+.vz-scooter circle{transform-box:fill-box;transform-origin:center}
+.vz-pulse{fill:rgba(218,61,88,.2);stroke:#DA3D58;stroke-width:1.5;transform-box:fill-box;transform-origin:center;opacity:0;animation:vzPulse 2s ease-out 2.4s infinite}
+.vz-oppg{animation:oppBob 3s ease-in-out infinite}
+@keyframes oppBob{50%{transform:translateY(-3px)}}
+.vz-opp{font:italic 500 11px "Bodoni Moda",Georgia,serif;fill:#A64F82}
+.vz-door{animation:door 6s ease-in-out infinite}
+@keyframes door{0%,80%,100%{fill:#F6D2D5}88%{fill:#FBE3E6}}
+@media (prefers-reduced-motion:reduce){.vz-cloud,.vz-birds,.vz-scooter,.vz-hearts path{display:none}}
