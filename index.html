@@ -21,6 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,800&family=Yeseva+One&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/intro.css">
 <link rel="stylesheet" href="assets/css/home-tiedye.css">
+<link rel="stylesheet" href="assets/css/hero.css">
 <!-- decides before the page paints whether the opening film plays. REVIEW = true while Tanvee is reviewing: the film plays on every visit.
      Set REVIEW = false before the final publish so it plays on a visitor's first visit only (add #intro to the link to see it again).
      Never blocks the page for more than 5 s. -->
@@ -81,34 +82,36 @@
 </header>
 
 <main>
-<!-- ============ 3. HERO: real cakes on gold boards, sliding and swapping ============ -->
-<section class="hero">
-  <div class="status-chip" id="statusChip"><i></i><span>Checking if we're open…</span></div>
-  <h1 class="hero-title">Made fresh,<br><em>naturally.<svg viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M5 18 C60 2,110 30,170 14 S290 4,395 16"/></svg></em></h1>
-  <p class="hero-sub">Italian gelato &amp; artisan bakery · Kondapur · since 2024</p>
+<!-- ============ 3. HERO: "Freshness is a journey." — Bawaal-style bling in our blue & white ============ -->
+<section class="hero" id="hero">
+  <div class="hero-trim" aria-hidden="true"></div>
+  <div class="status-row">
+    <div class="status-chip" id="statusCafe"><i></i><span>Kondapur Café · checking…</span></div>
+    <div class="status-chip" id="statusKitchen"><i></i><span>Nizampet Central Kitchen · checking…</span></div>
+  </div>
 
-  <div class="plates" aria-label="Some of our cakes">
-    <div class="plate p-left"><img src="assets/img/plate-vanilla.png" alt="Vanilla cream cake with gold pearls"></div>
-    <div class="plate p-right"><img src="assets/img/plate-caramel.png" alt="Caramel swirl cake"></div>
-    <div class="plate p-center"><img id="centerPlate" src="assets/img/plate-chocolate.png" alt="Chocolate cake with hazelnuts"></div>
-    <svg class="ring" viewBox="0 0 560 560" aria-hidden="true"><defs><path id="ringPath" d="M280,280 m-250,0 a250,250 0 1,1 500,0 a250,250 0 1,1 -500,0"/></defs>
-      <text><textPath href="#ringPath">CREAMY DELIGHT ✦ MADE FRESH ✦ NO MAIDA ✦ ZERO PRESERVATIVES ✦ PURE VEG ✦ </textPath></text></svg>
-    <span class="sticker s-veg">PURE<br>VEG</span>
-    <span class="sticker s-maida"><svg viewBox="0 0 100 100"><polygon points="50,2 58,20 77,9 75,30 96,30 84,47 98,62 78,66 84,86 64,80 56,98 46,82 28,94 27,73 7,72 17,55 3,40 23,35 18,14 38,20"/></svg><b>NO<br>MAIDA</b></span>
-    <span class="sticker s-google">4.9 ★ on Google</span>
+  <div class="cartouche">
+    <h1 class="hero-title">Freshness is<br>a journey.</h1>
+  </div>
+  <p class="hero-path"><span>From the farmer.<i></i>To the flour.</span><i class="mid"></i><span>To the kitchen.<i></i>To your table.</span></p>
+
+  <div class="hero-stage" aria-label="Fresh from our kitchen">
+    <figure class="hp hp-left"><img src="assets/img/croissant-butter.jpg" alt="Whole-wheat croissant"></figure>
+    <figure class="hp hp-center">
+      <img src="assets/img/bread-whole-wheat.jpg" alt="Organic whole wheat bread, sliced">
+      <svg class="hp-ring" viewBox="0 0 300 300" aria-hidden="true"><defs><path id="hpRing" d="M150,150 m-128,0 a128,128 0 1,1 256,0 a128,128 0 1,1 -256,0"/></defs>
+        <text><textPath href="#hpRing" textLength="800" lengthAdjust="spacing">FROM THE FARMER · TO THE FLOUR · TO THE KITCHEN · TO YOUR TABLE ·</textPath></text></svg>
+    </figure>
+    <figure class="hp hp-right"><img src="assets/img/gelato-pistachio.jpg" alt="Pistachio gelato"></figure>
   </div>
 
   <div class="hero-cta">
-    <a href="#menu" class="btn btn-navy">See the menu</a>
-    <a href="#" class="btn btn-white js-wa" data-msg="Hi Creamy Delight! I'd like to order…">Order on WhatsApp</a>
+    <a href="#menu" class="btn btn-navy">Explore the Menu</a>
+    <a href="#story" class="btn btn-white">Discover Our Story</a>
   </div>
-</section>
 
-<!-- moving tape banners -->
-<div class="tapes" aria-hidden="true">
-  <div class="tape t1"><div>GELATO ✦ CAKES ✦ BREADS ✦ COOKIES ✦ CROISSANTS ✦ PIZZAS ✦ GELATO ✦ CAKES ✦ BREADS ✦ COOKIES ✦ CROISSANTS ✦ PIZZAS ✦&nbsp;</div></div>
-  <div class="tape t2"><div>FRESHLY GROUND WHEAT ✦ BAKED NEXT MORNING ✦ SWEETENED WITH MISHRI ✦ FRESHLY GROUND WHEAT ✦ BAKED NEXT MORNING ✦ SWEETENED WITH MISHRI ✦&nbsp;</div></div>
-</div>
+  <div class="ribbon" aria-hidden="true"><div>Freshly ground wheat · Baked fresh every morning · No maida · Sweetened with mishri · Naturally delicious · Freshly ground wheat · Baked fresh every morning · No maida · Sweetened with mishri · Naturally delicious ·&nbsp;</div></div>
+</section>
 
 <!-- ============ 4. THE LINE: UK → US → India, drawing itself ============ -->
 <section class="journey" id="journey">
@@ -289,9 +292,9 @@
 <section class="visit" id="visit">
   <div class="visit-card reveal">
     <p class="label-kicker">Visit the café</p>
-    <h2>Kondapur, <em>till midnight.</em></h2>
+    <h2>Kondapur, <em>till 1 AM.</em></h2>
     <p class="addr" id="addr">G3, Ground Floor, SMR Vinay Iconia Plaza, Botanical Garden Road, opp. Aparna Luxor Apartments, Kondapur, Hyderabad</p>
-    <p class="hours">Open every day · 8 AM – 12 midnight</p>
+    <p class="hours">Open every day · 8 AM – 1 AM</p>
     <div class="countdown" id="countdown"></div>
     <div class="visit-btns">
       <a class="btn btn-navy" href="https://maps.app.goo.gl/UXYoqAKsunfEuxSb9" target="_blank" rel="noopener">Get directions</a>
@@ -349,5 +352,6 @@
 
 <script src="script.js"></script>
 <script src="assets/js/intro.js"></script>
+<script src="assets/js/hero.js"></script>
 </body>
 </html>

@@ -1,0 +1,74 @@
+/* =========================================================
+   Creamy Delight — header + hero ("Freshness is a journey.")
+   Bawaal-style bling (sunburst, ornate cartouche, pearl rings, dotted gold trims)
+   kept in the brand's natural blue & white, with small Leo-gold details.
+   ========================================================= */
+:root{--gold:#E2A93B;--gold-l:#F6D58A}
+
+/* ---------- header: no more white slab — floats on the page, frosts when you scroll ---------- */
+.nav{position:sticky;top:0;z-index:50;margin:0;width:100%;height:68px;background:transparent;border-radius:0;box-shadow:none;
+  padding:0 max(4vw,14px);display:flex;align-items:center;gap:20px;transition:background .3s, box-shadow .3s}
+.nav.scrolled{background:rgba(191,226,245,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 6px 20px rgba(19,41,75,.1)}
+.nav-logo img{width:50px;height:50px;border-radius:50%;box-shadow:0 0 0 3px #fff, 0 6px 14px rgba(19,41,75,.2)}
+.nav-links a{font-family:var(--cd-sub,"Yeseva One",serif);font-weight:400}
+.nav-order{margin-left:auto;display:inline-flex;align-items:center;gap:8px;border:2px solid #fff;border-radius:30px;padding:10px 12px 10px 18px;cursor:pointer;
+  background:linear-gradient(135deg,#F3A0B1 0%,#E0607A 100%);color:#fff;font:17px "Yeseva One",Georgia,serif;letter-spacing:.3px;
+  box-shadow:0 8px 20px -6px rgba(218,61,88,.55)}
+.nav-order .count{margin-left:0;background:#fff;color:var(--navy);font:600 12px system-ui,sans-serif;min-width:24px;height:24px;border-radius:12px}
+.nav-order:hover{filter:saturate(1.15)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;margin-top:-68px;padding:84px 4vw 0;text-align:center;overflow:hidden;background:transparent!important}
+/* sunburst rays behind everything, fading into the tie-dye */
+.hero::before{content:"";position:absolute;left:50%;top:56%;width:220vmax;height:220vmax;translate:-50% -50%;z-index:-1;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg, rgba(255,255,255,.55) 0deg 6deg, rgba(255,255,255,0) 6deg 12deg);
+  -webkit-mask:radial-gradient(closest-side, #000 6%, rgba(0,0,0,.6) 18%, transparent 34%);mask:radial-gradient(closest-side, #000 6%, rgba(0,0,0,.6) 18%, transparent 34%);
+  animation:hero-rays 120s linear infinite}
+@keyframes hero-rays{to{rotate:360deg}}
+/* dotted gold trim, like the edge of a printed label */
+.hero-trim{height:10px;margin:0 -4vw 18px;background:
+  radial-gradient(circle, var(--gold) 1.6px, transparent 2.2px) 0 50%/12px 10px repeat-x, var(--navy)}
+
+.status-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.status-chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.9);border-radius:30px;padding:7px 14px;font-size:13px;box-shadow:0 4px 12px rgba(19,41,75,.08)}
+
+/* the ornate white cartouche holding the headline */
+.cartouche{position:relative;margin:22px auto 0;width:min(94vw,640px);padding:clamp(34px,7vw,54px) clamp(40px,9vw,80px);
+  background:url(../deco/cartouche.svg) center/100% 100% no-repeat;filter:drop-shadow(0 14px 22px rgba(19,41,75,.16))}
+.hero-title{margin:0;font:800 clamp(38px,9.6vw,74px)/1 "Bodoni Moda",Georgia,serif;letter-spacing:-.01em;color:var(--navy);
+  text-shadow:1px 1px 0 #F3A0B1, 2px 2px 0 #F3A0B1, 3px 3px 0 #E88EA0, 4px 4px 0 #DDA0A8}
+.hero-path{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0;margin:16px auto 0;max-width:900px;font:clamp(17px,4.4vw,21px)/1.4 "Yeseva One",Georgia,serif;color:var(--navy)}
+.hero-path span{white-space:nowrap}
+.hero-path i{display:inline-block;width:7px;height:7px;margin:0 10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px #fff;vertical-align:middle}
+@media (max-width:620px){.hero-path{flex-direction:column;align-items:center}.hero-path i.mid{display:none}}
+
+/* products: one big medallion with turning words, two smaller ones either side */
+.hero-stage{position:relative;height:min(86vw,500px);max-width:760px;margin:12px auto 0}
+.hp{position:absolute;margin:0;border-radius:50%;padding:8px;background:#fff;will-change:transform;
+  box-shadow:0 0 0 3px var(--navy), 0 0 0 7px #fff, 0 22px 40px -10px rgba(19,41,75,.35)}
+.hp::after{content:"";position:absolute;inset:3px;border-radius:50%;border:2px dotted var(--gold);pointer-events:none}
+.hp img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.hp-center{left:50%;top:48%;width:min(48vw,280px);aspect-ratio:1;translate:-50% -50%;z-index:3}
+.hp-left{left:2%;bottom:2%;width:min(34vw,190px);aspect-ratio:1;z-index:4}
+.hp-right{right:2%;top:2%;width:min(32vw,180px);aspect-ratio:1;z-index:2}
+.hp-ring{position:absolute;inset:-26%;width:152%;height:152%;pointer-events:none;animation:hp-spin 30s linear infinite}
+.hp-ring text{font:600 15px "Yeseva One",Georgia,serif;letter-spacing:2px;fill:var(--navy)}
+@keyframes hp-spin{to{rotate:360deg}}
+
+.hero-cta{position:relative;z-index:5;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.hero-cta .btn{font:17px "Yeseva One",Georgia,serif;padding:14px 26px}
+.hero-cta .btn-white{box-shadow:inset 0 0 0 2px var(--navy)}
+
+/* the ribbon of moving words passing through the page */
+.ribbon{position:relative;z-index:6;margin:34px -6vw 0;transform:rotate(-3deg);overflow:hidden;white-space:nowrap;padding:12px 0;color:#fff;
+  font:clamp(18px,4.6vw,24px) "Yeseva One",Georgia,serif;letter-spacing:.5px;
+  background:radial-gradient(circle, var(--gold) 1.5px, transparent 2px) 0 3px/12px 8px repeat-x, radial-gradient(circle, var(--gold) 1.5px, transparent 2px) 0 calc(100% - 3px)/12px 8px repeat-x, var(--navy);
+  box-shadow:0 12px 26px -10px rgba(19,41,75,.5)}
+.ribbon div{display:inline-block;animation:ribbon 34s linear infinite}
+@keyframes ribbon{to{transform:translateX(-50%)}}
+
+@media (min-width:900px){
+  .hero-stage{height:460px}
+  .hp-left{left:6%;bottom:6%}.hp-right{right:6%;top:4%}
+}
+@media (prefers-reduced-motion:reduce){.hero::before,.hp-ring,.ribbon div{animation:none}}

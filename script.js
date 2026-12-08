@@ -10,7 +10,7 @@
    ========================================================= */
 
 const WHATSAPP = '919550706888';            // owner-confirmed number for orders
-const OPEN_HOUR = 8, CLOSE_HOUR = 24;        // café: every day, 8 AM – 12 midnight
+const OPEN_HOUR = 8, CLOSE_HOUR = 25;        // every day, 8 AM – 1 AM (25 = 1 AM next day) — Kondapur café and Nizampet kitchen
 const MAPS = 'https://maps.app.goo.gl/UXYoqAKsunfEuxSb9';
 const ADDRESS = 'G3, Ground Floor, SMR Vinay Iconia Plaza, Botanical Garden Road, opp. Aparna Luxor Apartments, Kondapur, Hyderabad';
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -28,21 +28,24 @@ function istNow(){
   const now = new Date();
   return new Date(now.getTime() + (now.getTimezoneOffset() + 330) * 60000);
 }
+// both places keep the same hours: 8 AM – 1 AM, every day
+const PLACES = [
+  { el:'#statusCafe',    name:'Kondapur Café' },
+  { el:'#statusKitchen', name:'Nizampet Central Kitchen' }
+];
 function updateStatus(){
   const t = istNow(), h = t.getHours() + t.getMinutes()/60;
-  const open = h >= OPEN_HOUR && h < CLOSE_HOUR;
-  const chip = $('#statusChip');
-  chip.classList.toggle('open', open);
-  let left = '';
-  if (open){
-    const mins = Math.round((CLOSE_HOUR - h) * 60);
-    left = `${Math.floor(mins/60)}h ${mins%60}m`;
-    chip.querySelector('span').textContent = 'Open now · till 12 midnight · Kondapur';
-    $('#countdown').innerHTML = `🟢 Open right now — you've got <b>${left}</b> for a midnight-worthy scoop.`;
-  } else {
-    chip.querySelector('span').textContent = 'Closed now · opens 8 AM · Kondapur';
-    $('#countdown').innerHTML = `🌙 We're closed right now. Doors open at <b>8 AM</b> — fresh bread waiting.`;
-  }
+  const open = h >= OPEN_HOUR || h < CLOSE_HOUR - 24;          // 8:00 → 24:59, then 0:00 → 0:59
+  const minsLeft = Math.round(((h >= OPEN_HOUR ? CLOSE_HOUR : CLOSE_HOUR - 24) - h) * 60);
+  PLACES.forEach(p => {
+    const chip = $(p.el); if (!chip) return;
+    chip.classList.toggle('open', open);
+    chip.querySelector('span').textContent = open ? `${p.name} · Open now · till 1 AM` : `${p.name} · Closed · opens 8 AM`;
+  });
+  const cd = $('#countdown'); if (!cd) return;
+  cd.innerHTML = open
+    ? `🟢 Open right now — you've got <b>${Math.floor(minsLeft/60)}h ${minsLeft%60}m</b> for a late-night scoop.`
+    : `🌙 We're closed right now. Doors open at <b>8 AM</b> — fresh bread waiting.`;
 }
 updateStatus(); setInterval(updateStatus, 60000);
 
@@ -246,15 +249,8 @@ $('#bottles').addEventListener('click', e => {
 $('#letterClose').addEventListener('click', () => { $('#letter').hidden = true; document.querySelectorAll('.bottle').forEach(x=>x.classList.remove('open')); });
 
 /* =========================================================
-   6. HERO PLATES SWAP · SCROLL REVEALS · FORM · COPY ADDRESS
+   6. SCROLL REVEALS · FORM · COPY ADDRESS  (hero motion lives in assets/js/hero.js)
    ========================================================= */
-const plateImgs = ['plate-chocolate.png','plate-strawberry.png','plate-caramel.png','plate-vanilla.png'];
-let pi = 0;
-if (!reduceMotion) setInterval(() => {
-  const el = $('#centerPlate'); el.style.opacity = 0;
-  setTimeout(() => { pi = (pi+1)%plateImgs.length; el.src = 'assets/img/'+plateImgs[pi]; el.style.opacity = 1; }, 500);
-}, 3500);
-
 const io = new IntersectionObserver(entries => entries.forEach(en => {
   if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
 }), {threshold:.2});
