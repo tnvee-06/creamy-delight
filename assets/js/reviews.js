@@ -33,7 +33,20 @@
     io.observe(el);
   }
   arrive(studio, function () { setTimeout(function () { if (cur < 0) open(0); }, reduce ? 0 : 900); });
-  arrive(document.getElementById('rvCount'));
+  /* 250 repeat customers: count up once when it first comes into view */
+  var cnt = document.getElementById('rvCnt'), TARGET = 250;
+  var canAnimate = !reduce && ('IntersectionObserver' in window) && ('requestAnimationFrame' in window);
+  if (canAnimate) cnt.textContent = '0';
+  arrive(document.getElementById('rvCount'), function () {
+    if (!canAnimate) { cnt.textContent = String(TARGET); return; }
+    var t0 = null, D = 1600;
+    (function step(t) {
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3);
+      cnt.textContent = String(Math.round(TARGET * e));
+      if (k < 1) requestAnimationFrame(step); else cnt.textContent = String(TARGET);
+    })(performance.now());
+  });
   arrive(root.querySelector('.rv-open'));
 
   /* suggestion card */

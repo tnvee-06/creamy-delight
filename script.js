@@ -19,6 +19,11 @@ const $ = s => document.querySelector(s);
 /* ---------- helpers ---------- */
 function waLink(text){ return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`; }
 function rupees(n){ return '₹' + n.toLocaleString('en-IN'); }
+function openOut(url){ const a=document.createElement('a'); a.href=url; a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); }
+function copyText(txt, okMsg){
+  const done=()=>toast(okMsg), fb=()=>{ const ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); let ok=false; try{ok=document.execCommand('copy')}catch(e){} ta.remove(); ok?done():toast(txt); };
+  (navigator.clipboard && window.isSecureContext) ? navigator.clipboard.writeText(txt).then(done,fb) : fb();
+}
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),1800); }
 
 /* =========================================================
@@ -288,17 +293,31 @@ const GELATO = [
    5b. CAKE COUNTER (size toggle changes the price)
    ========================================================= */
 const counterCakes = MENU[0].items.filter(c=>c.img && c.sizes);
-$('#cakeTrack').innerHTML = counterCakes.map((c,i)=>`${i===1?'<div class="ck-rail">':''}<article class="cake-card${i===0?' ck-feature':''}" data-i="${i}">
+const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+$('#cakeTrack').innerHTML = counterCakes.map((c,i)=>`${i===1?'<div class="ck-rail">':''}<article class="cake-card${i===0?' ck-feature':''}" data-i="${i}" id="cake-${slug(c.n)}">
    <div class="ph">${c.badge==='Best-seller'?`<span class="ck-best">${GSTAR}Best-seller</span>`:''}<img src="assets/img/${c.img}" alt="${c.n}" loading="lazy"></div>
    <h3>${c.n}</h3><p>${c.d}</p>
    <div class="size-toggle">${c.sizes.map((s,j)=>`<button data-j="${j}" class="${j===1?'on':''}">${s[0]}</button>`).join('')}</div>
-   <div class="cake-row"><span class="price">${rupees(c.sizes[1][1])}</span><button class="add">Add +</button></div></article>`).join('') + '</div>';
+   <div class="cake-row"><span class="price">${rupees(c.sizes[1][1])}</span><button class="add">Add +</button></div>
+   <div class="ck-acts"><button class="ck-wa" type="button" aria-label="Order ${c.n} on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.4.7 4.7 1.9 6.6L3 29l7.1-2.2c1.8 1 3.8 1.5 5.9 1.5 7 0 12.6-5.6 12.6-12.6S23 3 16 3z"/></svg>Order on WhatsApp</button><button class="ck-share" type="button" aria-label="Share ${c.n}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="19" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4" stroke="currentColor" stroke-width="1.8"/></svg>Share</button></div></article>`).join('') + '</div>';
 $('#cakeTrack').addEventListener('click', e => {
   const card = e.target.closest('.cake-card'); if(!card) return;
   const cake = counterCakes[card.dataset.i];
   if (e.target.dataset.j !== undefined){
     card.querySelectorAll('.size-toggle button').forEach(b=>b.classList.toggle('on', b===e.target));
     card.querySelector('.price').textContent = rupees(cake.sizes[e.target.dataset.j][1]);
+  }
+  const selJ = [...card.querySelectorAll('.size-toggle button')].findIndex(b=>b.classList.contains('on'));
+  if (e.target.closest('.ck-wa')){
+    const sz = cake.sizes[selJ<0?1:selJ];
+    openOut(waLink(`Hi Creamy Delight! I'd like to order:\n• ${cake.n} — ${sz[0]} (${rupees(sz[1])})\n\nCould you please confirm availability?`));
+    return;
+  }
+  if (e.target.closest('.ck-share')){
+    const url = location.href.split('#')[0] + '#' + card.id, title = cake.n + ' — Creamy Delight';
+    if (navigator.share) { navigator.share({ title, text: title, url }).catch(()=>{}); }
+    else copyText(url, 'Link copied · ' + cake.n);
+    return;
   }
   if (e.target.classList.contains('add')){
     const j = [...card.querySelectorAll('.size-toggle button')].findIndex(b=>b.classList.contains('on'));
@@ -328,3 +347,23 @@ document.querySelectorAll('.reveal,.why-card,.journey,.stack,.rise').forEach(el 
 /* cake enquiry now lives in assets/js/atelier.js */
 
 /* copy address lives in assets/js/visit.js */
+
+/* =========================================================
+   Mobile order bar · shared cake links
+   ========================================================= */
+(function(){
+  const mb = $('#mbOrder'), mc = $('#mbCount'); if (!mb) return;
+  const sync = () => { const n = cart.reduce((s,r)=>s+r.qty,0); mc.textContent = n; mc.hidden = !n; };
+  const _render = renderCart; renderCart = function(){ _render(); sync(); };
+  mb.addEventListener('click', () => {
+    if (cart.length) { renderCart(); $('#cart').hidden = false; }
+    else openOut(waLink("Hi Creamy Delight! I'd like to place an order."));
+  });
+  sync();
+})();
+(function(){
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!/^cake-/.test(id)) return;
+  const el = document.getElementById(id); if (!el) return;
+  setTimeout(() => { el.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' }); el.classList.add('shared'); }, 400);
+})();

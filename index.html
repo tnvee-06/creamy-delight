@@ -680,7 +680,7 @@
             <label><input type="radio" name="occasion" value="Other"><span>Other</span></label>
           </div>
         </fieldset>
-        <label class="cm-f">2 · When do you need the cake? <i>*</i><input name="date" type="date" required></label>
+        <label class="cm-f">2 · When do you need the cake? <i>*</i><input name="date" type="date" required aria-describedby="leadNote"><small class="cm-lead" id="leadNote">Please order at least 24 hours in advance.</small></label>
         <fieldset class="cm-occ"><legend>3 · What size would you like? <i>*</i></legend>
           <div class="cm-chips">
             <label><input type="radio" name="size" value="0.5 kg"><span>0.5 kg</span></label>
@@ -779,7 +779,7 @@
   </div>
 
   <div class="rv-count" id="rvCount">
-    <p class="rv-num-big" aria-label="250 plus"><span>2</span><span>5</span><span>0</span><span>+</span></p>
+    <p class="rv-num-big" aria-label="250 plus"><span class="rv-cnt" id="rvCnt" aria-hidden="true">250</span><span aria-hidden="true">+</span></p>
     <p class="rv-count-l">Repeat customers</p>
     <p class="rv-count-q">“And every suggestion gives us another reason to keep creating.”</p>
   </div>
@@ -860,7 +860,7 @@
       <p class="vz-name">Creamy Delight <span>Italian Gelatos and Artisan Bakery</span></p>
       <p class="vz-addr" id="vzAddr">G3, Ground Floor, SMR Vinay Iconia Plaza, Botanical Garden Road, opposite Aparna Luxor Apartments, Kondapur, Hyderabad, Telangana, India.</p>
       <div class="vz-acts">
-        <a class="vz-btn primary" href="https://maps.app.goo.gl/UXYoqAKsunfEuxSb9" target="_blank" rel="noopener">Get directions <span aria-hidden="true">→</span></a>
+        <a class="vz-btn primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Creamy%20Delight%2C%20G3%2C%20Ground%20Floor%2C%20SMR%20Vinay%20Iconia%20Plaza%2C%20Botanical%20Garden%20Road%2C%20Kondapur%2C%20Hyderabad%2C%20Telangana" target="_blank" rel="noopener">Get directions <span aria-hidden="true">→</span></a>
         <button type="button" class="vz-btn" id="vzCopy">Copy address</button>
       </div>
       <p class="vz-copied" id="vzCopied" role="status" aria-live="polite"></p>
@@ -936,6 +936,11 @@
   <p class="foot-small credit">A student project by Tanvee, IIM Bangalore (IIMBx Web Development), built with the owner's permission. <button id="replayIntro" class="linkish">Replay the intro</button></p>
 </footer>
 
+<!-- mobile order bar -->
+<nav class="mob-bar" aria-label="Quick order">
+  <a href="#menu" class="mb-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</a>
+  <button type="button" class="mb-order" id="mbOrder"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.4.7 4.7 1.9 6.6L3 29l7.1-2.2c1.8 1 3.8 1.5 5.9 1.5 7 0 12.6-5.6 12.6-12.6S23 3 16 3z"/></svg>WhatsApp order <span class="mb-count" id="mbCount" hidden>0</span></button>
+</nav>
 <!-- floating WhatsApp -->
 <a href="#" class="wa-float js-wa" data-msg="Hi Creamy Delight! I'd like to order…" aria-label="Order on WhatsApp">
   <svg viewBox="0 0 32 32"><path fill="#fff" d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.4.7 4.7 1.9 6.6L3 29l7.1-2.2c1.8 1 3.8 1.5 5.9 1.5 7 0 12.6-5.6 12.6-12.6S23 3 16 3zm0 22.9c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.2 1.3 1.4-4.1-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.5 9.8 10.2 5.1 16 5.1s10.5 4.7 10.5 10.4S21.8 25.9 16 25.9zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg>
