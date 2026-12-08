@@ -10,8 +10,7 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   /* ---------- header frosts on scroll (same as homepage) ---------- */
-  var nav = $('.nav');
-  function navState() { if (nav) nav.classList.toggle('scrolled', window.scrollY > 20); }
+  function navState() {}
 
   /* ---------- reveal once in view ---------- */
   var revealTargets = $$('.os-hero, .book, .rc, .os-table, .os-team, .os-end, .os-why .pg-wheat');
@@ -29,7 +28,6 @@
     revealTargets.forEach(function (el) { io.observe(el); });
   }
   // the hero should open straight away
-  requestAnimationFrame(function () { var h = $('.os-hero'); if (h) h.classList.add('in'); });
   $$('.os-why .pg-wheat').forEach(function (s) { s.classList.add('in'); });
 
   /* ---------- 3. one grain of wheat ---------- */

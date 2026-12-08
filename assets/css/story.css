@@ -3,21 +3,22 @@
    Sky blue, white, cream, navy + restrained pastels.
    Display: Bodoni Moda · Body: DM Sans · Hand: Caveat (sparingly)
    ========================================================= */
-:root{
+ .os-wrap{
   --sky:#A9D6F0; --sky-l:#BFE2F5; --sky-xl:#EAF6FC; --blue:#8FCBEE;
   --navy:#13294B; --navy2:#2B4B6E; --cream:#FBF6EC; --paper:#F8F0E0; --paper2:#F1E5CE;
   --rose:#F6D2D5; --mauve:#EBD3E3; --butter:#FBE7B5;
   --disp:"Bodoni Moda",Georgia,serif; --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --hand:"Caveat","Bradley Hand",cursive;
   --ease:cubic-bezier(.22,.61,.36,1);
 }
-body.os{font-family:var(--sans);background:var(--sky-xl);color:var(--navy);line-height:1.6}
+.os-wrap{font-family:var(--sans);color:var(--navy);line-height:1.6;overflow-x:clip}
 .skip{position:absolute;left:-999px;top:8px;z-index:100;background:#fff;padding:8px 14px;border-radius:8px}
 .skip:focus{left:8px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .os .nav{position:fixed;left:0;right:0}
 .os .nav-links a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px}
 .os .nav-order{text-decoration:none;display:inline-flex;align-items:center}
-.os main section{position:relative}
+.os-wrap section{position:relative}
+.os-wrap .os-why,.os-wrap .os-grain,.os-wrap .os-em,.os-wrap .os-recipe,.os-wrap .os-table,.os-wrap .os-team{scroll-margin-top:70px}
 
 /* shared type */
 .os-kicker{font:600 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--navy2);text-align:center;margin-bottom:18px}
@@ -364,3 +365,6 @@ body.os{font-family:var(--sans);background:var(--sky-xl);color:var(--navy);line-
   .ink .grains{opacity:1}
   .gr-photo img{opacity:1}
 }
+
+/* on the homepage: Our Story flows straight on from the flight */
+.jny + .os-wrap .os-hero{margin-top:clamp(-90px,-8vw,-50px);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 140px);mask-image:linear-gradient(180deg,transparent 0,#000 140px)}
