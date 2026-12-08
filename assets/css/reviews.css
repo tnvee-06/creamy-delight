@@ -1,0 +1,100 @@
+/* =========================================================
+   CREAMY DELIGHT — Chapter 06: the people and the community
+   ========================================================= */
+.rvx{--n:#13294B;--n2:#2B4B6E;--sky:#A9D6F0;--rose:#F6D2D5;--acc:#9BC46F;--acc2:#C9A27A;--ease:cubic-bezier(.22,.61,.36,1);
+  padding:clamp(70px,9vw,120px) 5vw clamp(60px,8vw,100px)!important;color:var(--n);font-family:"DM Sans",system-ui,sans-serif;overflow:hidden}
+.rv-open{text-align:center;opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s var(--ease)}
+.rv-open.in{opacity:1;transform:none}
+.rv-k{margin:0;font:600 12px/1.4 "DM Sans",system-ui,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#C2456A}
+.rv-h{margin:12px 0 0;font:500 clamp(40px,6vw,80px)/1.02 "Bodoni Moda",Georgia,serif}
+.rv-h em{font-style:italic;color:#A64F82}
+.rv-rating{margin:16px 0 0;font:600 14px "DM Sans",system-ui,sans-serif;letter-spacing:.06em}
+.rv-stars,.rv-stars2{color:#E8A93B;letter-spacing:.12em}
+
+/* studio: contrasting panels, a ribbon, three keepsakes and the letter */
+.rv-studio{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center;max-width:1240px;margin:clamp(36px,5vw,60px) auto 0;padding:clamp(30px,4vw,56px);border-radius:28px;isolation:isolate;overflow:hidden}
+.rv-panels{position:absolute;inset:0;z-index:-2;display:grid;grid-template-columns:1.1fr .9fr 1fr}
+.rv-panels i{display:block;transform:translateY(102%);transition:transform .8s cubic-bezier(.7,0,.2,1)}
+.rv-panels i:nth-child(1){background:var(--sky)}.rv-panels i:nth-child(2){background:var(--n);transition-delay:.08s}.rv-panels i:nth-child(3){background:var(--rose);transition-delay:.16s}
+.rv-studio.in .rv-panels i{transform:none}
+.rv-ribbon{position:absolute;left:0;top:18%;width:100%;height:46%;z-index:-1;pointer-events:none}
+.rv-ribbon path{fill:none;stroke:#fff;stroke-width:16;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s var(--ease) .5s;opacity:.85}
+.rv-studio.in .rv-ribbon path{stroke-dashoffset:0}
+.rv-objects{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end;min-height:260px}
+.rv-obj{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px;border-radius:18px;
+  opacity:0;transform:translateY(-40px) rotate(var(--r,0deg));transition:opacity .5s ease,transform .7s cubic-bezier(.2,1.3,.4,1),filter .4s}
+.o1{--r:-6deg}.o2{--r:5deg;margin-bottom:46px}.o3{--r:-3deg}
+.rv-studio.in .rv-obj{opacity:1;transform:rotate(var(--r))}
+.rv-studio.in .o2{transition-delay:.12s}.rv-studio.in .o3{transition-delay:.24s}
+.rv-obj svg{width:100%;max-width:170px;filter:drop-shadow(0 14px 16px rgba(19,41,75,.25))}
+.rv-obj:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.rv-tag{font:600 11px/1 "DM Sans",system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:var(--n);padding:7px 11px;border-radius:99px}
+.rv-obj:hover{transform:rotate(0) translateY(-6px)!important}
+.rv-obj.on{transform:rotate(0) translateY(-14px) scale(1.14)!important;z-index:2}
+.rv-obj.back{filter:saturate(.55) brightness(.92);opacity:.62!important;transform:rotate(var(--r)) scale(.88)!important}
+.rv-obj .seal,.rv-obj .tie,.rv-obj .flap{transform-box:fill-box;transform-origin:center;transition:transform .55s cubic-bezier(.4,0,.2,1),opacity .45s ease}
+.rv-obj.on .seal{transform:translate(28px,-34px) rotate(40deg);opacity:0}
+.rv-obj.on .tie{opacity:0;transform:scaleY(.2)}
+.rv-obj.on .flap{transform-origin:50% 0;transform:scaleY(-1)}
+/* the letter */
+.rv-letter{perspective:1400px}
+.rv-paper{position:relative;background:#FFFDF8;border-radius:6px;padding:clamp(24px,3vw,40px);min-height:250px;box-shadow:0 30px 50px rgba(19,41,75,.25);
+  background-image:repeating-linear-gradient(transparent 0 33px,rgba(169,214,240,.3) 33px 34px);border-top:6px solid var(--acc);transition:border-color .4s}
+.rv-paper::after{content:"";position:absolute;right:18px;top:-14px;width:44px;height:28px;background:var(--acc2);clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%);transition:background .4s}
+.rv-letter.unfold .rv-paper{animation:unfold .65s cubic-bezier(.2,.9,.3,1)}
+@keyframes unfold{0%{transform:rotateX(-75deg) scaleY(.4);transform-origin:top;opacity:0}60%{opacity:1}100%{transform:none}}
+.rv-letter.unfold .rv-body > *{animation:rvIn .5s ease both}
+.rv-letter.unfold .rv-quote{animation-delay:.25s}.rv-letter.unfold .rv-from{animation-delay:.45s}
+@keyframes rvIn{from{opacity:0;transform:translateY(8px)}}
+.rv-hint{margin:70px 0 0;text-align:center;font:italic 400 20px "Bodoni Moda",Georgia,serif;color:var(--n2)}
+.rv-num{margin:0;font:600 11px "DM Sans",system-ui,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--n2)}
+.rv-stars2{margin:8px 0 0;font-size:18px}
+.rv-quote{margin:14px 0 0;font:italic 400 clamp(20px,2.2vw,27px)/1.42 "Bodoni Moda",Georgia,serif;color:var(--n)}
+.rv-from{margin:18px 0 0;font:500 14px "DM Sans",system-ui,sans-serif;letter-spacing:.04em}
+.rv-from b{font:700 20px "Caveat","Bradley Hand",cursive;letter-spacing:0;color:#C2456A;margin-right:4px}
+
+/* 250+ */
+.rv-count{text-align:center;margin:clamp(70px,9vw,120px) auto 0;max-width:720px}
+.rv-num-big{margin:0;font:500 clamp(84px,14vw,180px)/.9 "Bodoni Moda",Georgia,serif;display:flex;justify-content:center;overflow:hidden;padding-bottom:.08em}
+.rv-num-big span{display:inline-block;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.9,.2,1)}
+.rv-num-big span:nth-child(2){transition-delay:.08s}.rv-num-big span:nth-child(3){transition-delay:.16s}.rv-num-big span:nth-child(4){transition-delay:.3s;color:#C2456A}
+.rv-count.in .rv-num-big span{transform:none}
+.rv-count-l{margin:6px 0 0;font:600 13px "DM Sans",system-ui,sans-serif;letter-spacing:.34em;text-transform:uppercase}
+.rv-count-q{margin:16px 0 0;font:italic 400 clamp(19px,2vw,24px)/1.4 "Bodoni Moda",Georgia,serif;color:var(--n2);opacity:0;transition:opacity .8s ease .7s}
+.rv-count.in .rv-count-q{opacity:1}
+
+/* suggestion card */
+.sg{display:flex;flex-direction:column;align-items:center;margin:clamp(60px,8vw,100px) auto 0;perspective:1200px}
+.sg-card{all:unset;box-sizing:border-box;cursor:pointer;position:relative;width:min(100%,360px);padding:30px 26px 22px;background:#FFF9E8;border-radius:3px;transform:rotate(-2.5deg);
+  box-shadow:0 18px 30px rgba(19,41,75,.18),0 1px 0 rgba(0,0,0,.04);transition:transform .5s cubic-bezier(.2,1.3,.4,1)}
+.sg-card:hover{transform:rotate(0) translateY(-4px)}
+.sg-card:focus-visible{outline:3px solid #C2456A;outline-offset:4px}
+.sg-front{display:flex;flex-direction:column;gap:10px;text-align:center}
+.sg-front b{font:700 clamp(24px,2.6vw,30px)/1.15 "Caveat","Bradley Hand",cursive;color:var(--n)}
+.sg-front i{font:600 11px "DM Sans",system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;font-style:normal;color:#C2456A}
+.sg-pin{position:absolute;left:50%;top:-12px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F9CDD5,#DA3D58);box-shadow:0 3px 5px rgba(0,0,0,.25)}
+.sg.open .sg-card{transform:rotate(0) rotateX(12deg)}
+.sg-in{width:min(100%,360px);margin-top:-4px;padding:24px 26px 26px;background:#fff;border-radius:0 0 6px 6px;box-shadow:0 18px 30px rgba(19,41,75,.12);text-align:center;transform-origin:top;animation:sgOpen .5s cubic-bezier(.2,.9,.3,1)}
+@keyframes sgOpen{from{transform:rotateX(-80deg);opacity:0}to{transform:none;opacity:1}}
+.sg-line{margin:0;font:italic 400 19px/1.45 "Bodoni Moda",Georgia,serif}
+.sg-btn{display:inline-flex;align-items:center;gap:10px;margin-top:18px;min-height:50px;padding:0 22px;border-radius:99px;background:var(--n);color:#fff;text-decoration:none;font:600 14px "DM Sans",system-ui,sans-serif}
+
+/* responsive */
+@media (max-width:900px){
+  .rv-studio{grid-template-columns:1fr;padding:26px 16px}
+  .rv-panels{grid-template-columns:1fr;grid-template-rows:1.1fr .9fr 1fr}
+  .rv-objects{min-height:0;max-width:560px;width:100%;margin:0 auto}
+  .o2{margin-bottom:22px}
+  .rv-ribbon{top:6%;height:30%}
+}
+@media (max-width:560px){
+  .rv-obj svg{max-width:96px}
+  .rv-tag{font-size:9.5px;letter-spacing:.12em;padding:6px 8px}
+  .rv-obj.on{transform:rotate(0) translateY(-8px) scale(1.1)!important}
+  .rv-paper{min-height:0}
+  .rv-hint{margin:30px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  .rvx *,.rvx *::before,.rvx *::after{animation:none!important;transition:none!important}
+  .rv-panels i,.rv-num-big span{transform:none}.rv-obj,.rv-open,.rv-count-q{opacity:1}.rv-ribbon path{stroke-dashoffset:0}
+}

@@ -314,22 +314,7 @@ const REVIEWS = [
  {t:'Absolutely loved the gelato and coffee! Everything was delicious and fresh, and the ambiance was cozy, relaxing… definitely worth visiting!!', who:'Madhavi · Google review · Aug 2026', c:'#F6D2D5'},
  {t:'Mango gelato tasted just like biting in to a fresh fruit, not very sweet but very flavourful. Texture of the gelato was creamy, smooth and dense.', who:'Rajesh · Google review · Oct 2026', c:'#FBE7B5'}
 ];
-$('#bottles').innerHTML = REVIEWS.map((r,i)=>`<button class="bottle" data-i="${i}" aria-label="Open review ${i+1}">
- <svg viewBox="0 0 110 230"><g class="cork"><rect x="40" y="10" width="30" height="30" rx="6" fill="#C9A27A"/></g>
-  <path d="M42 40 H68 V70 C92 84 100 104 100 130 V200 C100 214 90 224 76 224 H34 C20 224 10 214 10 200 V130 C10 104 18 84 42 70 Z" fill="rgba(255,255,255,.7)" stroke="#13294B" stroke-width="3"/>
-  <path d="M16 150 H94 V200 C94 210 86 218 76 218 H34 C24 218 16 210 16 200 Z" fill="${r.c}"/>
-  <rect x="34" y="120" width="42" height="60" rx="4" fill="#FFFDF6" transform="rotate(-6 55 150)"/>
-  <g class="tag"><path d="M55 44 L80 74" stroke="#13294B" stroke-width="2"/><rect x="70" y="72" width="34" height="46" rx="8" fill="#13294B"/><text x="87" y="98" text-anchor="middle" font-size="9" font-family="Poppins" fill="#fff">CD</text></g>
- </svg><span>Pull the cork</span></button>`).join('');
-$('#bottles').addEventListener('click', e => {
-  const b = e.target.closest('.bottle'); if(!b) return;
-  document.querySelectorAll('.bottle').forEach(x=>x.classList.toggle('open', x===b));
-  const r = REVIEWS[b.dataset.i], L = $('#letter');
-  L.hidden = true; void L.offsetWidth;  // restart the unroll animation
-  $('#letterText').textContent = '“' + r.t + '”'; $('#letterFrom').textContent = '— ' + r.who;
-  L.hidden = false;
-});
-$('#letterClose').addEventListener('click', () => { $('#letter').hidden = true; document.querySelectorAll('.bottle').forEach(x=>x.classList.remove('open')); });
+/* the review reveal lives in assets/js/reviews.js */
 
 /* =========================================================
    6. SCROLL REVEALS · FORM · COPY ADDRESS  (hero motion lives in assets/js/hero.js)
