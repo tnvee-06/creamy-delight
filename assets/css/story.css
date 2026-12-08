@@ -414,3 +414,19 @@
 .os-team > *{position:relative}
 .os-team > .os-float,.os-team > .tm{position:absolute}
 .os-team > .os-float{inset:0;pointer-events:none}
+
+/* recipe card entries on phones: photo on top, badge on the photo, clean white cards */
+@media (max-width:760px){
+  .rc-entries{gap:16px;padding-top:8px;padding-bottom:22px;scroll-padding:0 clamp(28px,4vw,52px)}
+  .rc-entry,.rc-entry.is-open{position:relative;flex:0 0 76%;display:flex;flex-direction:column;background:#fff;border:0;border-radius:22px;overflow:hidden;
+    box-shadow:0 0 0 1px rgba(19,41,75,.06),0 16px 30px rgba(19,41,75,.12)}
+  .rc-body,.rc-entry.is-open .rc-body{display:contents}
+  .rc-body img{order:1;width:100%;height:auto;aspect-ratio:4/3.4;object-fit:cover;border-radius:0;display:block}
+  .rc-head{order:2;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px 18px 2px;min-height:0}
+  .rc-n{order:0;font-size:11px}
+  .rc-name{order:1;flex:none;font-size:25px}
+  .st{position:absolute;left:12px;top:12px;order:0;box-shadow:0 6px 14px rgba(19,41,75,.2)}
+  .st-dev{background:var(--butter)}
+  .rc-body p{order:3;padding:6px 18px 20px;margin:0;font-size:15px;line-height:1.5;color:var(--navy2)}
+}
+.rc .st{opacity:1!important;transform:none!important;font-family:var(--sans)!important}
