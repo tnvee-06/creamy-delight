@@ -1,0 +1,51 @@
+/* cookie tower, breads and the burger — real photos, labelled */
+.ct-photo,.br-photo{margin:0;text-align:center}
+.ct-photo img{display:block;width:min(100%,560px);margin:0 auto;mix-blend-mode:multiply;animation:ctFloat 6s ease-in-out infinite}
+@keyframes ctFloat{50%{transform:translateY(-8px)}}
+.ct-prices{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;margin-top:10px}
+.ct-prices span{font:500 14px/1 "DM Sans",system-ui,sans-serif;color:#13294B;background:rgba(255,255,255,.8);padding:10px 14px;border-radius:99px;box-shadow:0 4px 12px rgba(19,41,75,.08)}
+.ct-prices b{font-weight:700;margin-left:4px}
+.bread-new{padding-top:clamp(50px,7vw,90px);padding-bottom:clamp(40px,6vw,70px)}
+.br-photo img{display:block;width:min(100%,760px);margin:0 auto;border-radius:28px;box-shadow:0 26px 50px rgba(19,41,75,.16)}
+.br-photo .ct-prices{margin-top:18px}
+
+.bgr{padding:clamp(70px,9vw,120px) 4vw;background:#8BD4FD;color:#13294B;overflow:hidden;text-align:center}
+.bgr-copy{max-width:720px;margin:0 auto}
+.bgr-copy p{margin-top:14px;font-size:clamp(16px,1.6vw,19px);line-height:1.6}
+.bgr .sec-title em{color:#13294B;font-style:italic}
+.bx{margin:clamp(30px,5vw,50px) auto 0;max-width:900px}
+.bx-img{position:relative;width:min(46%,380px);margin:0 auto}
+.bx-img img{display:block;width:100%;height:auto}
+.bl{position:absolute;top:var(--y);display:flex;align-items:center;gap:10px;transform:translateY(-50%);
+  opacity:0;transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1);transition-delay:calc(.3s + var(--i) * .25s)}
+.bl b{font:500 clamp(13px,1.5vw,19px)/1.15 "Bodoni Moda",Georgia,serif;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.bl i{flex:1;height:1.8px;background:#13294B;position:relative;min-width:20px}
+.bl i::before{content:"";position:absolute;top:50%;width:8px;height:8px;margin-top:-4px;border-top:1.8px solid #13294B;border-right:1.8px solid #13294B}
+.bl-l{right:calc(100% - var(--x));left:-72%;justify-content:flex-end;text-align:right;transform:translate(-14px,-50%)}
+.bl-l i::before{left:0;transform:rotate(-135deg)}
+.bl-l i::after{content:"";position:absolute;right:-4px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#13294B}
+.bl-r{left:var(--x);right:-72%;transform:translate(14px,-50%)}
+.bl-r i::before{right:0;transform:rotate(45deg)}
+.bl-r i::after{content:"";position:absolute;left:-4px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#13294B}
+.bx.in .bl{opacity:1;transform:translate(0,-50%)}
+/* layers gently breathe apart */
+.bx-img img{animation:bxFloat 5s ease-in-out infinite}
+@keyframes bxFloat{50%{transform:translateY(-6px)}}
+@media (max-width:620px){
+  .bx-img{width:50%}
+  .bl-l{left:-86%}.bl-r{right:-86%}
+  .bl b{font-size:10.5px;letter-spacing:.04em;white-space:normal}
+  .bl-l b{max-width:7.5em}.bl-r b{max-width:7.5em}
+  .bl{gap:5px}.bl i{min-width:10px}
+  .ct-prices span{font-size:13px;padding:9px 12px}
+}
+@media (prefers-reduced-motion:reduce){.bl{opacity:1;transform:translate(0,-50%)!important;transition:none}.ct-photo img,.bx-img img{animation:none}}
+/* blend the photo's edges into the blue panel */
+.bx-img img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 3%,#000 97%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 3%,#000 97%,transparent);mask-composite:intersect}
+@media (max-width:620px){
+  .bgr{padding-left:2vw;padding-right:2vw}
+  .bx-img{width:46%}
+  .bl-l{left:-60%}.bl-r{right:-60%}
+  .bl b{font-size:10px;max-width:none!important}
+}
