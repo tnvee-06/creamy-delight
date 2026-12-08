@@ -57,12 +57,12 @@ updateStatus(); setInterval(updateStatus, 60000);
    ========================================================= */
 const MENU = [
  { cat:'Healthy Cakes', items:[
-   {n:'Golden Vanilla Cake', d:'Organic whole wheat, premium butter cream, pure vanilla', sizes:[['0.5 kg',950],['1 kg',1785]], img:'plate-vanilla.png', badge:'Best-seller'},
+   {n:'Golden Vanilla Cake', d:'Organic whole wheat, premium butter cream, pure vanilla', sizes:[['0.5 kg',950],['1 kg',1785]], img:'cake-golden-vanilla-v2.jpg', badge:'Best-seller'},
    {n:'Pineapple Cake', d:'Fresh pineapple compote in a soft wheat base', sizes:[['0.5 kg',950],['1 kg',1875]]},
-   {n:'Butterscotch Cake', d:'Buttery, caramel-flavoured cake, rich butterscotch frosting', sizes:[['0.5 kg',950],['1 kg',1849]], img:'cake-butterscotch.jpg'},
-   {n:'Belgian Chocolate Cake', d:'High-quality Belgian chocolate, dark ganache', sizes:[['0.5 kg',1750],['1 kg',3425]], img:'cake-belgian.jpg', badge:'Best-seller'},
-   {n:'Plum Cake', d:'Plums, raisins and nuts · A2 ghee option +₹1050/kg', sizes:[['0.5 kg',900],['1 kg',1750]], img:'cake-plum.jpg'},
-   {n:'Mango Cake', d:'Fresh mango pulp in a soft wheat base', sizes:[['0.5 kg',950],['1 kg',1850]], img:'cake-mango.jpg'},
+   {n:'Butterscotch Cake', d:'Buttery, caramel-flavoured cake, rich butterscotch frosting', sizes:[['0.5 kg',950],['1 kg',1849]], img:'cake-butterscotch-v2.jpg'},
+   {n:'Belgian Chocolate Cake', d:'High-quality Belgian chocolate, dark ganache', sizes:[['0.5 kg',1750],['1 kg',3425]], img:'cake-belgian-v2.jpg', badge:'Best-seller'},
+   {n:'Plum Cake', d:'Plums, raisins and nuts · A2 ghee option +₹1050/kg', sizes:[['0.5 kg',900],['1 kg',1750]], img:'cake-plum-v2.jpg'},
+   {n:'Mango Cake', d:'Fresh mango pulp in a soft wheat base', sizes:[['0.5 kg',950],['1 kg',1850]], img:'cake-mango-v2.jpg'},
    {n:'Cheese Cake', d:'1 kg', p:2800, img:'cake-cheesecake.jpg'},
    {n:'Basque Cheese Cake', d:'1 kg', p:2800},
    {n:'Banana Walnut Tea Time Cake', d:'Ask at the counter for today\'s price', img:'teatime-cake.jpg'}
