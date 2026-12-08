@@ -1,0 +1,63 @@
+/* =========================================================
+   Creamy Delight — tie-dye everything (loaded last)
+   Every surface on the homepage is filled with a tie-dye of our 5 colours:
+   natural blue #A9D6F0 (leads) · tea rose #F4AEB6 · dahlia mauve #D5A6CB · geranium #F3A0B1 · garnet rose #DDA0A8
+   with white to keep it light. Content is unchanged; text becomes navy wherever it sat on navy before.
+   ========================================================= */
+:root{
+  --td-a:
+    radial-gradient(60% 75% at 8% 12%, rgba(244,174,182,.95) 0%, rgba(244,174,182,0) 70%),
+    radial-gradient(55% 70% at 95% 18%, rgba(213,166,203,.9) 0%, rgba(213,166,203,0) 70%),
+    radial-gradient(60% 75% at 88% 95%, rgba(243,160,177,.85) 0%, rgba(243,160,177,0) 70%),
+    radial-gradient(55% 70% at 10% 92%, rgba(221,160,168,.85) 0%, rgba(221,160,168,0) 70%),
+    radial-gradient(50% 55% at 50% 50%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 75%),
+    #A9D6F0;
+  --td-b:
+    radial-gradient(55% 70% at 92% 10%, rgba(244,174,182,.9) 0%, rgba(244,174,182,0) 70%),
+    radial-gradient(60% 75% at 6% 40%, rgba(243,160,177,.8) 0%, rgba(243,160,177,0) 70%),
+    radial-gradient(55% 70% at 70% 100%, rgba(213,166,203,.9) 0%, rgba(213,166,203,0) 70%),
+    radial-gradient(45% 60% at 20% 100%, rgba(221,160,168,.8) 0%, rgba(221,160,168,0) 70%),
+    radial-gradient(55% 55% at 45% 35%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 75%),
+    #A9D6F0;
+  --td-big:   /* for whole sections: bigger, softer blots */
+    radial-gradient(40% 30% at 10% 10%, rgba(244,174,182,.85) 0%, rgba(244,174,182,0) 100%),
+    radial-gradient(38% 30% at 92% 22%, rgba(213,166,203,.8) 0%, rgba(213,166,203,0) 100%),
+    radial-gradient(44% 32% at 50% 55%, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 100%),
+    radial-gradient(40% 30% at 12% 85%, rgba(243,160,177,.75) 0%, rgba(243,160,177,0) 100%),
+    radial-gradient(40% 30% at 90% 88%, rgba(221,160,168,.8) 0%, rgba(221,160,168,0) 100%),
+    #A9D6F0;
+}
+
+/* buttons, chips, ribbon, header */
+.btn-navy,.btn-white,.nav-order,.status-chip,.add,.m-add,.tabs button.on,.size-toggle button.on,.enquiry .btn,.count,.badge{background:var(--td-a)!important;color:var(--navy)!important}
+.btn-white{background:var(--td-b)!important}
+.btn-navy,.btn-white,.nav-order,.add,.enquiry .btn{box-shadow:inset 0 0 0 2px #fff, 0 10px 22px -10px rgba(19,41,75,.45)!important}
+.nav-order{border-color:#fff}
+.nav-order .count{background:#fff!important}
+.ribbon{color:var(--navy);background:
+  radial-gradient(circle, #fff 1.5px, transparent 2px) 0 3px/12px 8px repeat-x,
+  radial-gradient(circle, #fff 1.5px, transparent 2px) 0 calc(100% - 3px)/12px 8px repeat-x,
+  linear-gradient(90deg, #A9D6F0 0%, #F4AEB6 18%, #FFFFFF 30%, #D5A6CB 45%, #A9D6F0 58%, #F3A0B1 72%, #FFFFFF 82%, #DDA0A8 92%, #A9D6F0 100%)}
+.hero-trim{background:radial-gradient(circle, #fff 1.6px, transparent 2.2px) 0 50%/12px 10px repeat-x, linear-gradient(90deg,#A9D6F0,#F4AEB6,#D5A6CB,#F3A0B1,#DDA0A8,#A9D6F0)}
+.hp{background:var(--td-a)}
+
+/* cards and panels */
+.why-card,.why-card:nth-child(2),.why-card:nth-child(3),.cake-card,.m-item,.label-card,.label-photo,.burger-note,.flower-story,.visit-card,.countdown,.letter,.cart,.toast,.enquiry{background:var(--td-a)!important}
+.why-card:nth-child(2n),.m-item:nth-child(2n),.cake-card:nth-child(2n){background:var(--td-b)!important}
+.cake-card .ph{background:var(--td-b)}
+.tags span,.tags span:nth-child(n){background:var(--td-a)!important}
+.tags span:nth-child(2n){background:var(--td-b)!important}
+
+/* the two navy sections become tie-dye too, with navy text */
+.story,.foot{background:var(--td-big)!important;color:var(--navy)!important}
+.story-quote,.story .sec-title,.story .sec-sub,.foot .sec-title,.foot a,.foot .linkish{color:var(--navy)!important}
+.timeline{border-left-color:rgba(19,41,75,.35)}
+.timeline p{color:var(--navy2)!important}
+.timeline li::before{border-color:#fff!important}
+.big{color:#fff!important;text-shadow:0 4px 0 rgba(19,41,75,.12)}
+.b2{color:var(--navy)!important}
+.enquiry,.enquiry h3,.enquiry label{color:var(--navy)!important}
+.enquiry input,.enquiry select,.enquiry textarea{background:rgba(255,255,255,.85)}
+.toast{color:var(--navy)!important}
+.sec-title.light em,.sec-sub.light{color:#AC4B55!important}.sec-sub.light{color:var(--navy2)!important}
+.enquiry p,.enquiry small{color:var(--navy2)!important}
