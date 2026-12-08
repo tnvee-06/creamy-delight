@@ -256,8 +256,18 @@ const GELATO = [
   const gel = MENU[1].items.filter(x=>x.gel);
   const cols = {'Pistachio':'#B9D98C','Blueberry Cheesecake':'#B7A6DA','Hazelnut':'#D8B796','Ferrero Rocher':'#9A6A45','Snickers':'#B07A4E','Black Forest':'#8E3346','Golden Vanilla':'#F6E3B4','Roasted Almond':'#EAD3AE','Vegan Chocolate':'#6E4A33',
     'Otto Caramel Biscotto':'#D79A4E','Strawberry':'#F4A3B4','Forest Berry':'#C4577A','Coffee Caramel':'#A27B5C','Mango':'#F6B94A','Yogurt Amarena Cherry':'#F1D3DA','Custard Apple':'#EDE3C4','Jamun':'#7E4A8E'};
+  const drawCone = c => `<svg class="gl-svgcone" viewBox="0 0 100 220" aria-hidden="true">
+    <defs><pattern id="wf" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#F0A93B"/><path d="M0 0h8M0 0v8" stroke="#D88A22" stroke-width="1.4"/></pattern></defs>
+    <circle cx="52" cy="30" r="26" fill="url(#wf)"/>
+    <path d="M30 120 L52 212 L74 120 Z" fill="#fff"/><path d="M34 118 L52 196 L70 118 Z" fill="#D89A4E"/><path d="M38 124 L52 180 M46 120 L58 170 M60 122 L50 176" stroke="#B87830" stroke-width="1.4" opacity=".6"/>
+    <path d="M22 98 C20 84 26 70 36 64 C40 50 64 48 70 60 C82 64 86 80 80 96 Z" fill="${c}"/>
+    <path d="M30 88 C42 80 62 80 76 88 M28 76 C40 68 60 68 72 74 M38 62 C48 58 58 58 66 62" stroke="rgba(0,0,0,.16)" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M34 70 C42 66 50 66 56 68" stroke="rgba(255,255,255,.55)" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M24 96 C40 104 64 104 80 96 L74 120 C60 126 44 126 30 120 Z" fill="#C98A40"/>
+    <g fill="#F3D9A4">${[30,38,46,54,62,70,36,44,52,60,68].map((x,i)=>`<circle cx="${x}" cy="${i<6?104:113}" r="2.6"/>`).join('')}</g>
+  </svg>`;
   const cones = {"Pistachio": "pistachio", "Ferrero Rocher": "ferrero", "Golden Vanilla": "golden-vanilla", "Blueberry Cheesecake": "blueberry-cheesecake", "Hazelnut": "hazelnut", "Black Forest": "black-forest", "Roasted Almond": "almond", "Vegan Chocolate": "vegan-chocolate", "Otto Caramel Biscotto": "otto", "Strawberry": "strawberry", "Forest Berry": "forest-berry", "Yogurt Amarena Cherry": "amarena", "Jamun": "jamun"};
-  const tub = (x,i)=>`<button class="gl-scoop" style="--c:${cols[x.n]||'#F3E1C0'};--i:${i}" data-n="${x.n}" data-p="${x.p}" aria-pressed="false"><span class="gl-cone">${cones[x.n]?`<img src="assets/img/gelato-cone-${cones[x.n]}.png" alt="" loading="lazy">`:`<span class="gl-draw"><i></i><b></b></span>`}</span><span class="gl-nm">${x.n}</span></button>`;
+  const tub = (x,i)=>`<button class="gl-scoop" style="--c:${cols[x.n]||'#F3E1C0'};--i:${i}" data-n="${x.n}" data-p="${x.p}" aria-pressed="false"><span class="gl-cone">${cones[x.n]?`<img src="assets/img/gelato-cone-${cones[x.n]}.png" alt="" loading="lazy">`:drawCone(cols[x.n]||'#F3E1C0')}</span><span class="gl-nm">${x.n}</span></button>`;
   $('#glSig').innerHTML = gel.filter(x=>x.p===175).map(tub).join('');
   $('#glCls').innerHTML = gel.filter(x=>x.p===150).map((x,i)=>tub(x,i+9)).join('');
   const gl = $('#gl'), info = $('#glInfo');
