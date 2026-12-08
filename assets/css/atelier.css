@@ -165,3 +165,36 @@
 @media (prefers-reduced-motion:reduce){.at *{transition:none!important;animation:none!important}.at .mk-s,.at .fl-steps li,.at .cm,.at .at-close,.at .at-note,.at-open .at-copy > *{opacity:1!important;transform:none!important}}
 .cm-f{display:block}.cm-f input,.cm-f textarea{display:block;margin-top:8px}
 @media (min-width:1001px){.fl-steps svg{width:96px;height:122px}.fl-final img{width:122px;height:122px}.fl-steps::before{top:70px}}
+
+/* ===== v2: new cake photo, no arch, livelier ===== */
+.at-hero img{aspect-ratio:3/4!important;border-radius:22px!important;object-position:center 60%;animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.04)}}
+.at-hero{overflow:visible;border-radius:22px}
+.at-hero::before{inset:auto -18px -18px auto!important;width:46%!important;border-radius:22px!important;border:1.5px solid var(--sky)!important;aspect-ratio:1}
+.at-hero::after{content:"";position:absolute;inset:0;border-radius:22px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);pointer-events:none}
+.at-hero{max-width:520px;justify-self:center}
+.at-bloom{animation:bloomSpin 10s linear infinite}
+.at-open.in .at-bloom{transform:none}
+@keyframes bloomSpin{to{rotate:360deg}}
+/* animated decorate stage */
+.dc-line{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s ease .4s}
+.mk-s.in .dc-line{stroke-dashoffset:0}
+.dc-dots path,.dc-ber path{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0);transition:transform .4s cubic-bezier(.2,1.6,.4,1);transition-delay:calc(.8s + var(--k) * .1s)}
+.dc-ber path{transition-delay:calc(1.7s + var(--k) * .12s)}
+.mk-s.in .dc-dots path,.mk-s.in .dc-ber path{transform:none}
+.dc-cand{opacity:0;transform:translateY(-8px);transition:opacity .4s ease 2.4s,transform .5s ease 2.4s}
+.mk-s.in .dc-cand{opacity:1;transform:none}
+.dc-flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1s ease-in-out infinite alternate}
+.mk-bag{animation:pipe 2.4s ease-in-out 1s infinite}
+@keyframes pipe{0%,100%{transform:rotate(-8deg) translate(-6px,6px)}50%{transform:rotate(-14deg) translate(-12px,10px)}}
+/* gentle idle life on the other stages */
+.mk-ill{animation:mkBob 4s ease-in-out infinite}
+.mk-s:nth-child(2) .mk-ill{animation-delay:-1s}.mk-s:nth-child(3) .mk-ill{animation-delay:-2s}.mk-s:nth-child(4) .mk-ill{animation-delay:-3s}
+@keyframes mkBob{50%{transform:translateY(-5px)}}
+@media (max-width:1000px){.at-hero{max-width:420px}}
+@media (max-width:620px){.at-hero{max-width:340px}}
+.fl-cake{width:78px;height:100px}
+@media (min-width:1001px){.fl-cake{width:96px!important;height:122px!important}}
+.fl-mini{top:6px!important;left:50%!important;margin-left:-17px;transform:translateY(-30px) scale(.3)}
+.fl-final.in .fl-mini{transform:translateY(12px)}
+@media (min-width:1001px){.fl-final.in .fl-mini{transform:translateY(16px) scale(1.2)}}
