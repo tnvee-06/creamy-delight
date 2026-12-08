@@ -1,7 +1,7 @@
 /* =========================================================
    Creamy Delight — hero motion (hero.js)
-   • As you scroll, the hero's products glide out of the way (left one left, right one right,
-     the centre one sinks and shrinks) so the next section slides in — nothing vanishes abruptly.
+   • As you scroll, the plates in the band glide apart and the centre one shrinks,
+     so the next section slides in — nothing vanishes abruptly.
    • The header frosts over once you scroll.
    ========================================================= */
 (function () {
@@ -9,7 +9,7 @@
   var hero = document.getElementById('hero');
   var nav = document.querySelector('.nav');
   if (!hero) return;
-  var left = hero.querySelector('.hp-left'), right = hero.querySelector('.hp-right'), centre = hero.querySelector('.hp-center');
+  var band = document.getElementById('plumy');
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ticking = false;
 
@@ -20,9 +20,7 @@
     if (still) return;
     var p = Math.min(1, Math.max(0, y / (hero.offsetHeight * 0.75)));   // 0 at the top → 1 as the hero leaves
     var e = p * p * (3 - 2 * p);                                         // smooth ease
-    if (left) left.style.transform = 'translate(' + (-70 * e) + 'vw,' + (10 * e) + 'vh) rotate(' + (-18 * e) + 'deg)';
-    if (right) right.style.transform = 'translate(' + (70 * e) + 'vw,' + (-6 * e) + 'vh) rotate(' + (18 * e) + 'deg)';
-    if (centre) { centre.style.transform = 'translateY(' + (-8 * e) + 'vh) scale(' + (1 - 0.4 * e) + ')'; centre.style.opacity = String(1 - 0.7 * e); }
+    if (band) band.style.setProperty('--spread', (e * 1.4).toFixed(3));   // side plates glide outward, centre shrinks
   }
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   update();

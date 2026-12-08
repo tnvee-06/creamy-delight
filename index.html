@@ -96,14 +96,17 @@
   </div>
   <p class="hero-path"><span>From the farmer.<i></i>To the flour.</span><i class="mid"></i><span>To the kitchen.<i></i>To your table.</span></p>
 
-  <div class="hero-stage" aria-label="Fresh from our kitchen">
-    <figure class="hp hp-left"><img src="assets/img/croissant-butter.jpg" alt="Whole-wheat croissant"></figure>
-    <figure class="hp hp-center">
-      <img src="assets/img/bread-whole-wheat.jpg" alt="Organic whole wheat bread, sliced">
-      <svg class="hp-ring" viewBox="0 0 300 300" aria-hidden="true"><defs><path id="hpRing" d="M150,150 m-128,0 a128,128 0 1,1 256,0 a128,128 0 1,1 -256,0"/></defs>
-        <text><textPath href="#hpRing" textLength="800" lengthAdjust="spacing">FROM THE FARMER · TO THE FLOUR · TO THE KITCHEN · TO YOUR TABLE ·</textPath></text></svg>
-    </figure>
-    <figure class="hp hp-right"><img src="assets/img/gelato-pistachio.jpg" alt="Pistachio gelato"></figure>
+  <!-- Plumy-style band: the word changes, the colour changes, plates slide along — on a loop (assets/js/plumy.js) -->
+  <div class="plumy" id="plumy" aria-label="Fresh from our kitchen">
+    <div class="pl-line" aria-hidden="true"><i></i></div>
+    <div class="pl-word" aria-hidden="true"><span class="cur">Fresh</span></div>
+    <div class="pl-track">
+      <svg class="pl-ring" viewBox="0 0 300 300" aria-hidden="true"><defs><path id="plRing" d="M150,150 m-132,0 a132,132 0 1,1 264,0 a132,132 0 1,1 -264,0"/></defs>
+        <text><textPath href="#plRing" textLength="828" lengthAdjust="spacing">FROM THE FARMER · TO THE FLOUR · TO THE KITCHEN · TO YOUR TABLE ·</textPath></text></svg>
+      <b class="pl-dot l" aria-hidden="true"></b><b class="pl-dot r" aria-hidden="true"></b>
+    </div>
+    <img class="pl-icon" src="assets/deco/motif-wheat.svg" alt="" aria-hidden="true">
+    <div class="pl-line" aria-hidden="true"><i></i></div>
   </div>
 
   <div class="hero-cta">
@@ -353,6 +356,7 @@
 
 <script src="script.js"></script>
 <script src="assets/js/intro.js"></script>
+<script src="assets/js/plumy.js"></script>
 <script src="assets/js/hero.js"></script>
 </body>
 </html>

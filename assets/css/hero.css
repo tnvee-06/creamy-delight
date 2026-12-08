@@ -42,18 +42,40 @@
 .hero-path i{display:inline-block;width:7px;height:7px;margin:0 10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px #fff;vertical-align:middle}
 @media (max-width:620px){.hero-path{flex-direction:column;align-items:center}.hero-path i.mid{display:none}}
 
-/* products: one big medallion with turning words, two smaller ones either side */
-.hero-stage{position:relative;height:min(86vw,500px);max-width:760px;margin:12px auto 0}
-.hp{position:absolute;margin:0;border-radius:50%;padding:8px;background:#fff;will-change:transform;
-  box-shadow:0 0 0 3px var(--navy), 0 0 0 7px #fff, 0 22px 40px -10px rgba(19,41,75,.35)}
-.hp::after{content:"";position:absolute;inset:3px;border-radius:50%;border:2px dotted var(--gold);pointer-events:none}
-.hp img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
-.hp-center{left:50%;top:48%;width:min(48vw,280px);aspect-ratio:1;translate:-50% -50%;z-index:3}
-.hp-left{left:2%;bottom:2%;width:min(34vw,190px);aspect-ratio:1;z-index:4}
-.hp-right{right:2%;top:2%;width:min(32vw,180px);aspect-ratio:1;z-index:2}
-.hp-ring{position:absolute;inset:-26%;width:152%;height:152%;pointer-events:none;animation:hp-spin 30s linear infinite}
-.hp-ring text{font:600 15px "Yeseva One",Georgia,serif;letter-spacing:2px;fill:var(--navy)}
+/* ---------- Plumy-style band under the headline ---------- */
+.plumy{--gap:min(30vw,300px);--size:min(24vw,230px);--spread:0;position:relative;margin:26px -4vw 0;padding:14px 0 18px;overflow:hidden;
+  background-color:#BFE2F5;transition:background-color .9s ease}
+.pl-line{position:relative;height:2px;margin:0 4vw;background:rgba(255,255,255,.85)}
+.pl-line i{position:absolute;left:50%;top:50%;width:10px;height:10px;translate:-50% -50%;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.4)}
+.pl-word{position:relative;height:clamp(54px,9vw,84px);margin-top:14px;overflow:hidden}
+.pl-word span{position:absolute;left:0;right:0;top:0;font:clamp(40px,8vw,72px)/1.1 "Yeseva One",Georgia,serif;color:#4F93CC;letter-spacing:.02em;
+  transition:transform .7s cubic-bezier(.6,0,.2,1), opacity .7s ease}
+.pl-word span.in{transform:translateY(100%);opacity:0}
+.pl-word span.out{transform:translateY(-100%);opacity:0}
+.pl-track{position:relative;height:calc(var(--size)*1.5);margin:6px 0 4px}
+.pl-plate{position:absolute;left:50%;top:50%;width:var(--size);aspect-ratio:1;margin:calc(var(--size)/-2) 0 0 calc(var(--size)/-2);
+  transform:translateX(calc(var(--o) * var(--gap) * (1 + var(--spread)))) scale(var(--k));opacity:var(--a);
+  transition:transform 1s cubic-bezier(.65,0,.25,1), opacity .8s ease;filter:drop-shadow(0 14px 18px rgba(19,41,75,.18))}
+.pl-plate.jump{transition:none}
+.pl-plate > img{position:absolute;inset:0;width:100%;height:100%}
+.pl-plate .food{position:absolute;inset:19%;width:62%;height:62%;border-radius:50%;object-fit:cover}
+.pl-plate[data-o="-2"]{--o:-2;--k:.55;--a:0}
+.pl-plate[data-o="-1"]{--o:-1;--k:.8;--a:1}
+.pl-plate[data-o="0"]{--o:0;--k:calc(1.12 - var(--spread)*.25);--a:1;z-index:2}
+.pl-plate[data-o="1"]{--o:1;--k:.8;--a:1}
+.pl-plate[data-o="2"]{--o:2;--k:.55;--a:0}
+.pl-ring{position:absolute;left:50%;top:50%;width:calc(var(--size)*1.55);height:calc(var(--size)*1.55);translate:-50% -50%;z-index:3;pointer-events:none;animation:hp-spin 30s linear infinite}
+.pl-ring text{font:600 14px "Yeseva One",Georgia,serif;letter-spacing:2px;fill:var(--navy)}
 @keyframes hp-spin{to{rotate:360deg}}
+.pl-dot{position:absolute;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--navy);opacity:.75}
+.pl-dot.l{left:calc(50% - var(--gap)/2 - 3px)}.pl-dot.r{left:calc(50% + var(--gap)/2 - 3px)}
+.pl-icon{display:block;width:44px;height:44px;margin:0 auto 12px}
+/* phones: one plate at a time, like the Plumy phone screens */
+@media (max-width:600px){
+  .plumy{--gap:92vw;--size:min(62vw,280px)}
+  .pl-dot{display:none}
+}
+@media (prefers-reduced-motion:reduce){.pl-ring{animation:none}.pl-plate,.pl-word span{transition:none}}
 
 .hero-cta{position:relative;z-index:5;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px}
 .hero-cta .btn{font:17px "Yeseva One",Georgia,serif;padding:14px 26px}
@@ -72,3 +94,8 @@
   .hp-left{left:6%;bottom:6%}.hp-right{right:6%;top:4%}
 }
 @media (prefers-reduced-motion:reduce){.hero::before,.hp-ring,.ribbon div{animation:none}}
+
+/* live dots: green = open, red = closed */
+.status-chip i{width:10px;height:10px;border-radius:50%;background:#E0475B;box-shadow:0 0 0 3px rgba(224,71,91,.18)}
+.status-chip.open i{background:#3DB36B;box-shadow:0 0 0 0 rgba(61,179,107,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{to{box-shadow:0 0 0 10px rgba(61,179,107,0)}}
