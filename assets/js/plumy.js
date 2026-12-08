@@ -12,13 +12,10 @@
   var track = band.querySelector('.pl-track');
   var wordBox = band.querySelector('.pl-word');
 
-  var ITEMS = [   // real menu items, each on its own plate
-    { img: 'croissant-butter.jpg',    plate: 'stripes', alt: 'Whole-wheat croissant' },
-    { img: 'gelato-pistachio.jpg',    plate: 'plain',   alt: 'Pistachio gelato' },
-    { img: 'cookie-choc-chip.jpg',    plate: 'dots',    alt: 'Chocolate chip cookie' },
-    { img: 'croissant-chocolate.jpg', plate: 'plain',   alt: 'Chocolate pastry' },
-    { img: 'bread-whole-wheat.jpg',   plate: 'stripes', alt: 'Organic whole wheat bread' },
-    { img: 'teatime-cake.jpg',        plate: 'dots',    alt: 'Tea time cake' }
+  var ITEMS = [   // only Tanvee's three plates, in this order, looping
+    { img: 'plumy-cheesecake.png', alt: 'Blueberry cheesecake slice on a striped plate' },
+    { img: 'plumy-layer-cake.png', alt: 'Layered cake slice with a strawberry' },
+    { img: 'plumy-rolls.png',      alt: 'Baked rolls on a dotted plate' }
   ];
   var WORDS = [
     { t: 'Fresh',          bg: '#BFE2F5' },   // natural blue
@@ -31,13 +28,12 @@
   var plates = [], next = 0;
   function fill(el) {
     var it = ITEMS[next % ITEMS.length]; next++;
-    el.querySelector('.base').src = 'assets/deco/plate-' + it.plate + '.svg';
-    var f = el.querySelector('.food'); f.src = 'assets/img/' + it.img; f.alt = it.alt;
+    var f = el.querySelector('img'); f.src = 'assets/img/' + it.img; f.alt = it.alt;
   }
   [-2, -1, 0, 1, 2].forEach(function (o) {
     var el = document.createElement('figure');
     el.className = 'pl-plate'; el.dataset.o = o;
-    el.innerHTML = '<img class="base" alt=""><img class="food" alt="">';
+    el.innerHTML = '<img alt="">';
     fill(el); track.appendChild(el); plates.push(el);
   });
 

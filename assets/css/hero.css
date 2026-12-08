@@ -58,7 +58,6 @@
   transition:transform 1s cubic-bezier(.65,0,.25,1), opacity .8s ease;filter:drop-shadow(0 14px 18px rgba(19,41,75,.18))}
 .pl-plate.jump{transition:none}
 .pl-plate > img{position:absolute;inset:0;width:100%;height:100%}
-.pl-plate .food{position:absolute;inset:19%;width:62%;height:62%;border-radius:50%;object-fit:cover}
 .pl-plate[data-o="-2"]{--o:-2;--k:.55;--a:0}
 .pl-plate[data-o="-1"]{--o:-1;--k:.8;--a:1}
 .pl-plate[data-o="0"]{--o:0;--k:calc(1.12 - var(--spread)*.25);--a:1;z-index:2}
