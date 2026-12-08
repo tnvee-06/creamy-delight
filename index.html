@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="assets/css/menu2.css">
 <link rel="stylesheet" href="assets/css/atelier.css">
 <link rel="stylesheet" href="assets/css/reviews.css">
+<link rel="stylesheet" href="assets/css/visit.css">
 <!-- decides before the page paints whether the opening film plays. REVIEW = true while Tanvee is reviewing: the film plays on every visit.
      Set REVIEW = false before the final publish so it plays on a visitor's first visit only (add #intro to the link to see it again).
      Never blocks the page for more than 5 s. -->
@@ -794,23 +795,72 @@
 </section>
 
 
-<!-- ============ 12. VISIT ============ -->
-<section class="visit" id="visit">
-  <div class="visit-card reveal">
-    <p class="label-kicker">Visit the café</p>
-    <h2>Kondapur, <em>till 1 AM.</em></h2>
-    <p class="addr" id="addr">G3, Ground Floor, SMR Vinay Iconia Plaza, Botanical Garden Road, opp. Aparna Luxor Apartments, Kondapur, Hyderabad</p>
-    <p class="hours">Open every day · 8 AM – 1 AM</p>
-    <div class="countdown" id="countdown"></div>
-    <div class="visit-btns">
-      <a class="btn btn-navy" href="https://maps.app.goo.gl/UXYoqAKsunfEuxSb9" target="_blank" rel="noopener">Get directions</a>
-      <a class="btn btn-white" href="tel:+919550706888">Call 95507 06888</a>
-      <button class="btn btn-white" id="copyAddr">Copy address</button>
-    </div>
-    <p class="small">Also delivering on <a href="https://www.swiggy.com/menu/1362829" target="_blank" rel="noopener">Swiggy →</a></p>
+<!-- ============ CHAPTER 07 — VISIT US (assets/css/visit.css + assets/js/visit.js) ============ -->
+<section class="visit vz" id="visit" aria-labelledby="vzTitle">
+  <div class="vz-open">
+    <p class="vz-k">Chapter 07 · Visit us</p>
+    <h2 class="vz-h" id="vzTitle">Come find <em>us.</em></h2>
+    <p class="vz-sub">Your next favourite scoop might be closer than you think.</p>
   </div>
-  <div class="map-wrap reveal"><iframe title="Creamy Delight on Google Maps" loading="lazy" src="https://www.google.com/maps?q=Creamy+Delight+SMR+Vinay+Iconia+Plaza+Kondapur+Hyderabad&output=embed"></iframe></div>
+  <div class="vz-grid">
+    <figure class="vz-art" aria-label="Illustration of the Creamy Delight café on Botanical Garden Road, Kondapur">
+      <svg viewBox="0 0 520 420" role="img" aria-hidden="true">
+        <defs><pattern id="awn" width="40" height="10" patternUnits="userSpaceOnUse"><rect width="20" height="10" fill="#A9D6F0"/><rect x="20" width="20" height="10" fill="#fff"/></pattern></defs>
+        <!-- road -->
+        <path d="M0 336 H520" stroke="#C9D3DC" stroke-width="44"/>
+        <path d="M0 336 H520" stroke="#fff" stroke-width="2.5" stroke-dasharray="18 14"/>
+        <text x="20" y="392" class="vz-road">BOTANICAL GARDEN ROAD</text>
+        <!-- route line to the café -->
+        <path class="vz-route" d="M0 330 C80 330 110 300 160 300 S240 322 268 322" pathLength="1"/>
+        <!-- neighbour blocks -->
+        <g class="vz-bld"><rect x="18" y="150" width="96" height="160" rx="4" fill="#E3EEF6" stroke="#13294B" stroke-width="1.6"/><g fill="#fff" stroke="#13294B" stroke-width="1.2"><rect x="32" y="170" width="20" height="18"/><rect x="62" y="170" width="20" height="18"/><rect x="32" y="200" width="20" height="18"/><rect x="62" y="200" width="20" height="18"/><rect x="32" y="230" width="20" height="18"/><rect x="62" y="230" width="20" height="18"/></g></g>
+        <!-- SMR Vinay Iconia Plaza with the café on the ground floor -->
+        <rect x="150" y="70" width="250" height="240" rx="6" fill="#F4F9FD" stroke="#13294B" stroke-width="2"/>
+        <g fill="#DDEBF5" stroke="#13294B" stroke-width="1.2"><rect x="170" y="90" width="44" height="30"/><rect x="230" y="90" width="44" height="30"/><rect x="290" y="90" width="44" height="30"/><rect x="350" y="90" width="34" height="30"/><rect x="170" y="134" width="44" height="30"/><rect x="230" y="134" width="44" height="30"/><rect x="290" y="134" width="44" height="30"/><rect x="350" y="134" width="34" height="30"/></g>
+        <text x="275" y="190" text-anchor="middle" class="vz-plaza">SMR VINAY ICONIA PLAZA</text>
+        <!-- café front -->
+        <rect x="190" y="212" width="170" height="98" fill="#fff" stroke="#13294B" stroke-width="2"/>
+        <g class="vz-awning"><path d="M182 212 H368 V230 H182 Z" fill="url(#awn)" stroke="#13294B" stroke-width="2"/><path d="M182 230 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 22 0" fill="#A9D6F0" stroke="#13294B" stroke-width="1.6"/></g>
+        <rect x="208" y="194" width="134" height="20" rx="10" fill="#13294B"/><text x="275" y="209" text-anchor="middle" class="vz-sign">CREAMY DELIGHT · G3</text>
+        <rect x="204" y="250" width="58" height="50" fill="#EAF6FC" stroke="#13294B" stroke-width="1.6"/><rect x="290" y="250" width="56" height="60" fill="#F6D2D5" stroke="#13294B" stroke-width="1.6"/><circle cx="298" cy="282" r="2.4" fill="#13294B"/>
+        <g class="vz-cone"><path d="M226 286 l7 14 l7 -14 z" fill="#E9B872" stroke="#13294B" stroke-width="1.2"/><circle cx="233" cy="281" r="7" fill="#F4AEB6" stroke="#13294B" stroke-width="1.2"/></g>
+        <g class="vz-glow"><circle cx="246" cy="270" r="3" fill="#F2C14E"/></g>
+        <!-- pin -->
+        <g class="vz-pin"><path d="M275 30 c-20 0 -34 15 -34 33 c0 24 34 52 34 52 s34 -28 34 -52 c0 -18 -14 -33 -34 -33z" fill="#DA3D58" stroke="#13294B" stroke-width="2"/><circle cx="275" cy="63" r="12" fill="#fff" stroke="#13294B" stroke-width="1.6"/></g>
+        <circle class="vz-pulse" cx="275" cy="118" r="10"/>
+        <!-- across the road -->
+        <text x="500" y="300" text-anchor="end" class="vz-opp">opp. Aparna Luxor ↗</text>
+        <!-- trees -->
+        <g class="vz-tree"><path d="M440 310 V270" stroke="#13294B" stroke-width="2"/><circle cx="440" cy="258" r="20" fill="#BFDFAF" stroke="#13294B" stroke-width="1.6"/></g>
+        <g class="vz-tree t2"><path d="M486 310 V280" stroke="#13294B" stroke-width="2"/><circle cx="486" cy="270" r="15" fill="#CFE6C1" stroke="#13294B" stroke-width="1.6"/></g>
+      </svg>
+      <figcaption>Illustration — not to scale. Use <b>Get directions</b> for the exact spot.</figcaption>
+    </figure>
+
+    <div class="vz-info">
+      <p class="vz-name">Creamy Delight <span>Italian Gelatos and Artisan Bakery</span></p>
+      <p class="vz-addr" id="vzAddr">G3, Ground Floor, SMR Vinay Iconia Plaza, Botanical Garden Road, opposite Aparna Luxor Apartments, Kondapur, Hyderabad, Telangana, India.</p>
+      <div class="vz-acts">
+        <a class="vz-btn primary" href="https://maps.app.goo.gl/UXYoqAKsunfEuxSb9" target="_blank" rel="noopener">Get directions <span aria-hidden="true">→</span></a>
+        <button type="button" class="vz-btn" id="vzCopy">Copy address</button>
+      </div>
+      <p class="vz-copied" id="vzCopied" role="status" aria-live="polite"></p>
+
+      <div class="vz-status" id="vzStatus" aria-live="polite">
+        <svg class="vz-clock" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#fff" stroke="#13294B" stroke-width="2"/><g stroke="#13294B" stroke-width="2" stroke-linecap="round"><path d="M32 6v4M32 54v4M6 32h4M54 32h4"/></g><path id="vzH" d="M32 32 V18" stroke="#13294B" stroke-width="3" stroke-linecap="round"/><path id="vzM" d="M32 32 V11" stroke="#C2456A" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="32" r="3" fill="#13294B"/></svg>
+        <div><p class="vz-state"><i class="vz-dot"></i><b id="vzState">Checking…</b></p><p class="vz-next" id="vzNext"></p><p class="vz-hours">Open every day · 8:00 AM – 1:00 AM</p></div>
+      </div>
+
+      <ul class="vz-contact">
+        <li><a href="https://wa.me/919550706888?text=Hi%20Creamy%20Delight!" target="_blank" rel="noopener"><span class="vz-ic wa" aria-hidden="true"><svg viewBox="0 0 32 32"><path fill="#fff" d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.4.7 4.7 1.9 6.6L3 29l7.1-2.2c1.8 1 3.8 1.5 5.9 1.5 7 0 12.6-5.6 12.6-12.6S23 3 16 3z"/></svg></span><span><b>WhatsApp / Orders</b>95507 06888<small>Usually replies within an hour.</small></span></a></li>
+        <li><a href="tel:+919550706888"><span class="vz-ic call" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#fff" d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></span><span><b>Call</b>95507 06888</span></a></li>
+        <li><a href="https://www.instagram.com/delight.me.in/" target="_blank" rel="noopener"><span class="vz-ic vzig" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="#fff"/></svg></span><span><b>Instagram</b>@delight.me.in</span></a></li>
+      </ul>
+      <p class="vz-swiggy"><a href="https://www.swiggy.com/menu/1362829" target="_blank" rel="noopener">Also delivering on Swiggy →</a></p>
+    </div>
+  </div>
 </section>
+
 
 <!-- ============ 13. INSTAGRAM ============ -->
 <section class="insta" id="insta">
@@ -865,10 +915,11 @@
 <script src="assets/js/ingredients.js"></script>
 <script src="assets/js/atelier.js"></script>
 <script src="assets/js/reviews.js"></script>
+<script src="assets/js/visit.js"></script>
 <script>(function(){
   var M=['gelato-cup','cone','cupcake','cake-slice','cookie','bread','croissant','wheat'];
   var spots=[[3,8],[95,10],[2,55],[97,48],[6,94],[93,92],[50,3]];
-  ['#gelato','#healthy-cakes','#cookies','#breads','#burger','#menu','#cakes','#visit','#insta'].forEach(function(sel,k){
+  ['#gelato','#healthy-cakes','#cookies','#breads','#burger','#menu','#cakes','#visit','#visit','#insta'].forEach(function(sel,k){
     var sec=document.querySelector(sel); if(!sec) return;
     var d=document.createElement('div'); d.className='cd-drift'; d.setAttribute('aria-hidden','true');
     d.innerHTML=spots.map(function(p,i){return '<img src="assets/deco/motif-'+M[(i+k)%M.length]+'.svg" alt="" style="--x:'+p[0]+'%;--y:'+p[1]+'%;--d:'+(-i*1.3)+'s">';}).join('');

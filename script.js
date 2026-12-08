@@ -327,7 +327,4 @@ document.querySelectorAll('.reveal,.why-card,.journey,.stack,.rise').forEach(el 
 // custom cake form → WhatsApp
 /* cake enquiry now lives in assets/js/atelier.js */
 
-$('#copyAddr').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(ADDRESS); toast('Address copied'); }
-  catch(e){ toast('Address: ' + ADDRESS); }
-});
+/* copy address lives in assets/js/visit.js */
