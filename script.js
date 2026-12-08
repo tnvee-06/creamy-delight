@@ -10,7 +10,7 @@
    ========================================================= */
 
 const WHATSAPP = '919550706888';            // owner-confirmed number for orders
-const OPEN_HOUR = 8, CLOSE_HOUR = 25;        // every day, 8 AM – 1 AM (25 = 1 AM next day) — Kondapur café and Nizampet kitchen
+// opening hours live in PLACES below (café 8 AM – 1 AM, Nizampet kitchen 9 AM – 7 PM)
 const MAPS = 'https://maps.app.goo.gl/UXYoqAKsunfEuxSb9';
 const ADDRESS = 'G3, Ground Floor, SMR Vinay Iconia Plaza, Botanical Garden Road, opp. Aparna Luxor Apartments, Kondapur, Hyderabad';
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -28,22 +28,24 @@ function istNow(){
   const now = new Date();
   return new Date(now.getTime() + (now.getTimezoneOffset() + 330) * 60000);
 }
-// both places keep the same hours: 8 AM – 1 AM, every day
+// each place has its own hours (Indian time). close > 24 means after midnight (25 = 1 AM)
 const PLACES = [
-  { el:'#statusCafe' },
-  { el:'#statusKitchen' }
+  { el:'#statusCafe',    open:8, close:25, openTxt:'Open · till 1 AM', closedTxt:'Closed · opens 8 AM' },   // Kondapur café: 8 AM – 1 AM
+  { el:'#statusKitchen', open:9, close:19, openTxt:'Open · till 7 PM', closedTxt:'Closed · opens 9 AM' }    // Nizampet kitchen: 9 AM – 7 PM
 ];
+function isOpen(h, p){ return p.close > 24 ? (h >= p.open || h < p.close - 24) : (h >= p.open && h < p.close); }
 function updateStatus(){
   const t = istNow(), h = t.getHours() + t.getMinutes()/60;
-  const open = h >= OPEN_HOUR || h < CLOSE_HOUR - 24;          // 8:00 → 24:59, then 0:00 → 0:59
-  const minsLeft = Math.round(((h >= OPEN_HOUR ? CLOSE_HOUR : CLOSE_HOUR - 24) - h) * 60);
   PLACES.forEach(p => {
-    const chip = $(p.el); if (!chip) return;
-    chip.classList.toggle('open', open);
-    chip.querySelector('em').textContent = open ? 'Open · till 1 AM' : 'Closed · opens 8 AM';
+    const el = $(p.el); if (!el) return;
+    const open = isOpen(h, p);
+    el.classList.toggle('open', open);
+    el.querySelector('em').textContent = open ? p.openTxt : p.closedTxt;
   });
-  const cd = $('#countdown'); if (!cd) return;
-  cd.innerHTML = open
+  // the visit section's countdown is about the café
+  const cafe = PLACES[0], cafeOpen = isOpen(h, cafe), cd = $('#countdown'); if (!cd) return;
+  const minsLeft = Math.round(((h >= cafe.open ? cafe.close : cafe.close - 24) - h) * 60);
+  cd.innerHTML = cafeOpen
     ? `🟢 Open right now — you've got <b>${Math.floor(minsLeft/60)}h ${minsLeft%60}m</b> for a late-night scoop.`
     : `🌙 We're closed right now. Doors open at <b>8 AM</b> — fresh bread waiting.`;
 }
