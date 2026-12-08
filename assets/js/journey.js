@@ -1,8 +1,10 @@
 /* =========================================================
    Creamy Delight — the journey flight (journey.js)
-   When the chapter comes into view (once), a little sticker-plane tells the story in about 6 seconds:
-   UK stickers pop on, the plane rolls and takes off → US stickers pop on, it lands (brief stop) →
-   takes off again → India stickers pop on, it lands → the owner's kitchen video melts in.
+   When the chapter comes into view (once), a little vintage plane tells the story in about 6 seconds:
+   UK: drawings appear, plane rolls down the runway and takes off →
+   US: the skyline draws in, the plane lands, a short pause (Chapter 02) →
+   India: takes off again, Hyderabad and the wheat appear, it lands; wheat sways, flour drifts →
+   (a bread-photo slot waits, hidden, for the owner's photograph).
    It runs on its own clock, so it never depends on how fast someone scrolls.
    Desktop flies a horizontal route; phones fly a vertical one (two SVGs, the visible one is used).
    ========================================================= */
@@ -25,7 +27,7 @@
     var dx = q.x - r.x, dy = q.y - r.y, left = dx < -0.01;
     var a = Math.atan2(dy, left ? -dx : dx) * 180 / Math.PI;
     a = Math.max(-20, Math.min(20, a));
-    var s = svg.classList.contains('j-tall') ? 1.15 : 1.6;
+    var s = svg.classList.contains('j-tall') ? 1.0 : 1.5;
     plane.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ') scale(' + (left ? -s : s) + ' ' + s + ') rotate(' + a.toFixed(1) + ')');
   }
 
@@ -49,7 +51,7 @@
     if (!svg.classList.contains('j-tall')) return Promise.resolve();
     return new Promise(function (done) {
       (function check() {
-        var r = svg.getBoundingClientRect(), y = r.top + vbY * (r.height / 1210);
+        var r = svg.getBoundingClientRect(), y = r.top + vbY * (r.height / 1300);
         if (y < window.innerHeight * 0.9) done(); else requestAnimationFrame(check);
       })();
     });
@@ -58,40 +60,35 @@
   function on(c) { sec.classList.add(c); }
 
   function parkAll(svg) {   // static ending (reduced motion)
-    on('s-uk'); on('s-us'); on('s-in'); on('s-landed'); on('s-done');
+    on('s-uk'); on('s-us'); on('s-in'); on('s-landed'); on('s-photo'); on('s-done');
     place(svg, svg.querySelector('.plane'), svg.querySelector('[id$="2"].leg'), 1);
-  }
-
-  function playVideo() {
-    var v = sec.querySelector('.jny-video video'); if (!v) return;
-    try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
   }
 
   function run() {
     var svg = visibleSvg();
-    if (still) { parkAll(svg); playVideo(); return; }
+    if (still) { parkAll(svg); return; }
     var id = svg.classList.contains('j-tall') ? 'T' : 'W';
     place(svg, svg.querySelector('.plane'), svg.querySelector('#leg' + id + '1'), 0);
-    on('s-uk');                                                       // UK stickers pop on, plane on the runway
+    on('s-uk');                                                       // Scene 1: the UK draws in, plane on the runway
     wait(500)
-      .then(function () { return waitInView(svg, 520); })             // (phones) the US is coming into view
-      .then(function () {                                             // take off from the UK, quick flight to the US
-        var shown = false;
-        return fly(svg, '#leg' + id + '1', '.tm1', 2100, function (u) { if (!shown && u > .5) { shown = true; on('s-us'); } });
+      .then(function () { return waitInView(svg, 560); })             // (phones) the US is coming into view
+      .then(function () {                                             // take-off from the UK…
+        var usShown = false;
+        return fly(svg, '#leg' + id + '1', '.tm1', 2200, function (u) { if (!usShown && u > .42) { usShown = true; on('s-us'); } });
       })
-      .then(function () { return wait(450); })                        // brief stop in the US
-      .then(function () { return waitInView(svg, 920); })             // (phones) India is coming into view
+      .then(function () { return wait(400); })                        // …landed in the US: Chapter 02, a brief stop
+      .then(function () { return waitInView(svg, 980); })             // (phones) India is coming into view
       .then(function () {
-        var shown = false;
-        return fly(svg, '#leg' + id + '2', '.tm2', 2300, function (u) { if (!shown && u > .5) { shown = true; on('s-in'); } });
+        var inShown = false;
+        return fly(svg, '#leg' + id + '2', '.tm2', 2400, function (u) { if (!inShown && u > .4) { inShown = true; on('s-in'); } });
       })
-      .then(function () { on('s-landed'); on('s-done'); playVideo(); });   // landed in India → the kitchen video melts in
+      .then(function () { on('s-landed'); on('s-done'); });           // landed in India: Freshly churned in India. (~6 s in total)
   }
 
   if ('IntersectionObserver' in window && !still) {
     var io = new IntersectionObserver(function (en) {
       if (en[0].isIntersecting) { io.disconnect(); run(); }
-    }, { threshold: 0.3 });
+    }, { threshold: 0.12 });
     io.observe(sec.querySelector('.jny-stage'));
   } else run();
 })();

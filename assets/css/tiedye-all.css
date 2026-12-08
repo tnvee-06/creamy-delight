@@ -28,16 +28,12 @@
     #A9D6F0;
 }
 
-/* buttons, chips, ribbon, header */
+/* buttons, chips, header (hero buttons use their own .cta design) */
 .btn-navy,.btn-white,.nav-order,.status-chip,.add,.m-add,.tabs button.on,.size-toggle button.on,.enquiry .btn,.count,.badge{background:var(--td-a)!important;color:var(--navy)!important}
 .btn-white{background:var(--td-b)!important}
 .btn-navy,.btn-white,.nav-order,.add,.enquiry .btn{box-shadow:inset 0 0 0 2px #fff, 0 10px 22px -10px rgba(19,41,75,.45)!important}
 .nav-order{border-color:#fff}
 .nav-order .count{background:#fff!important}
-.ribbon{color:var(--navy);background:
-  radial-gradient(circle, #fff 1.5px, transparent 2px) 0 3px/12px 8px repeat-x,
-  radial-gradient(circle, #fff 1.5px, transparent 2px) 0 calc(100% - 3px)/12px 8px repeat-x,
-  linear-gradient(90deg, #A9D6F0 0%, #F4AEB6 18%, #FFFFFF 30%, #D5A6CB 45%, #A9D6F0 58%, #F3A0B1 72%, #FFFFFF 82%, #DDA0A8 92%, #A9D6F0 100%)}
 .hero-trim{background:radial-gradient(circle, #fff 1.6px, transparent 2.2px) 0 50%/12px 10px repeat-x, linear-gradient(90deg,#A9D6F0,#F4AEB6,#D5A6CB,#F3A0B1,#DDA0A8,#A9D6F0)}
 .hp{background:var(--td-a)}
 

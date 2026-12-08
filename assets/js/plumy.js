@@ -1,7 +1,7 @@
 /* =========================================================
    Creamy Delight — Plumy-style band under "Freshness is a journey." (plumy.js)
    Every 2 s: the plates slide one place to the left (a new one comes in from the right),
-   the word rolls up to the next one, and the band's colour changes. Loops forever.
+   the phrase changes to the next one, and the band's colour changes. Loops forever.
    Laptop/tablet: three plates in a row. Phone: one plate at a time.
    Pauses when the band is off screen; holds still for reduced-motion visitors.
    ========================================================= */
@@ -17,11 +17,10 @@
     { img: 'plumy-layer-cake.png', alt: 'Layered cake slice with a strawberry' },
     { img: 'plumy-rolls.png',      alt: 'Baked rolls on a dotted plate' }
   ];
-  var WORDS = [
-    { t: 'Fresh',          bg: '#BFE2F5' },   // natural blue
-    { t: 'Warm',           bg: '#F8DCE1' },   // tea rose, softened
-    { t: 'Yours',          bg: '#E9D9EC' },   // dahlia mauve, softened
-    { t: 'Creamy Delight', bg: '#FFFFFF' }    // white
+  var WORDS = [   // Creamy Delight's philosophy, one phrase at a time
+    { t: 'Freshly ground',       bg: '#BFE2F5' },   // natural blue
+    { t: 'Wholesome by choice',  bg: '#F8DCE1' },   // tea rose, softened
+    { t: 'Crafted with purpose', bg: '#E9D9EC' }    // dahlia mauve, softened
   ];
 
   // five plates: offsets -2 (hidden left), -1, 0 (centre), 1, 2 (hidden right)
