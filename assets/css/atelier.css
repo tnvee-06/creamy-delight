@@ -200,3 +200,5 @@
 @media (min-width:1001px){.fl-final.in .fl-mini{transform:translateY(16px) scale(1.2)}}
 .cm-f select{display:block;width:100%;margin-top:8px;min-height:48px;font:400 16px "DM Sans",system-ui,sans-serif;color:var(--n);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2313294B' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center/12px;border:1.5px solid var(--n);border-radius:99px;padding:0 40px 0 18px;-webkit-appearance:none;appearance:none}
 .cm-f select:focus{outline:2px solid #C2456A;outline-offset:2px}
+.form-error:not(:empty){padding:10px 14px;border-radius:10px;background:#FDECEF;font-weight:600}
+.cm-sent{margin:0;font-size:14px;color:var(--n)}.cm-sent a{color:#C2456A;font-weight:700}

@@ -54,6 +54,7 @@
   }
   form.addEventListener('input', sync); form.addEventListener('change', sync);
 
+  var _err = err; new MutationObserver(function(){ if (_err.textContent) _err.scrollIntoView({ behavior: 'smooth', block: 'center' }); }).observe(err, { childList: true, characterData: true, subtree: true });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var f = new FormData(form), idea = (f.get('idea') || '').trim(), name = (f.get('name') || '').trim();
@@ -71,6 +72,9 @@
       'Design/flavour idea: ' + idea + '\n' +
       (name ? 'Name: ' + name + '\n' : '') +
       '\nThis is an enquiry, not a confirmed order. Could you please let me know if this can be arranged and confirm the details?';
-    window.open('https://wa.me/919550706888?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    var url = 'https://wa.me/919550706888?text=' + encodeURIComponent(msg);
+    var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    var sent = form.querySelector('.cm-sent'); if (sent) { sent.hidden = false; sent.querySelector('a').href = url; }
   });
 })();
