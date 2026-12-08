@@ -368,3 +368,49 @@
 
 /* on the homepage: Our Story flows straight on from the flight */
 .jny + .os-wrap .os-hero{margin-top:clamp(-90px,-8vw,-50px);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 140px);mask-image:linear-gradient(180deg,transparent 0,#000 140px)}
+
+/* ---- Creamy Delight's own photos as round medallions through the letters ---- */
+.fd-ph{aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 0 0 .025em #fff,0 .05em .09em rgba(19,41,75,.25);filter:none}
+.fd-swirl.fd-ph{width:.9em;right:-.36em;top:-.16em}
+.fd-cookie.fd-ph{width:.62em;left:1.45em;bottom:-.14em}
+.fd-cake.fd-ph{width:.86em;right:-.6em;bottom:.02em}
+.fd-crois{width:1.3em;left:-.62em;top:.46em}
+@media (max-width:560px){
+  .fd-swirl.fd-ph{width:.8em;right:-.16em;top:-.34em}
+  .fd-cake.fd-ph{width:.76em;right:-.24em;bottom:-.3em}
+  .fd-cookie.fd-ph{width:.55em;left:1.3em;bottom:-.44em}
+  .fd-crois{width:1.12em;left:-.36em;top:.58em}
+}
+
+/* ---- Morning: an animated loaf, not a photo ---- */
+.em-loaf{width:min(58%,440px);top:52%}
+.em-loaf .ink{stroke:var(--navy);stroke-width:1.8}
+.em-loaf .loaf{fill:#F6D7A8;transform-origin:160px 200px;transform:scaleY(.82);transition:transform 1.6s var(--ease) .3s}
+.em[data-state="morning"] .em-loaf .loaf{transform:scaleY(1)}
+.em-loaf .steam path{fill:none;stroke:var(--navy);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60;opacity:.7}
+.em[data-state="morning"] .em-loaf .steam path{animation:steam 3s ease-in-out infinite}
+.em-loaf .steam path:nth-child(2){animation-delay:.6s!important}.em-loaf .steam path:nth-child(3){animation-delay:1.2s!important}
+@keyframes steam{0%{stroke-dashoffset:60;opacity:0}30%{opacity:.75}70%{stroke-dashoffset:0;opacity:.6}100%{stroke-dashoffset:-60;opacity:0}}
+.em-loaf .rays path{fill:none;stroke:#E9A23B;stroke-width:2;stroke-linecap:round;opacity:.7}
+.em[data-state="morning"] .em-loaf .rays{animation:rays 2.4s ease-in-out infinite alternate}
+@keyframes rays{to{opacity:.3}}
+.em[data-state="morning"] .sun{animation:rise 1.6s var(--ease) both}
+@keyframes rise{from{transform:translateY(40px) scale(.8);opacity:.4}to{transform:translateY(0) scale(1.15);opacity:1}}
+
+/* ---- Tasting table wrapped in the intro's bakery friends + soft fireworks ---- */
+.tt-wrap{position:relative;width:min(100%,470px);margin:0 auto;--L:min(56vw,300px);display:grid;place-items:center;padding:clamp(56px,9vw,90px) 0}
+.tt-wrap .tt-table{width:min(100%,360px)}
+.tt-wrap .end-treats{width:var(--L);height:var(--L);inset:auto;left:50%;top:50%;margin:calc(var(--L)/-2) 0 0 calc(var(--L)/-2);z-index:2}
+.tt-wrap .end-treats span{width:calc(var(--L)*.2);margin:calc(var(--L)*-.1) 0 0 calc(var(--L)*-.1);transform:rotate(var(--a)) translateY(calc(var(--L)*-.74)) rotate(calc(var(--a) * -1))}
+.os-table.in .tt-wrap .end-treats span{opacity:1}
+.tt-fw{z-index:0}
+.plate.ph img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:5px solid #fff}
+@media (max-width:560px){.tt-wrap{--L:min(70vw,300px)}.tt-wrap .tt-table{width:min(72vw,300px)}}
+
+/* ---- Team: the bakery friends drift around the names ---- */
+.os-team .os-float img{opacity:.5;width:clamp(42px,5vw,70px)}
+.os-team::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(40% 50% at 50% 50%,rgba(255,236,224,.8),rgba(255,236,224,0) 70%),radial-gradient(30% 40% at 20% 80%,rgba(246,210,213,.45),transparent 70%),radial-gradient(30% 40% at 80% 20%,rgba(191,226,245,.55),transparent 70%)}
+.os-team > *{position:relative}
+.os-team > .os-float,.os-team > .tm{position:absolute}
+.os-team > .os-float{inset:0;pointer-events:none}

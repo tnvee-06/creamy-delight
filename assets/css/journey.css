@@ -75,3 +75,9 @@
   -webkit-mask:linear-gradient(to bottom, transparent 0, #000 clamp(90px,11vw,140px));mask:linear-gradient(to bottom, transparent 0, #000 clamp(90px,11vw,140px))}
 
 @media (max-width:420px){.jny-kicker{font-size:10px;letter-spacing:1.6px}}
+
+/* the story, told along the flight */
+.sub{font:400 16px/1.4 "DM Sans",system-ui,sans-serif;fill:#2B4B6E;opacity:0;transition:opacity 1s ease .5s}
+.j-tall .sub{font-size:17px}
+.jny.s-uk .sub-uk,.jny.s-us .sub-us,.jny.s-landed .sub-in{opacity:1}
+@media (prefers-reduced-motion:reduce){.sub{opacity:1;transition:none}}

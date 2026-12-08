@@ -16,8 +16,8 @@
   var revealTargets = $$('.os-hero, .book, .rc, .os-table, .os-team, .os-end, .os-why .pg-wheat');
   function onReveal(el) {
     el.classList.add('in');
-    if (el.classList.contains('os-table')) tastingIn();
-    if (el.classList.contains('os-end')) fireworks();
+    if (el.classList.contains('os-table')) { tastingIn(); fireworks('.tt-fw'); }
+    if (el.classList.contains('os-end')) fireworks('#os-end .end-fw');
   }
   if (reduce || !('IntersectionObserver' in window)) {
     revealTargets.forEach(onReveal);
@@ -28,8 +28,7 @@
     revealTargets.forEach(function (el) { io.observe(el); });
   }
   // the hero should open straight away
-  $$('.os-why .pg-wheat').forEach(function (s) { s.classList.add('in'); });
-
+  
   /* ---------- 3. one grain of wheat ---------- */
   var gr = $('#gr'), stages = $$('.gr-stage'), dots = $$('.gr-dot'), grain = $('.gr-grain');
   var userPicked = false, openIdx = 0;
@@ -109,11 +108,11 @@
   steps.forEach(function (s, i) { s.addEventListener('click', function () { s.classList.add('shown'); light(i); }); });
 
   /* ---------- 8. soft fireworks (same as the intro) ---------- */
-  var fwStarted = false;
-  function fireworks() {
-    var cv = $('.end-fw');
-    if (fwStarted || reduce || !cv || !cv.getContext) return;
-    fwStarted = true;
+  var fwStarted = {};
+  function fireworks(sel) {
+    var cv = $(sel);
+    if (fwStarted[sel] || reduce || !cv || !cv.getContext) return;
+    fwStarted[sel] = true;
     var ctx = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1), W = 0, H = 0, visible = true;
     var cols = ['#F4AEB6', '#D5A6CB', '#F3A0B1', '#BFE2F5', '#FFFFFF', '#FFD3B0'];
     var rockets = [], sparks = [], next = 0;
