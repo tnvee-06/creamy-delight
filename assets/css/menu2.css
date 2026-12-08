@@ -213,3 +213,17 @@ body{background:#EAF6FC!important;background-image:
 @media (prefers-reduced-motion:reduce){.sparkles i,.cd-drift img{animation:none}}
 
 .ckt-photo::before{display:none}
+
+/* ===== livelier reading: bold keys, plum italics, highlighter, handwritten notes ===== */
+.k{font-weight:700;color:#13294B}
+.ki{font-style:italic;color:#A64F82;font-weight:500}
+.hl{font-weight:700;color:#13294B;background:linear-gradient(transparent 60%,rgba(244,174,182,.6) 60%,rgba(244,174,182,.6) 92%,transparent 92%) no-repeat 0 0/0% 100%;transition:background-size 1s cubic-bezier(.22,.61,.36,1);padding:0 1px}
+.hl.on{background-size:100% 100%}
+.bgr .hl{background-image:linear-gradient(transparent 60%,rgba(255,255,255,.7) 60%,rgba(255,255,255,.7) 92%,transparent 92%)}
+.scrib{display:inline-flex;align-items:flex-end;gap:2px;margin:10px 0 0;font:700 clamp(20px,2.2vw,26px)/1 "Caveat","Bradley Hand",cursive;color:#C2456A;transform:rotate(-4deg) scale(.9);opacity:0;transition:opacity .6s ease .3s,transform .6s cubic-bezier(.2,1.4,.4,1) .3s}
+.scrib.on{opacity:1;transform:rotate(-4deg)}
+.scrib svg{width:40px;height:22px}
+.ckt-copy .scrib,.bgr-copy .scrib,.lb-copy .scrib{display:flex;width:max-content}
+.bgr-copy .scrib,.lb-copy .scrib{margin-left:auto;margin-right:auto}
+@media (max-width:820px){.ckt-copy .scrib{margin-left:auto;margin-right:auto}}
+@media (prefers-reduced-motion:reduce){.hl{background-size:100% 100%}.scrib{opacity:1;transform:rotate(-4deg)}}

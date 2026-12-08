@@ -266,7 +266,7 @@ const GELATO = [
     <path d="M24 96 C40 104 64 104 80 96 L74 120 C60 126 44 126 30 120 Z" fill="#C98A40"/>
     <g fill="#F3D9A4">${[30,38,46,54,62,70,36,44,52,60,68].map((x,i)=>`<circle cx="${x}" cy="${i<6?104:113}" r="2.6"/>`).join('')}</g>
   </svg>`;
-  const cones = {"Pistachio": "pistachio", "Ferrero Rocher": "ferrero", "Golden Vanilla": "golden-vanilla", "Blueberry Cheesecake": "blueberry-cheesecake", "Hazelnut": "hazelnut", "Black Forest": "black-forest", "Roasted Almond": "almond", "Vegan Chocolate": "vegan-chocolate", "Otto Caramel Biscotto": "otto", "Strawberry": "strawberry", "Forest Berry": "forest-berry", "Yogurt Amarena Cherry": "amarena", "Jamun": "jamun"};
+  const cones = {"Pistachio": "pistachio", "Ferrero Rocher": "ferrero", "Golden Vanilla": "golden-vanilla", "Blueberry Cheesecake": "blueberry-cheesecake", "Hazelnut": "hazelnut", "Black Forest": "black-forest", "Roasted Almond": "almond", "Vegan Chocolate": "vegan-chocolate", "Otto Caramel Biscotto": "otto", "Strawberry": "strawberry", "Forest Berry": "forest-berry", "Yogurt Amarena Cherry": "amarena", "Jamun": "jamun", "Snickers": "snickers", "Coffee Caramel": "coffee-caramel", "Mango": "mango", "Custard Apple": "custard-apple"};
   const tub = (x,i)=>`<button class="gl-scoop" style="--c:${cols[x.n]||'#F3E1C0'};--i:${i}" data-n="${x.n}" data-p="${x.p}" aria-pressed="false"><span class="gl-cone">${cones[x.n]?`<img src="assets/img/gelato-cone-${cones[x.n]}.png" alt="" loading="lazy">`:drawCone(cols[x.n]||'#F3E1C0')}</span><span class="gl-nm">${x.n}</span></button>`;
   $('#glSig').innerHTML = gel.filter(x=>x.p===175).map(tub).join('');
   $('#glCls').innerHTML = gel.filter(x=>x.p===150).map((x,i)=>tub(x,i+9)).join('');
