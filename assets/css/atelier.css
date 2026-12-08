@@ -202,3 +202,13 @@
 .cm-f select:focus{outline:2px solid #C2456A;outline-offset:2px}
 .form-error:not(:empty){padding:10px 14px;border-radius:10px;background:#FDECEF;font-weight:600}
 .cm-sent{margin:0;font-size:14px;color:var(--n)}.cm-sent a{color:#C2456A;font-weight:700}
+
+/* closing v2: the cake floats on its own, no circle frame */
+.at-close{gap:clamp(20px,5vw,70px);padding:clamp(30px,4vw,50px) clamp(20px,4vw,50px);border-radius:28px;background:linear-gradient(135deg,#fff 0%,#EAF6FC 60%,#FBEFF1 100%);box-shadow:0 24px 50px rgba(19,41,75,.08);max-width:980px}
+.at-close-cake{position:relative;margin:0;flex:0 0 auto;width:clamp(200px,28vw,320px)}
+.at-close-cake img{width:100%!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important;object-fit:contain;filter:drop-shadow(0 22px 18px rgba(19,41,75,.18));animation:closeBob 5s ease-in-out infinite}
+.at-close-cake::after{content:"";position:absolute;left:12%;right:12%;bottom:-6px;height:16px;border-radius:50%;background:radial-gradient(closest-side,rgba(19,41,75,.18),transparent);animation:closeShadow 5s ease-in-out infinite;z-index:-1}
+@keyframes closeBob{50%{transform:translateY(-8px)}}
+@keyframes closeShadow{50%{transform:scaleX(.85);opacity:.7}}
+.at-close-l{font-size:clamp(24px,3vw,36px)!important}
+@media (max-width:620px){.at-close{padding:30px 18px 34px}.at-close-cake{width:min(78vw,280px)}}
