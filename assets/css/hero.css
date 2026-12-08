@@ -71,19 +71,15 @@
   font:500 17px/1 "Bodoni Moda",Georgia,serif;letter-spacing:.06em;transition:background-color .35s ease, color .35s ease, transform .35s ease, box-shadow .35s ease}
 .cta::after{content:"";position:absolute;inset:4px;border-radius:2px;pointer-events:none;transition:inset .35s ease, border-color .35s ease}
 .cta i{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;font:15px/1 Georgia,serif;font-style:normal;transition:transform .35s ease, background-color .35s ease}
-/* primary: deep navy, cream lettering, a hairline cream frame inside */
-.cta-primary{background:#13294B;color:#FFF8EE;box-shadow:0 14px 26px -16px rgba(19,41,75,.7)}
-.cta-primary::after{border:1px solid rgba(255,248,238,.45)}
-.cta-primary i{background:#FFF8EE;color:#13294B}
-/* secondary: cream paper, navy lettering, a single navy hairline */
-.cta-secondary{background:#FFFBF5;color:#13294B;box-shadow:inset 0 0 0 1px rgba(19,41,75,.6)}
-.cta-secondary::after{border:1px solid transparent}
-.cta-secondary i{background:#BFE2F5;color:#13294B}
+/* both in the brand's natural blue, lifted off the page with a soft shadow and a white hairline frame */
+.cta-primary,.cta-secondary{background:#8FCBEE;color:#13294B;box-shadow:0 12px 24px -14px rgba(19,41,75,.55), inset 0 0 0 1px rgba(19,41,75,.18)}
+.cta-primary::after,.cta-secondary::after{border:1px solid rgba(255,255,255,.75)}
+.cta-primary i{background:#13294B;color:#FFFFFF}
+.cta-secondary i{background:#FFFFFF;color:#13294B}
 .cta:hover,.cta:focus-visible{transform:translateY(-2px)}
 .cta:hover::after,.cta:focus-visible::after{inset:6px}
 .cta:hover i,.cta:focus-visible i{transform:translateX(4px)}
-.cta-primary:hover{background:#1C3A66}
-.cta-secondary:hover{background:#FFFFFF;box-shadow:inset 0 0 0 1px #13294B, 0 12px 22px -16px rgba(19,41,75,.5)}
+.cta-primary:hover,.cta-secondary:hover{background:#A9D6F0;box-shadow:0 16px 28px -14px rgba(19,41,75,.6), inset 0 0 0 1px rgba(19,41,75,.25)}
 .cta:active{transform:translateY(0) scale(.98)}
 .cta:focus-visible{outline:2px solid #F3A0B1;outline-offset:3px}
 @media (max-width:420px){.cta{font-size:15.5px;padding:0 16px 0 20px;gap:10px}}
