@@ -8,7 +8,7 @@
 /* no box: the drawings sit straight on the page so the chapter flows into the next one */
 .jny{position:relative;z-index:2}
 .jny-paper{position:relative;max-width:1240px;margin:0 auto;padding:0 clamp(6px,2vw,30px)}
-.jny-kicker{margin:0 0 6px;text-align:center;font:600 11px/1 system-ui,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--navy)}
+.jny-kicker{margin:0 0 6px;text-align:center;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:3px;overflow-wrap:anywhere;text-transform:uppercase;color:var(--navy)}
 
 .jny-stage{position:relative}
 .j-svg{display:block;width:100%;height:auto;overflow:visible}
@@ -73,3 +73,5 @@
 /* landing in India flows straight into Our Story: the story's top edge fades in under this chapter */
 .jny + .story{position:relative;z-index:1;margin-top:clamp(-90px,-8vw,-50px);padding-top:clamp(100px,12vw,150px);
   -webkit-mask:linear-gradient(to bottom, transparent 0, #000 clamp(90px,11vw,140px));mask:linear-gradient(to bottom, transparent 0, #000 clamp(90px,11vw,140px))}
+
+@media (max-width:420px){.jny-kicker{font-size:10px;letter-spacing:1.6px}}
