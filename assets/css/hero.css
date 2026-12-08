@@ -89,7 +89,8 @@
 .hl-item b{font:600 10.5px/1 system-ui,sans-serif;letter-spacing:1.6px;text-transform:uppercase}
 .hl-state{display:inline-flex;align-items:center;gap:6px;font-size:16px;font-style:italic}
 .hl-state em{font-style:italic}
-.hl-state i{width:8px;height:8px;border-radius:50%;background:#E0475B}
+.hl-state i{width:8px;height:8px;border-radius:50%;background:#E0475B;box-shadow:0 0 0 0 rgba(224,71,91,.6);animation:pulse-red 1.8s infinite}
+@keyframes pulse-red{to{box-shadow:0 0 0 9px rgba(224,71,91,0)}}
 .hl-item.open .hl-state i{background:#3DB36B;box-shadow:0 0 0 0 rgba(61,179,107,.6);animation:pulse 1.8s infinite}
 @keyframes pulse{to{box-shadow:0 0 0 9px rgba(61,179,107,0)}}
 @media (max-width:560px){.hours-line{flex-direction:column;align-items:center;gap:4px}.hl-item+.hl-item{border-left:0}}
