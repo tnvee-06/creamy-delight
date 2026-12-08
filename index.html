@@ -86,15 +86,21 @@
 <!-- ============ 3. HERO: "Freshness is a journey." — Bawaal-style bling in our blue & white ============ -->
 <section class="hero" id="hero">
   <div class="hero-trim" aria-hidden="true"></div>
-  <div class="status-row">
-    <div class="status-chip" id="statusCafe"><i></i><span>Kondapur Café · checking…</span></div>
-    <div class="status-chip" id="statusKitchen"><i></i><span>Nizampet Central Kitchen · checking…</span></div>
+  <!-- live hours: one quiet line, no pills — green dot = open, red = closed (script.js) -->
+  <div class="hours-line" aria-live="polite">
+    <p class="hl-item" id="statusCafe"><b>Kondapur Café</b><span class="hl-state"><i></i><em>…</em></span></p>
+    <p class="hl-item" id="statusKitchen"><b>Nizampet Kitchen</b><span class="hl-state"><i></i><em>…</em></span></p>
   </div>
 
-  <div class="cartouche">
-    <h1 class="hero-title">Freshness is<br>a journey.</h1>
+  <!-- the headline, laptop-poster style: tall elegant capitals with real food at the edges -->
+  <div class="headline">
+    <span class="hd-tick" aria-hidden="true"></span>
+    <p class="hd-label">Creamy Delight</p>
+    <h1 class="hero-title"><span>Freshness</span><span>is a</span><span>journey</span></h1>
+    <img class="hd-food hd-1" src="assets/img/cut-croissant.png" alt="" aria-hidden="true">
+    <img class="hd-food hd-2" src="assets/img/cut-teatime-cake.png" alt="" aria-hidden="true">
+    <span class="hd-tick down" aria-hidden="true"></span>
   </div>
-  <p class="hero-path"><span>From the farmer.<i></i>To the flour.</span><i class="mid"></i><span>To the kitchen.<i></i>To your table.</span></p>
 
   <!-- Plumy-style band: the word changes, the colour changes, plates slide along — on a loop (assets/js/plumy.js) -->
   <div class="plumy" id="plumy" aria-label="Fresh from our kitchen">

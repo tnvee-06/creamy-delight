@@ -30,8 +30,8 @@ function istNow(){
 }
 // both places keep the same hours: 8 AM – 1 AM, every day
 const PLACES = [
-  { el:'#statusCafe',    name:'Kondapur Café' },
-  { el:'#statusKitchen', name:'Nizampet Central Kitchen' }
+  { el:'#statusCafe' },
+  { el:'#statusKitchen' }
 ];
 function updateStatus(){
   const t = istNow(), h = t.getHours() + t.getMinutes()/60;
@@ -40,7 +40,7 @@ function updateStatus(){
   PLACES.forEach(p => {
     const chip = $(p.el); if (!chip) return;
     chip.classList.toggle('open', open);
-    chip.querySelector('span').textContent = open ? `${p.name} · Open now · till 1 AM` : `${p.name} · Closed · opens 8 AM`;
+    chip.querySelector('em').textContent = open ? 'Open · till 1 AM' : 'Closed · opens 8 AM';
   });
   const cd = $('#countdown'); if (!cd) return;
   cd.innerHTML = open
