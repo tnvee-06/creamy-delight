@@ -340,21 +340,7 @@ const io = new IntersectionObserver(entries => entries.forEach(en => {
 document.querySelectorAll('.reveal,.why-card,.journey,.stack,.rise').forEach(el => io.observe(el));
 
 // custom cake form → WhatsApp
-const flavours = MENU[0].items.map(c=>c.n.replace(' Cake','')).concat(['Something else']);
-$('#flavourSelect').innerHTML = flavours.map(f=>`<option>${f}</option>`).join('');
-const dateInput = $('#cakeForm [name=date]');
-const tomorrow = new Date(istNow().getTime()+86400000).toISOString().slice(0,10);
-dateInput.min = tomorrow;
-$('#cakeForm').addEventListener('submit', e => {
-  e.preventDefault();
-  const f = new FormData(e.target), err = $('#formError');
-  if (!f.get('occasion').trim()) { err.textContent = 'Tell us the occasion first.'; return; }
-  if (!f.get('date') || f.get('date') < tomorrow) { err.textContent = 'Please pick a date at least one day away — every sponge is baked fresh.'; return; }
-  err.textContent = '';
-  const msg = `Hi Creamy Delight! I'd like to order a celebration cake.\nOccasion: ${f.get('occasion')}\nDate: ${f.get('date')}\nSize: ${f.get('size')}\nFlavour: ${f.get('flavour')}\nNotes: ${f.get('notes')||'—'}`;
-  window.open(waLink(msg), '_blank');
-});
-$('#cakeForm').addEventListener('input', () => $('#formError').textContent = '');
+/* cake enquiry now lives in assets/js/atelier.js */
 
 $('#copyAddr').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(ADDRESS); toast('Address copied'); }
