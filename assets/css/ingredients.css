@@ -168,3 +168,48 @@
   .ig *,.ig *::before,.ig *::after{animation:none!important;transition:none!important}
   .crystals .c{opacity:1;transform:none}.powder{transform:none}.ig .rvl{opacity:1;transform:none}
 }
+
+/* ===== liveliness: our bakery friends, shine, seal animations ===== */
+.lb,.tr{position:relative}
+.ig-float{position:absolute;inset:-40px -2vw;pointer-events:none;z-index:0}
+.ig-float img{position:absolute;left:var(--x);top:var(--y);width:clamp(40px,5vw,66px);opacity:.55;transform:translate(-50%,-50%);animation:igDrift 8s ease-in-out var(--d) infinite alternate}
+@keyframes igDrift{from{transform:translate(-50%,-50%) translateY(-10px) rotate(-6deg)}to{transform:translate(-50%,-50%) translateY(10px) rotate(6deg)}}
+.lb > *:not(.ig-float),.tr > *:not(.ig-float):not(.tr-ring){position:relative;z-index:1}
+
+/* label: soft float, glow and a light sweep */
+.lb-book{animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.lb-page::after{content:"";position:absolute;inset:-14px;z-index:-1;border-radius:20px;background:radial-gradient(closest-side,rgba(246,210,213,.7),rgba(191,226,245,.5) 60%,transparent);filter:blur(16px);animation:glow 4s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.5}to{opacity:1}}
+.lb-page{overflow:hidden}
+.lb-shine{position:absolute;top:0;bottom:0;left:-40%;width:30%;z-index:2;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-14deg);opacity:0}
+.lb-book.open .lb-shine{animation:sweep 3.6s ease-in-out 1.4s infinite}
+@keyframes sweep{0%{left:-40%;opacity:0}10%{opacity:1}45%{left:120%;opacity:1}46%,100%{left:120%;opacity:0}}
+.lb-cap{animation:capPulse 2.8s ease-in-out infinite}
+@keyframes capPulse{50%{letter-spacing:.3em}}
+
+/* FSSAI plaque: rotating dashed halo, shield draws, digits rise one by one */
+.tr-ring{position:absolute;left:50%;top:50%;width:min(92vw,560px);aspect-ratio:1;margin:calc(min(92vw,560px)/-2) 0 0 calc(min(92vw,560px)/-2);border-radius:50%;
+  border:1.5px dashed rgba(19,41,75,.2);animation:ring 40s linear infinite;pointer-events:none;z-index:0}
+.tr-ring::before{content:"";position:absolute;inset:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(246,210,213,.55),rgba(191,226,245,.35) 60%,transparent)}
+@keyframes ring{to{transform:rotate(360deg)}}
+@media (min-width:981px){.tr-ring{left:36%}}
+.plaque{transition:transform .5s var(--ease),box-shadow .5s}
+.plaque:hover{transform:translateY(-6px);box-shadow:0 34px 56px rgba(19,41,75,.18)}
+.plaque::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%) no-repeat;background-size:250% 100%;background-position:120% 0;animation:plSheen 5s ease-in-out 2s infinite}
+@keyframes plSheen{0%,60%{background-position:120% 0}100%{background-position:-120% 0}}
+.pl-ic path:first-child{stroke-dasharray:160;stroke-dashoffset:160;transition:stroke-dashoffset 1.4s var(--ease)}
+.pl-ic path:last-child{stroke-dasharray:40;stroke-dashoffset:40;transition:stroke-dashoffset .6s var(--ease) 1.2s}
+.tr.in .pl-ic path{stroke-dashoffset:0}
+.pl-ic{animation:icBeat 3s ease-in-out 2.2s infinite}
+@keyframes icBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.pl-num span{display:inline-block;opacity:0;transform:translateY(14px);transition:opacity .4s ease,transform .5s var(--ease);transition-delay:calc(.6s + var(--n) * .06s)}
+.tr.in .pl-num span{opacity:1;transform:none}
+.pl-rule{transform:scaleX(0);transition:transform 1s var(--ease) 1.5s}
+.tr.in .pl-rule{transform:none}
+.pl-dl > div{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s var(--ease)}
+.tr.in .pl-dl > div:nth-child(1){opacity:1;transform:none;transition-delay:1.8s}
+.tr.in .pl-dl > div:nth-child(2){opacity:1;transform:none;transition-delay:2.05s}
+.wheat-note svg{transform-origin:50% 100%;animation:sway 3.4s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){.pl-num span,.pl-dl > div,.pl-rule{opacity:1!important;transform:none!important}.pl-ic path{stroke-dashoffset:0!important}}
