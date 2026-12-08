@@ -193,13 +193,13 @@ document.querySelectorAll('.js-wa').forEach(a => { a.href = waLink(a.dataset.msg
    5a. GELATO CUPS
    ========================================================= */
 const GELATO = [
- ['Pistachio','gelato-pistachio.jpg',175,'#B9D98C'],['Ferrero Rocher','gelato-ferrero.jpg',175,'#C9A27A'],['Golden Vanilla','gelato-golden-vanilla.jpg',175,'#FBE7B5'],
- ['Blueberry Cheesecake','gelato-blueberry-cheesecake.jpg',175,'#EBD3E3'],['Hazelnut','gelato-hazelnut.jpg',175,'#D8B796'],['Black Forest','gelato-black-forest.jpg',175,'#F6D2D5'],
- ['Roasted Almond','gelato-almond.jpg',175,'#E8CFAF'],['Vegan Chocolate','gelato-vegan-chocolate.jpg',175,'#C9A27A'],['Otto Caramel Biscotto','gelato-otto.jpg',150,'#F2C14E'],
- ['Strawberry','gelato-strawberry.jpg',150,'#F9CDD5'],['Forest Berry','gelato-forest-berry.jpg',150,'#EBD3E3'],['Yogurt Amarena Cherry','gelato-amarena.jpg',150,'#F6D2D5'],
- ['Jamun','gelato-jamun.jpg',150,'#D9C2E6']
+ ['Pistachio','gelato-cone-pistachio.png',175,'#B9D98C'],['Ferrero Rocher','gelato-cone-ferrero.png',175,'#C9A27A'],['Golden Vanilla','gelato-cone-golden-vanilla.png',175,'#FBE7B5'],
+ ['Blueberry Cheesecake','gelato-cone-blueberry-cheesecake.png',175,'#EBD3E3'],['Hazelnut','gelato-cone-hazelnut.png',175,'#D8B796'],['Black Forest','gelato-cone-black-forest.png',175,'#F6D2D5'],
+ ['Roasted Almond','gelato-cone-almond.png',175,'#E8CFAF'],['Vegan Chocolate','gelato-cone-vegan-chocolate.png',175,'#C9A27A'],['Otto Caramel Biscotto','gelato-cone-otto.png',150,'#F2C14E'],
+ ['Strawberry','gelato-cone-strawberry.png',150,'#F9CDD5'],['Forest Berry','gelato-cone-forest-berry.png',150,'#EBD3E3'],['Yogurt Amarena Cherry','gelato-cone-amarena.png',150,'#F6D2D5'],
+ ['Jamun','gelato-cone-jamun.png',150,'#D9C2E6']
 ];
-$('#cups').innerHTML = GELATO.map(([n,img,p,c])=>`<button class="cup" data-n="${n}" data-p="${p}" style="--c:${c}">
+$('#cups').innerHTML = GELATO.map(([n,img,p,c])=>`<button class="cup cone" data-n="${n}" data-p="${p}" style="--c:${c}">
   <div class="cup-body"><img src="assets/img/${img}" alt="${n} gelato" loading="lazy"></div>${n}<small>${rupees(p)} · ${p===175?'Signature':'Classic'}</small></button>`).join('');
 $('#cups').addEventListener('click', e => { const c=e.target.closest('.cup'); if(c) addToCart(c.dataset.n+' gelato', +c.dataset.p); });
 

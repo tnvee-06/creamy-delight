@@ -49,3 +49,10 @@
   .bl-l{left:-60%}.bl-r{right:-60%}
   .bl b{font-size:10px;max-width:none!important}
 }
+
+/* gelato: real cones instead of the drawn cups */
+.cup.cone .cup-body{width:120px;height:200px}
+.cup.cone .cup-body::before,.cup.cone .cup-body::after{display:none}
+.cup.cone .cup-body img{position:static;margin:0 auto;display:block;width:auto;height:100%;border:0;border-radius:0;object-fit:contain;filter:drop-shadow(0 12px 12px rgba(19,41,75,.25))}
+.cup.cone:hover .cup-body img{transform:scale(1.06) rotate(-4deg)}
+@media (max-width:620px){.cup.cone .cup-body{width:100px;height:168px}}
