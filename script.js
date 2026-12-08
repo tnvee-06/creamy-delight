@@ -113,6 +113,59 @@ const MENU = [
    {n:'Affogato',p:225}
  ]}
 ];
+/* ICONS */
+/* tiny food illustrations for the menu (one consistent line style) */
+const FLAV = [['chocolate','#8B5A3C'],['brownie','#7A4A30'],['coffee','#A27B5C'],['mocha','#8E664A'],['espresso','#6E4A33'],['americano','#6E4A33'],['cappuccino','#B88B66'],['latte','#C9A27A'],
+ ['matcha','#A8C98A'],['pistachio','#B9D98C'],['mango','#F6B94A'],['strawberry','#F4A3B4'],['pineapple','#F7D56A'],['butterscotch','#E0A458'],['plum','#9C5A6E'],
+ ['blueberry','#9AA3D8'],['avocado','#A9C77A'],['banana','#F3DC8A'],['orange','#F6A65A'],['vanilla','#F6E3B4'],['hazelnut','#C9A27A'],['ferrero','#9A6A45'],['snickers','#B07A4E'],
+ ['forest','#C4577A'],['black forest','#7E2F3E'],['almond','#E8CFAF'],['jamun','#7E4A8E'],['amarena','#E8B9C4'],['custard','#EDE3C4'],['caramel','#D79A4E'],['biscoff','#C98A4E'],
+ ['cheese','#F3E3B0'],['tea','#C9DDA0'],['dry fruit','#C9925E'],['oats','#E6D2A8'],['raggi','#9C6B4E'],['raagi','#9C6B4E'],['jaggery','#9C6B4E']];
+function flav(n){ n=n.toLowerCase(); let c='#F3E1C0'; FLAV.forEach(([k,v])=>{ if(n.includes(k)) c=v; }); return c; }
+const S='stroke="#13294B" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"';
+const ICON = {
+ cake:c=>`<path d="M8 20h24v12H8z" fill="#FFF6EA" ${S}/><path d="M8 26h24" stroke="${c}" stroke-width="3"/><path d="M8 20c2 3 4 3 6 0 2 3 4 3 6 0 2 3 4 3 6 0 2 3 4 3 6 0" fill="${c}" ${S}/><path d="M20 11v5" ${S}/><path d="M20 8c1.6 1.4 1.6 3 0 3.6-1.6-.6-1.6-2.2 0-3.6z" fill="#F6B94A" ${S}/>`,
+ slice:c=>`<path d="M7 28l24-12v14H7z" fill="#FFF6EA" ${S}/><path d="M7 28l24-12" ${S}/><path d="M7 33h24" ${S}/><path d="M7 28v5" ${S}/><path d="M9 31l22-10" stroke="${c}" stroke-width="2.5"/>`,
+ loaf:c=>`<path d="M7 30V19c0-6 4-8 13-8s13 2 13 8v11z" fill="${c}" ${S}/><path d="M14 15c1 2 1 4 0 6M20 13c1 2 1 5 0 7M26 15c1 2 1 4 0 6" ${S} fill="none" opacity=".6"/><path d="M6 31h28" ${S}/>`,
+ scoop:c=>`<path d="M13 22l7 14 7-14z" fill="#E9B872" ${S}/><path d="M15 25l9 0M16.5 28.5l6 0" stroke="#13294B" stroke-width="1" opacity=".5"/><circle cx="20" cy="16" r="8" fill="${c}" ${S}/><path d="M12.5 19c2 2 13 2 15 0" fill="none" ${S}/>`,
+ tub:c=>`<path d="M10 16h20l-2.5 17h-15z" fill="#fff" ${S}/><path d="M11 16c0-5 18-5 18 0" fill="${c}" ${S}/><path d="M12 22h16" stroke="${c}" stroke-width="2.5"/>`,
+ cupcake:c=>`<path d="M11 22h18l-3 11H14z" fill="#F6D2D5" ${S}/><path d="M15 22l1 11M20 22v11M25 22l-1 11" stroke="#13294B" stroke-width="1" opacity=".5"/><path d="M10 22c-1-5 4-6 5-7 0-4 9-4 10 0 1 1 6 2 5 7z" fill="${c}" ${S}/><circle cx="20" cy="9.5" r="2" fill="#DA3D58" ${S}/>`,
+ jar:c=>`<rect x="11" y="13" width="18" height="21" rx="3" fill="${c}" ${S}/><rect x="10" y="8" width="20" height="5" rx="1.5" fill="#FBE7B5" ${S}/><path d="M11 22h18" stroke="#fff" stroke-width="1.5" opacity=".6"/>`,
+ doughnut:c=>`<circle cx="20" cy="21" r="12" fill="#E9B872" ${S}/><path d="M9 19c1-7 21-7 22 0-2 5-20 5-22 0z" fill="${c==='#F3E1C0'?'#F4A3B4':c}" ${S}/><circle cx="20" cy="20" r="3.5" fill="#fff" ${S}/><path d="M13 16l1.5 1M25 15l1 1.5M17 13l1.5 .5" stroke="#fff" stroke-width="1.5"/>`,
+ muffin:c=>`<path d="M11 21h18l-2.5 12h-13z" fill="#F6E3B4" ${S}/><path d="M9 21c0-8 22-8 22 0z" fill="${c==='#F3E1C0'?'#C9925E':c}" ${S}/><circle cx="16" cy="16" r="1.2" fill="#13294B"/><circle cx="22" cy="14.5" r="1.2" fill="#13294B"/><circle cx="25" cy="18" r="1.2" fill="#13294B"/>`,
+ brownie:c=>`<path d="M8 17l12-5 12 5-12 5z" fill="#9A6A45" ${S}/><path d="M8 17v10l12 5 12-5V17" fill="#7A4A30" ${S}/><path d="M20 22v10" ${S}/><circle cx="17" cy="16" r="1" fill="#E8CFAF"/><circle cx="23" cy="15" r="1" fill="#E8CFAF"/>`,
+ glassdessert:c=>`<path d="M11 10h18l-2 18c-.5 4-13 4-14 0z" fill="#fff" ${S}/><path d="M11.6 15h16.8M12.2 21h15.6" stroke="${c}" stroke-width="4"/><path d="M14 34h12M20 30v4" ${S}/>`,
+ bowl:c=>`<path d="M7 20h26c-1 8-6 12-13 12S8 28 7 20z" fill="#fff" ${S}/><path d="M9 20c2-5 20-5 22 0z" fill="${c}" ${S}/><path d="M28 12l4-4" ${S}/>`,
+ croissant:c=>`<path d="M6 26c2-9 9-13 14-13s12 4 14 13c-3 2-6 0-7-2-2 3-5 4-7 4s-5-1-7-4c-1 2-4 4-7 2z" fill="#E9A23B" ${S}/><path d="M14 16l2 10M20 14v13M26 16l-2 10" ${S} opacity=".55"/>`,
+ cookie:c=>`<circle cx="20" cy="20" r="12" fill="${c==='#F3E1C0'?'#D9A766':c}" ${S}/><circle cx="16" cy="16" r="1.8" fill="#5A3A28"/><circle cx="24" cy="18" r="1.8" fill="#5A3A28"/><circle cx="18" cy="25" r="1.8" fill="#5A3A28"/><circle cx="25" cy="25" r="1.3" fill="#5A3A28"/>`,
+ bun:c=>`<path d="M8 27c0-9 5-14 12-14s12 5 12 14z" fill="#E9B872" ${S}/><path d="M7 27h26v3H7z" fill="#FFF6EA" ${S}/><path d="M14 18l1 1M20 16l1 1M26 18l-1 1" ${S}/>`,
+ roll:c=>`<circle cx="20" cy="21" r="12" fill="#E9B872" ${S}/><path d="M20 21c0-2 3-2 3 0 0 4-6 4-6 0 0-6 9-6 9 0 0 7-12 7-12 0" fill="none" ${S}/>`,
+ burger:c=>`<path d="M8 18c0-6 5-9 12-9s12 3 12 9z" fill="#E9A23B" ${S}/><path d="M7 21h26" stroke="#A9C77A" stroke-width="3" stroke-linecap="round"/><path d="M8 24h24" stroke="#DA3D58" stroke-width="2.5" stroke-linecap="round"/><rect x="8" y="26" width="24" height="4" rx="2" fill="#7A4A30" ${S}/><path d="M9 31h22c0 3-3 4-11 4s-11-1-11-4z" fill="#E9B872" ${S}/>`,
+ pouch:c=>`<path d="M11 10h18l2 24H9z" fill="#D9A766" ${S}/><circle cx="20" cy="21" r="5" fill="#13294B"/><path d="M11 14h18" ${S}/>`,
+ cracker:c=>`<rect x="9" y="12" width="14" height="14" rx="1.5" fill="#E9C98A" ${S}/><rect x="17" y="18" width="14" height="14" rx="1.5" fill="#E9B872" ${S}/><circle cx="21" cy="22" r=".9" fill="#13294B"/><circle cx="27" cy="22" r=".9" fill="#13294B"/><circle cx="24" cy="28" r=".9" fill="#13294B"/>`,
+ pizza:c=>`<path d="M20 34L8 11c7-4 17-4 24 0z" fill="#F7D56A" ${S}/><path d="M8 11c7-4 17-4 24 0l-1.5 3c-6-3-15-3-21 0z" fill="#E9A23B" ${S}/><circle cx="17" cy="18" r="2" fill="#DA3D58"/><circle cx="23" cy="20" r="2" fill="#DA3D58"/><circle cx="20" cy="26" r="1.8" fill="#A9C77A"/>`,
+ paneer:c=>`<path d="M10 16l8-5 12 4-8 5z" fill="#FFFDF5" ${S}/><path d="M10 16v11l12 4V20" fill="#FBF3DC" ${S}/><path d="M22 20l8-5v11l-8 5" fill="#F1E5C6" ${S}/>`,
+ sandwich:c=>`<path d="M7 28L20 9l13 19z" fill="#F6E3B4" ${S}/><path d="M9.5 24.5h21" stroke="${c==='#F3E1C0'?'#A9C77A':c}" stroke-width="3" stroke-linecap="round"/><path d="M7 28h26v3H7z" fill="#E9C98A" ${S}/>`,
+ toast:c=>`<path d="M9 31V17c-3-1-3-7 2-7h18c5 0 5 6 2 7v14z" fill="#E9C98A" ${S}/><ellipse cx="20" cy="22" rx="7" ry="5" fill="#A9C77A" ${S}/><circle cx="20" cy="22" r="2" fill="#7A9A4E"/>`,
+ hot:c=>`<path d="M9 17h18v8a9 9 0 0 1-18 0z" fill="#fff" ${S}/><path d="M10 19h16" stroke="${c}" stroke-width="3"/><path d="M27 19c5 0 5 7 0 7" fill="none" ${S}/><path d="M14 13c-1-2 1-3 0-5M19 13c-1-2 1-3 0-5" ${S} fill="none"/>`,
+ cold:c=>`<path d="M11 11h18l-2 23H13z" fill="#fff" ${S}/><path d="M11.8 18h16.4l-1.4 16H13.2z" fill="${c}" ${S}/><path d="M23 6l-2 9" ${S}/><rect x="15" y="21" width="4" height="4" rx="1" fill="#fff" opacity=".7"/>`,
+ affogato:c=>`<path d="M9 21h20v4a10 10 0 0 1-20 0z" fill="#fff" ${S}/><circle cx="19" cy="18" r="6" fill="#F6E3B4" ${S}/><path d="M13 21c3 2 9 2 12 0" stroke="#6E4A33" stroke-width="2.5" fill="none"/>`
+};
+function iconFor(it, cat){
+  const n = it.n.toLowerCase(); let k='cake';
+  if (it.gel) k='scoop'; else if (/tub/.test(n)) k='tub';
+  else if (cat==='Healthy Cakes') k = /cheese/.test(n)?'slice':/tea time/.test(n)?'loaf':'cake';
+  else if (/cup cake/.test(n)) k='cupcake'; else if (/jar/.test(n)) k='jar'; else if (/doughnut/.test(n)) k='doughnut';
+  else if (/muffin/.test(n)) k='muffin'; else if (/brownie/.test(n)) k='brownie'; else if (/tres leches|tiramisu/.test(n)) k='glassdessert';
+  else if (/pudding/.test(n)) k='bowl'; else if (/pastry/.test(n)) k='slice'; else if (/croissant/.test(n)) k='croissant';
+  else if (/cookie/.test(n)) k='cookie'; else if (/bread/.test(n)) k='loaf'; else if (/korean bun/.test(n)) k='bun';
+  else if (/roll/.test(n)) k='roll'; else if (/burger/.test(n)) k='burger'; else if (/granola/.test(n)) k='pouch';
+  else if (/cracker/.test(n)) k='cracker'; else if (/pizza|margherita|primavera/.test(n)) k='pizza';
+  else if (/paneer$|add-on: paneer/.test(n)) k='paneer'; else if (/cheese/.test(n)) k='paneer';
+  else if (/oats/.test(n) && cat==='All-Day Breakfast') k='bowl'; else if (/sandwich/.test(n)) k='sandwich'; else if (/toast/.test(n)) k='toast';
+  else if (/affogato/.test(n)) k='affogato'; else if (cat==='Drinks') k = (it.d||'').startsWith('Hot') ? 'hot' : 'cold';
+  return `<span class="m-ic" aria-hidden="true"><svg viewBox="0 0 40 40">${ICON[k](flav(it.n))}</svg></span>`;
+}
+
 const DOT_COLOURS = ['#DC7178','#A64F82','#DA3D58','#AC4B55','#13294B','#7FB6D6'];
 
 let activeCat = 'Healthy Cakes';   // start on one category so the page stays short; 'All' shows everything
@@ -131,8 +184,7 @@ function renderMenu(){
     items.forEach(it => {
       found++;
       const price = it.sizes ? `from ${rupees(it.sizes[0][1])}` : (it.p ? rupees(it.p) : 'Ask us');
-      const pic = it.img ? `<img src="assets/img/${it.img}" alt="" loading="lazy">`
-                         : `<span class="dot" style="background:${DOT_COLOURS[i%DOT_COLOURS.length]}">${it.n[0]}</span>`;
+      const pic = iconFor(it, g.cat);
       const key = encodeURIComponent(g.cat+'|'+it.n);
       html += `<div class="m-item" style="animation-delay:${Math.min(i,20)*25}ms">${pic}
         <p class="m-name">${it.n}${it.badge?`<span class="badge">${it.badge}</span>`:''}${it.d?`<small>${it.d}</small>`:''}</p>
@@ -199,19 +251,36 @@ const GELATO = [
  ['Strawberry','gelato-cone-strawberry.png',150,'#F9CDD5'],['Forest Berry','gelato-cone-forest-berry.png',150,'#EBD3E3'],['Yogurt Amarena Cherry','gelato-cone-amarena.png',150,'#F6D2D5'],
  ['Jamun','gelato-cone-jamun.png',150,'#D9C2E6']
 ];
-$('#cups').innerHTML = GELATO.map(([n,img,p,c])=>`<button class="cup cone" data-n="${n}" data-p="${p}" style="--c:${c}">
-  <div class="cup-body"><img src="assets/img/${img}" alt="${n} gelato" loading="lazy"></div>${n}<small>${rupees(p)} · ${p===175?'Signature':'Classic'}</small></button>`).join('');
-$('#cups').addEventListener('click', e => { const c=e.target.closest('.cup'); if(c) addToCart(c.dataset.n+' gelato', +c.dataset.p); });
+(function(){
+  const gel = MENU[1].items.filter(x=>x.gel);
+  const cols = {'Pistachio':'#B9D98C','Blueberry Cheesecake':'#B7A6DA','Hazelnut':'#D8B796','Ferrero Rocher':'#9A6A45','Snickers':'#B07A4E','Black Forest':'#8E3346','Golden Vanilla':'#F6E3B4','Roasted Almond':'#EAD3AE','Vegan Chocolate':'#6E4A33',
+    'Otto Caramel Biscotto':'#D79A4E','Strawberry':'#F4A3B4','Forest Berry':'#C4577A','Coffee Caramel':'#A27B5C','Mango':'#F6B94A','Yogurt Amarena Cherry':'#F1D3DA','Custard Apple':'#EDE3C4','Jamun':'#7E4A8E'};
+  const tub = (x,i)=>`<button class="gl-scoop" style="--c:${cols[x.n]||'#F3E1C0'};--i:${i}" data-n="${x.n}" data-p="${x.p}" aria-pressed="false"><span class="gl-pan"><span class="gl-mound"></span></span><span class="gl-nm">${x.n}</span></button>`;
+  $('#glSig').innerHTML = gel.filter(x=>x.p===175).map(tub).join('');
+  $('#glCls').innerHTML = gel.filter(x=>x.p===150).map((x,i)=>tub(x,i+9)).join('');
+  const gl = $('#gl'), info = $('#glInfo');
+  gl.addEventListener('click', e=>{
+    const b = e.target.closest('.gl-scoop');
+    if (b){
+      gl.querySelectorAll('.gl-scoop').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
+      const sig = +b.dataset.p===175;
+      info.innerHTML = `<span class="gl-dot" style="background:${b.style.getPropertyValue('--c')}"></span><div><p class="gl-fl">${b.dataset.n}</p><p class="gl-pr">${rupees(+b.dataset.p)} · ${sig?'Signature':'Classic'} scoop</p></div><button class="gl-add" data-n="${b.dataset.n}" data-p="${b.dataset.p}">Add to order +</button>`;
+      return;
+    }
+    const a = e.target.closest('.gl-add'); if (a){ addToCart(a.dataset.n+' gelato', +a.dataset.p); a.textContent='Added ✓'; }
+  });
+  if ('IntersectionObserver' in window){ const o=new IntersectionObserver(es=>{ if(es[0].isIntersecting){ gl.classList.add('open'); o.disconnect(); } },{threshold:.15}); o.observe(gl); } else gl.classList.add('open');
+})();
 
 /* =========================================================
    5b. CAKE COUNTER (size toggle changes the price)
    ========================================================= */
 const counterCakes = MENU[0].items.filter(c=>c.img && c.sizes);
-$('#cakeTrack').innerHTML = counterCakes.map((c,i)=>`<article class="cake-card" data-i="${i}">
+$('#cakeTrack').innerHTML = counterCakes.map((c,i)=>`${i===1?'<div class="ck-rail">':''}<article class="cake-card${i===0?' ck-feature':''}" data-i="${i}">
    <div class="ph"><img src="assets/img/${c.img}" alt="${c.n}" loading="lazy"></div>
    <h3>${c.n}</h3><p>${c.d}</p>
    <div class="size-toggle">${c.sizes.map((s,j)=>`<button data-j="${j}" class="${j===1?'on':''}">${s[0]}</button>`).join('')}</div>
-   <div class="cake-row"><span class="price">${rupees(c.sizes[1][1])}</span><button class="add">Add +</button></div></article>`).join('');
+   <div class="cake-row"><span class="price">${rupees(c.sizes[1][1])}</span><button class="add">Add +</button></div></article>`).join('') + '</div>';
 $('#cakeTrack').addEventListener('click', e => {
   const card = e.target.closest('.cake-card'); if(!card) return;
   const cake = counterCakes[card.dataset.i];

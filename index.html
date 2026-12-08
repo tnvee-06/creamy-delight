@@ -22,11 +22,11 @@
 <link rel="stylesheet" href="assets/css/intro.css">
 <link rel="stylesheet" href="assets/css/home-tiedye.css">
 <link rel="stylesheet" href="assets/css/hero.css">
-<link rel="stylesheet" href="assets/css/tiedye-all.css">
 <link rel="stylesheet" href="assets/css/journey.css">
 <link rel="stylesheet" href="assets/css/story.css">
 <link rel="stylesheet" href="assets/css/ingredients.css">
 <link rel="stylesheet" href="assets/css/products.css">
+<link rel="stylesheet" href="assets/css/menu2.css">
 <!-- decides before the page paints whether the opening film plays. REVIEW = true while Tanvee is reviewing: the film plays on every visit.
      Set REVIEW = false before the final publish so it plays on a visitor's first visit only (add #intro to the link to see it again).
      Never blocks the page for more than 5 s. -->
@@ -489,23 +489,38 @@
 
 
 <!-- ============ 8a. GELATO: dancing cups ============ -->
-<section class="gelato" id="gelato">
-  <h2 class="sec-title light">Italian gelato, <em>freshly churned</em></h2>
-  <p class="sec-sub light">17 flavours · Signature ₹175 · Classic ₹150 · tap a cup</p>
-  <div class="cups" id="cups"></div>
-  <p class="tub-note">Take-away tubs — Signature: 210 g ₹395 · 420 g ₹745 · 850 g ₹1375 &nbsp;|&nbsp; Classic: 210 g ₹345 · 420 g ₹645 · 850 g ₹1175</p>
+<section class="gelato gl-sec" id="gelato" aria-labelledby="glTitle">
+  <h2 class="sec-title" id="glTitle">Italian gelato, <em>freshly churned</em></h2>
+  <p class="sec-sub">17 flavours · tap a scoop</p>
+  <div class="gl" id="gl">
+    <div class="gl-awning" aria-hidden="true"></div>
+    <p class="gl-sign">Creamy Delight <i>Gelateria</i></p>
+    <div class="gl-case">
+      <div class="gl-row"><p class="gl-lab"><b>Signature</b><span>₹175 a scoop</span></p><div class="gl-tubs" id="glSig"></div></div>
+      <div class="gl-row"><p class="gl-lab"><b>Classic</b><span>₹150 a scoop</span></p><div class="gl-tubs" id="glCls"></div></div>
+    </div>
+    <div class="gl-info" id="glInfo" aria-live="polite"><p class="gl-hint">Tap a scoop to see its flavour</p></div>
+    <div class="gl-takeaway">
+      <p class="gl-tk-h">Take-away tubs</p>
+      <div class="gl-tk"><b>Signature</b><span>210 g <em>₹395</em></span><span>420 g <em>₹745</em></span><span>850 g <em>₹1375</em></span></div>
+      <div class="gl-tk"><b>Classic</b><span>210 g <em>₹345</em></span><span>420 g <em>₹645</em></span><span>850 g <em>₹1175</em></span></div>
+    </div>
+  </div>
 </section>
 
 <!-- ============ 8b. COOKIES: the stack ============ -->
-<section class="cookies" id="cookies">
-  <div class="cookie-copy">
-    <h2 class="sec-title">The cookie <em>tower</em></h2>
-    <p>Packs of 10, baked with whole wheat and no maida.</p>
+<section class="cookies ckt" id="cookies" aria-labelledby="cktTitle">
+  <div class="ckt-copy">
+    <p class="ckt-k">Packs of 10</p>
+    <h2 class="sec-title" id="cktTitle">The cookie <em>tower</em></h2>
+    <p class="ckt-sub">Baked with whole wheat. Three flavours, ten cookies to a pack.</p>
+    <ul class="ckt-list">
+      <li><span>Oatmeal</span><i></i><b>₹300</b></li>
+      <li><span>Chocolate Chip</span><i></i><b>₹450</b></li>
+      <li><span>Raagi Jaggery</span><i></i><b>₹300</b></li>
+    </ul>
   </div>
-  <figure class="ct-photo">
-    <img src="assets/img/cookie-tower.jpg" alt="The cookie tower: Oatmeal on top, Ragi Jaggery in the middle, Chocolate Chip at the bottom" loading="lazy">
-    <figcaption class="ct-prices"><span>Oatmeal <b>₹300</b></span><span>Ragi Jaggery <b>₹300</b></span><span>Chocolate Chip <b>₹450</b></span></figcaption>
-  </figure>
+  <figure class="ckt-photo"><img src="assets/img/cookie-tower.jpg" alt="The cookie tower: Oatmeal on top, Ragi Jaggery in the middle, Chocolate Chip at the bottom" loading="lazy"></figure>
 </section>
 
 <!-- ============ 8c. CAKES: the counter ============ -->
@@ -516,12 +531,24 @@
 </section>
 
 <!-- ============ 8d. BREADS ============ -->
-<section class="breads bread-new" id="breads">
-  <h2 class="sr-only">Bread that rises with you</h2>
-  <figure class="br-photo">
-    <img src="assets/img/breads-rise.jpg" alt="Bread that rises with you: Organic Whole Wheat, Organic Multigrain, Organic Sourdough and Whole-wheat Croissants (new favourite)" loading="lazy">
-    <figcaption class="ct-prices"><span>Whole Wheat <b>₹150</b></span><span>Multigrain <b>₹185</b></span><span>Sourdough <b>₹350</b></span></figcaption>
-  </figure>
+<section class="breads brd" id="breads" aria-labelledby="brdTitle">
+  <h2 class="sec-title" id="brdTitle">Bread that <em>rises</em> with you</h2>
+  <div class="brd-grid">
+    <figure class="brd-hero"><img src="assets/img/bread2-whole-wheat.jpg" alt="Organic whole wheat bread, sliced" loading="lazy"><figcaption><b>Organic Whole Wheat</b><span>₹150 · Best-seller</span></figcaption></figure>
+    <div class="brd-side">
+      <div class="brd-two">
+        <figure><img src="assets/img/bread2-multigrain.jpg" alt="Organic multigrain bread" loading="lazy"><figcaption>Multigrain</figcaption></figure>
+        <figure><img src="assets/img/bread2-sourdough.jpg" alt="Organic sourdough bread" loading="lazy"><figcaption>Sourdough</figcaption></figure>
+      </div>
+      <ul class="brd-list">
+        <li><span>Organic Whole Wheat</span><i></i><b>₹150</b></li>
+        <li><span>Organic Multigrain</span><i></i><b>₹185</b></li>
+        <li><span>Organic Millet Raagi</span><i></i><b>₹185</b></li>
+        <li><span>Organic Khapli Wheat</span><i></i><b>₹225</b></li>
+        <li><span>Organic Sourdough</span><i></i><b>₹350</b></li>
+      </ul>
+    </div>
+  </div>
 </section>
 
 <!-- ============ THE BURGER: every layer, labelled ============ -->
