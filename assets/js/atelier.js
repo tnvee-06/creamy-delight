@@ -29,6 +29,12 @@
   var form = document.getElementById('cakeForm'), err = document.getElementById('formError');
   var cc = { occ: $('#ccOcc'), date: $('#ccDate'), size: $('#ccSize'), idea: $('#ccIdea'), name: $('#ccName') };
   var dateIn = form.querySelector('[name=date]');
+  var flSel = form.querySelector('[name=flavour]');
+  try {
+    var cakes = (typeof MENU !== 'undefined' ? MENU[0].items : []).map(function (c) { return c.n; });
+    flSel.insertAdjacentHTML('beforeend', cakes.map(function (n) { return '<option>' + n + '</option>'; }).join('') + '<option>Something else — I’ll describe it</option>');
+  } catch (e) {}
+  cc.flav = $('#ccFlav');
   function ist() { return new Date(Date.now() + (330 + new Date().getTimezoneOffset()) * 60000); }
   function ymd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   var minDate = ymd(new Date(ist().getTime() + 86400000));   // at least 24 hours' notice
@@ -40,6 +46,7 @@
     set(cc.occ, f.get('occasion'), '—');
     set(cc.date, nice(f.get('date')), '—');
     set(cc.size, f.get('size'), '—');
+    set(cc.flav, f.get('flavour'), '—');
     var idea = (f.get('idea') || '').trim();
     set(cc.idea, idea ? (idea.length > 120 ? idea.slice(0, 117) + '…' : idea) : '', 'Your idea will appear here…');
     cc.name.textContent = (f.get('name') || '').trim() || 'you';
@@ -54,11 +61,13 @@
     if (!f.get('date')) { err.textContent = 'Pick the date you need the cake.'; dateIn.focus(); return; }
     if (f.get('date') < minDate) { err.textContent = 'Please choose a date at least 24 hours away — every sponge is baked after your order.'; dateIn.focus(); return; }
     if (!f.get('size')) { err.textContent = 'Choose a size.'; return; }
+    if (!f.get('flavour')) { err.textContent = 'Pick a flavour from our menu.'; flSel.focus(); return; }
     if (!idea) { err.textContent = 'Tell us a little about your cake idea.'; form.querySelector('[name=idea]').focus(); return; }
     var msg = 'Hello Creamy Delight! I would love to enquire about a custom cake.\n\n' +
       'Occasion: ' + f.get('occasion') + '\n' +
       'Date required: ' + nice(f.get('date')) + '\n' +
       'Size: ' + f.get('size') + '\n' +
+      'Flavour: ' + f.get('flavour') + '\n' +
       'Design/flavour idea: ' + idea + '\n' +
       (name ? 'Name: ' + name + '\n' : '') +
       '\nThis is an enquiry, not a confirmed order. Could you please let me know if this can be arranged and confirm the details?';

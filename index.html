@@ -685,8 +685,9 @@
             <label><input type="radio" name="size" value="Larger — please advise"><span>Larger — ask us</span></label>
           </div>
         </fieldset>
-        <label class="cm-f">4 · Tell us your cake idea <i>*</i><textarea name="idea" rows="3" maxlength="400" placeholder="Design, flavour preference, colours, a special request…"></textarea></label>
-        <label class="cm-f">5 · Your name <small>(optional)</small><input name="name" autocomplete="name" placeholder="So we know who we’re talking to"></label>
+        <label class="cm-f">4 · Which flavour? <i>*</i><select name="flavour" id="flavourSelect"><option value="">Choose from our menu…</option></select></label>
+        <label class="cm-f">5 · Tell us your cake idea <i>*</i><textarea name="idea" rows="3" maxlength="400" placeholder="Design, flavour preference, colours, a special request…"></textarea></label>
+        <label class="cm-f">6 · Your name <small>(optional)</small><input name="name" autocomplete="name" placeholder="So we know who we’re talking to"></label>
         <p class="form-error" id="formError" role="alert"></p>
         <button class="cm-send" type="submit">Send my cake idea <span aria-hidden="true">→</span></button>
         <p class="cm-small">Every design is reviewed by our team before confirmation. This sends an enquiry on WhatsApp to 95507 06888 — it isn’t a confirmed order.</p>
@@ -698,6 +699,7 @@
           <div><dt>Celebrating</dt><dd id="ccOcc" class="empty">—</dd></div>
           <div><dt>Date</dt><dd id="ccDate" class="empty">—</dd></div>
           <div><dt>Size</dt><dd id="ccSize" class="empty">—</dd></div>
+          <div><dt>Flavour</dt><dd id="ccFlav" class="empty">—</dd></div>
           <div class="wide"><dt>The idea</dt><dd id="ccIdea" class="empty">Your idea will appear here…</dd></div>
         </dl>
         <p class="cc-sign">for <span id="ccName">you</span>, with care</p>
