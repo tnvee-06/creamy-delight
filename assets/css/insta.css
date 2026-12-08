@@ -1,0 +1,73 @@
+/* =========================================================
+   CREAMY DELIGHT — Chapter 08: Instagram
+   ========================================================= */
+.ix{--n:#13294B;--n2:#2B4B6E;--ease:cubic-bezier(.22,.61,.36,1);display:block!important;padding:clamp(70px,9vw,120px) 5vw clamp(80px,10vw,120px)!important;color:var(--n);font-family:"DM Sans",system-ui,sans-serif;
+  background:linear-gradient(180deg,transparent 0%,#fff 30%,#fff 75%,rgba(19,41,75,.06) 100%)!important}
+.ix-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,5vw,70px);align-items:center;max-width:1180px;margin:0 auto}
+.ix-k{margin:0;font:600 12px/1.4 "DM Sans",system-ui,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#C2456A}
+.ix-h{margin:12px 0 0;font:500 clamp(42px,6.4vw,88px)/1 "Bodoni Moda",Georgia,serif;letter-spacing:-.01em}
+.ix-h em{display:block;font-style:italic;color:#A64F82}
+.ix-sub{margin:16px 0 0;font:italic 400 clamp(18px,1.9vw,23px)/1.45 "Bodoni Moda",Georgia,serif;color:var(--n2);max-width:28em}
+.ix-follow{display:inline-flex;align-items:center;gap:12px;margin-top:24px;padding:8px 20px 8px 8px;border-radius:99px;background:var(--n);color:#fff;text-decoration:none}
+.ix-follow img{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 4px #DD2A7B}
+.ix-follow span{display:flex;flex-direction:column;font-size:12px;opacity:.95;line-height:1.25}
+.ix-follow b{font-size:16px}
+.ix-follow i{font-style:normal;transition:transform .3s}.ix-follow:hover i{transform:translateX(5px)}
+/* supporting phone */
+.ix-phone{justify-self:center;width:min(100%,250px);aspect-ratio:9/18.5;padding:10px;border-radius:38px;background:var(--n);box-shadow:0 30px 50px rgba(19,41,75,.22);transform:rotate(5deg) translateY(30px);opacity:0;transition:transform 1s var(--ease),opacity .8s ease}
+.ix.in .ix-phone{transform:rotate(5deg);opacity:1}
+.ix-screen{height:100%;border-radius:29px;background:#fff;overflow:hidden;padding:16px 8px}
+.ix-prof{display:flex;align-items:center;gap:10px;padding:4px 6px 12px}
+.ix-prof img{width:46px;height:46px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 4px #F58529}
+.ix-prof b{display:block;font-size:13px}.ix-prof span{font-size:11px;color:var(--n2)}
+.ix-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.ix-mini img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+/* blocks */
+.ix-block{max-width:1180px;margin:clamp(44px,6vw,70px) auto 0}
+.ix-lab{display:flex;align-items:baseline;gap:14px;margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid rgba(19,41,75,.15)}
+.ix-lab span{font:500 clamp(26px,3vw,36px) "Bodoni Moda",Georgia,serif}
+.ix-lab i{font:600 11px "DM Sans",system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;font-style:normal;color:var(--n2)}
+/* stories */
+.ix-stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.ix-story{margin:0;opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s var(--ease)}
+.ix.in .ix-story{opacity:1;transform:none}
+.ix.in .ix-story:nth-child(2){transition-delay:.12s}.ix.in .ix-story:nth-child(3){transition-delay:.24s}
+.ix-play{all:unset;box-sizing:border-box;position:relative;display:block;width:100%;aspect-ratio:9/16;border-radius:20px;overflow:hidden;cursor:pointer;background:#EAF6FC;
+  box-shadow:0 0 0 3px #fff,0 0 0 5.5px #DD2A7B,0 22px 40px rgba(19,41,75,.18);transition:transform .35s var(--ease)}
+.ix-play:hover{transform:translateY(-6px)}
+.ix-play:focus-visible{outline:3px solid var(--n);outline-offset:6px}
+.ix-play video{width:100%;height:100%;object-fit:cover;display:block}
+.ix-bar{position:absolute;left:12px;right:12px;top:10px;height:3px;border-radius:2px;background:rgba(255,255,255,.45);overflow:hidden}
+.ix-bar i{display:block;height:100%;width:0;background:#fff}
+.ix-who{position:absolute;left:12px;top:22px;display:flex;align-items:center;gap:8px;color:#fff;font:600 13px "DM Sans",system-ui,sans-serif;text-shadow:0 1px 4px rgba(0,0,0,.45)}
+.ix-who img{width:30px;height:30px;border-radius:50%;border:2px solid #fff}
+.ix-btn{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 8px 20px rgba(0,0,0,.2);transition:opacity .3s,transform .3s}
+.ix-btn::before{content:"";position:absolute;left:25px;top:19px;border-left:18px solid var(--n);border-top:12px solid transparent;border-bottom:12px solid transparent}
+.ix-play.playing .ix-btn{opacity:0;transform:scale(.6)}
+.ix-play.playing:hover .ix-btn{opacity:.7;transform:none}
+.ix-play.playing .ix-btn::before{left:22px;top:20px;width:6px;height:22px;border:0;background:var(--n);box-shadow:12px 0 0 var(--n)}
+.ix-story figcaption{margin-top:12px;text-align:center;font:600 12px "DM Sans",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+/* posts */
+.ix-posts{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(150px,17vw,240px);gap:clamp(8px,1.2vw,14px)}
+.ix-post{position:relative;display:block;overflow:hidden;border-radius:12px;background:#EAF6FC}
+.ix-post.tall{grid-row:span 2}.ix-post.wide{grid-column:span 2}
+.ix-post img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s var(--ease)}
+.ix-post::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(19,41,75,.35));opacity:0;transition:opacity .4s}
+.ix-post:hover img{transform:scale(1.06)}.ix-post:hover::after{opacity:1}
+.ix-post{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s var(--ease)}
+.ix.in .ix-post{opacity:1;transform:none}
+.ix.in .ix-post:nth-child(2){transition-delay:.05s}.ix.in .ix-post:nth-child(3){transition-delay:.1s}.ix.in .ix-post:nth-child(4){transition-delay:.15s}.ix.in .ix-post:nth-child(5){transition-delay:.2s}.ix.in .ix-post:nth-child(6){transition-delay:.25s}.ix.in .ix-post:nth-child(7){transition-delay:.3s}.ix.in .ix-post:nth-child(8){transition-delay:.35s}
+/* tablet */
+@media (max-width:900px){.ix-head{grid-template-columns:1fr 200px}.ix-phone{width:190px}.ix-posts{grid-template-columns:repeat(3,1fr)}.ix-post.wide{grid-column:span 2}}
+/* phone */
+@media (max-width:620px){
+  .ix-head{grid-template-columns:1fr;text-align:center}.ix-sub{margin-left:auto;margin-right:auto}
+  .ix-phone{display:none}
+  .ix-stories{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -5vw;padding:6px 5vw 14px;scrollbar-width:none}
+  .ix-stories::-webkit-scrollbar{display:none}
+  .ix-story{flex:0 0 58%;scroll-snap-align:center}
+  .ix-posts{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}
+  .ix-post.wide{grid-column:span 2}
+}
+@media (prefers-reduced-motion:reduce){.ix *{transition:none!important}.ix-story,.ix-post,.ix-phone{opacity:1!important;transform:none!important}}
+.ix-posts{grid-auto-flow:dense}

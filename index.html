@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="assets/css/atelier.css">
 <link rel="stylesheet" href="assets/css/reviews.css">
 <link rel="stylesheet" href="assets/css/visit.css">
+<link rel="stylesheet" href="assets/css/insta.css">
 <!-- decides before the page paints whether the opening film plays. REVIEW = true while Tanvee is reviewing: the film plays on every visit.
      Set REVIEW = false before the final publish so it plays on a visitor's first visit only (add #intro to the link to see it again).
      Never blocks the page for more than 5 s. -->
@@ -880,24 +881,64 @@
 </section>
 
 
-<!-- ============ 13. INSTAGRAM ============ -->
-<section class="insta" id="insta">
-  <div class="insta-copy">
-    <h2 class="sec-title">Follow the <em>fresh batches</em></h2>
-    <p><span class="k">New bakes, gelato drops</span> and weekend tastings — <span class="ki">first on Instagram</span>.</p>
-    <a class="btn btn-navy" href="https://www.instagram.com/delight.me.in/" target="_blank" rel="noopener">@delight.me.in</a>
+<!-- ============ CHAPTER 08 — INSTAGRAM (assets/css/insta.css + assets/js/insta.js) ============ -->
+<section class="insta ix" id="insta" aria-labelledby="ixTitle">
+  <div class="ix-head">
+    <div class="ix-copy">
+      <p class="ix-k">Chapter 08 · On Instagram</p>
+      <h2 class="ix-h" id="ixTitle">Follow the <em>fresh batches.</em></h2>
+      <p class="ix-sub">New bakes, gelato drops and weekend tastings — first on Instagram.</p>
+      <a class="ix-follow" href="https://www.instagram.com/delight.me.in/" target="_blank" rel="noopener"><img src="assets/img/logo-square.jpg" alt="" width="40" height="40"><span><b>@delight.me.in</b>Open our Instagram</span><i aria-hidden="true">→</i></a>
+    </div>
+    <!-- supporting phone: a peek at the profile grid -->
+    <div class="ix-phone" aria-hidden="true">
+      <div class="ix-screen">
+        <div class="ix-prof"><img src="assets/img/logo-square.jpg" alt=""><div><b>delight.me.in</b><span>Creamy Delight</span></div></div>
+        <div class="ix-mini">
+          <img src="assets/video/reel1.jpg" alt=""><img src="assets/img/ig-pizza-margherita.jpg" alt=""><img src="assets/video/reel3.jpg" alt="">
+          <img src="assets/img/custom-1.jpg" alt=""><img src="assets/img/ig-granola-plate.jpg" alt=""><img src="assets/img/custom-3.jpg" alt="">
+          <img src="assets/img/ig-pizza-veggie.jpg" alt=""><img src="assets/img/custom-4.jpg" alt=""><img src="assets/img/ig-desserts.jpg" alt="">
+        </div>
+      </div>
+    </div>
   </div>
-  <div class="phone">
-    <div class="phone-top"><img src="assets/img/logo.png" alt=""><b>delight.me.in</b></div>
-    <div class="bars"><i></i><i></i><i></i><i></i></div>
-    <div class="story-frames">
-      <img src="assets/img/cake-mango-v2.jpg" alt="Mango cake">
-      <img src="assets/img/gelato-cone-ferrero.png" alt="Ferrero Rocher gelato" style="object-fit:contain;background:#fff">
-      <img src="assets/img/jar-belgian.jpg" alt="Belgian chocolate jar">
-      <img src="assets/img/croissant-chocolate.jpg" alt="Chocolate croissant">
+
+  <div class="ix-block">
+    <p class="ix-lab"><span>Stories</span><i>Tap to play</i></p>
+    <div class="ix-stories" role="list">
+      <figure class="ix-story" role="listitem">
+        <button class="ix-play" aria-label="Play story: Healthy granola"><video muted playsinline loop preload="none" poster="assets/video/reel1.jpg"><source src="assets/video/reel1.webm" type="video/webm"><source src="assets/video/reel1.mp4" type="video/mp4"></video>
+          <span class="ix-bar"><i></i></span><span class="ix-who"><img src="assets/img/logo-square.jpg" alt="">delight.me.in</span><span class="ix-btn" aria-hidden="true"></span></button>
+        <figcaption>Healthy granola</figcaption>
+      </figure>
+      <figure class="ix-story" role="listitem">
+        <button class="ix-play" aria-label="Play story: Pizza, from the oven"><video muted playsinline loop preload="none" poster="assets/video/reel2.jpg"><source src="assets/video/reel2.webm" type="video/webm"><source src="assets/video/reel2.mp4" type="video/mp4"></video>
+          <span class="ix-bar"><i></i></span><span class="ix-who"><img src="assets/img/logo-square.jpg" alt="">delight.me.in</span><span class="ix-btn" aria-hidden="true"></span></button>
+        <figcaption>Pizza, from the oven</figcaption>
+      </figure>
+      <figure class="ix-story" role="listitem">
+        <button class="ix-play" aria-label="Play story: Desserts"><video muted playsinline loop preload="none" poster="assets/video/reel3.jpg"><source src="assets/video/reel3.webm" type="video/webm"><source src="assets/video/reel3.mp4" type="video/mp4"></video>
+          <span class="ix-bar"><i></i></span><span class="ix-who"><img src="assets/img/logo-square.jpg" alt="">delight.me.in</span><span class="ix-btn" aria-hidden="true"></span></button>
+        <figcaption>Desserts</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="ix-block">
+    <p class="ix-lab"><span>Posts</span><i>From our feed</i></p>
+    <div class="ix-posts">
+      <a class="ix-post tall" href="https://www.instagram.com/delight.me.in/" target="_blank" rel="noopener"><img src="assets/img/ig-granola-jar.jpg" alt="Healthy granola jar" loading="lazy"></a>
+      <a class="ix-post" href="https://www.instagram.com/delight.me.in/" target="_blank" rel="noopener"><img src="assets/img/custom-1.jpg" alt="Chocolate cake with fresh strawberries" loading="lazy"></a>
+      <a class="ix-post" href="https://www.instagram.com/delight.me.in/" target="_blank" rel="noopener"><img src="assets/img/ig-pizza-margherita.jpg" alt="Margherita pizza" loading="lazy"></a>
+      <a class="ix-post wide" href="https://www.instagram.com/delight.me.in/" target="_blank" rel="noopener"><img src="assets/img/ig-desserts.jpg" alt="Desserts being plated" loading="lazy"></a>
+      <a class="ix-post" href="https://www.instagram.com/delight.me.in/" target="_blank" rel="noopener"><img src="assets/img/custom-3.jpg" alt="Cream cake with mango piping" loading="lazy"></a>
+      <a class="ix-post" href="https://www.instagram.com/delight.me.in/" target="_blank" rel="noopener"><img src="assets/img/ig-pizza-veggie.jpg" alt="Veggie pizza, sliced" loading="lazy"></a>
+      <a class="ix-post" href="https://www.instagram.com/delight.me.in/" target="_blank" rel="noopener"><img src="assets/img/ig-granola-plate.jpg" alt="Granola on a plate" loading="lazy"></a>
+      <a class="ix-post" href="https://www.instagram.com/delight.me.in/" target="_blank" rel="noopener"><img src="assets/img/custom-4.jpg" alt="Caramel swirl cake" loading="lazy"></a>
     </div>
   </div>
 </section>
+
 </main>
 
 <!-- ============ FOOTER with hanging tags ============ -->
@@ -934,10 +975,11 @@
 <script src="assets/js/atelier.js"></script>
 <script src="assets/js/reviews.js"></script>
 <script src="assets/js/visit.js"></script>
+<script src="assets/js/insta.js"></script>
 <script>(function(){
   var M=['gelato-cup','cone','cupcake','cake-slice','cookie','bread','croissant','wheat'];
   var spots=[[3,8],[95,10],[2,55],[97,48],[6,94],[93,92],[50,3]];
-  ['#gelato','#healthy-cakes','#cookies','#breads','#burger','#menu','#cakes','#visit','#visit','#insta'].forEach(function(sel,k){
+  ['#gelato','#healthy-cakes','#cookies','#breads','#burger','#menu','#cakes','#visit'].forEach(function(sel,k){
     var sec=document.querySelector(sel); if(!sec) return;
     var d=document.createElement('div'); d.className='cd-drift'; d.setAttribute('aria-hidden','true');
     d.innerHTML=spots.map(function(p,i){return '<img src="assets/deco/motif-'+M[(i+k)%M.length]+'.svg" alt="" style="--x:'+p[0]+'%;--y:'+p[1]+'%;--d:'+(-i*1.3)+'s">';}).join('');
