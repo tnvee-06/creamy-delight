@@ -166,6 +166,7 @@ function iconFor(it, cat){
   return `<span class="m-ic" aria-hidden="true"><svg viewBox="0 0 40 40">${ICON[k](flav(it.n))}</svg></span>`;
 }
 
+const GSTAR = '<svg class="gstar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#F2C14E" stroke="#B8860B" stroke-width="1.2" stroke-linejoin="round"/></svg>';
 const DOT_COLOURS = ['#DC7178','#A64F82','#DA3D58','#AC4B55','#13294B','#7FB6D6'];
 
 let activeCat = 'Healthy Cakes';   // start on one category so the page stays short; 'All' shows everything
@@ -187,7 +188,7 @@ function renderMenu(){
       const pic = iconFor(it, g.cat);
       const key = encodeURIComponent(g.cat+'|'+it.n);
       html += `<div class="m-item" style="animation-delay:${Math.min(i,20)*25}ms">${pic}
-        <p class="m-name">${it.n}${it.badge?`<span class="badge">${it.badge}</span>`:''}${it.d?`<small>${it.d}</small>`:''}</p>
+        <p class="m-name">${it.n}${it.badge?`<span class="badge${it.badge==='Best-seller'?' best':''}">${it.badge==='Best-seller'?GSTAR:''}${it.badge}</span>`:''}${it.d?`<small>${it.d}</small>`:''}</p>
         <span class="m-price">${price}</span>
         <button class="m-add" data-key="${key}" aria-label="Add ${it.n} to order">+</button></div>`;
       i++;
@@ -255,7 +256,8 @@ const GELATO = [
   const gel = MENU[1].items.filter(x=>x.gel);
   const cols = {'Pistachio':'#B9D98C','Blueberry Cheesecake':'#B7A6DA','Hazelnut':'#D8B796','Ferrero Rocher':'#9A6A45','Snickers':'#B07A4E','Black Forest':'#8E3346','Golden Vanilla':'#F6E3B4','Roasted Almond':'#EAD3AE','Vegan Chocolate':'#6E4A33',
     'Otto Caramel Biscotto':'#D79A4E','Strawberry':'#F4A3B4','Forest Berry':'#C4577A','Coffee Caramel':'#A27B5C','Mango':'#F6B94A','Yogurt Amarena Cherry':'#F1D3DA','Custard Apple':'#EDE3C4','Jamun':'#7E4A8E'};
-  const tub = (x,i)=>`<button class="gl-scoop" style="--c:${cols[x.n]||'#F3E1C0'};--i:${i}" data-n="${x.n}" data-p="${x.p}" aria-pressed="false"><span class="gl-pan"><span class="gl-mound"></span></span><span class="gl-nm">${x.n}</span></button>`;
+  const cones = {"Pistachio": "pistachio", "Ferrero Rocher": "ferrero", "Golden Vanilla": "golden-vanilla", "Blueberry Cheesecake": "blueberry-cheesecake", "Hazelnut": "hazelnut", "Black Forest": "black-forest", "Roasted Almond": "almond", "Vegan Chocolate": "vegan-chocolate", "Otto Caramel Biscotto": "otto", "Strawberry": "strawberry", "Forest Berry": "forest-berry", "Yogurt Amarena Cherry": "amarena", "Jamun": "jamun"};
+  const tub = (x,i)=>`<button class="gl-scoop" style="--c:${cols[x.n]||'#F3E1C0'};--i:${i}" data-n="${x.n}" data-p="${x.p}" aria-pressed="false"><span class="gl-cone">${cones[x.n]?`<img src="assets/img/gelato-cone-${cones[x.n]}.png" alt="" loading="lazy">`:`<span class="gl-draw"><i></i><b></b></span>`}</span><span class="gl-nm">${x.n}</span></button>`;
   $('#glSig').innerHTML = gel.filter(x=>x.p===175).map(tub).join('');
   $('#glCls').innerHTML = gel.filter(x=>x.p===150).map((x,i)=>tub(x,i+9)).join('');
   const gl = $('#gl'), info = $('#glInfo');
@@ -277,7 +279,7 @@ const GELATO = [
    ========================================================= */
 const counterCakes = MENU[0].items.filter(c=>c.img && c.sizes);
 $('#cakeTrack').innerHTML = counterCakes.map((c,i)=>`${i===1?'<div class="ck-rail">':''}<article class="cake-card${i===0?' ck-feature':''}" data-i="${i}">
-   <div class="ph"><img src="assets/img/${c.img}" alt="${c.n}" loading="lazy"></div>
+   <div class="ph">${c.badge==='Best-seller'?`<span class="ck-best">${GSTAR}Best-seller</span>`:''}<img src="assets/img/${c.img}" alt="${c.n}" loading="lazy"></div>
    <h3>${c.n}</h3><p>${c.d}</p>
    <div class="size-toggle">${c.sizes.map((s,j)=>`<button data-j="${j}" class="${j===1?'on':''}">${s[0]}</button>`).join('')}</div>
    <div class="cake-row"><span class="price">${rupees(c.sizes[1][1])}</span><button class="add">Add +</button></div></article>`).join('') + '</div>';

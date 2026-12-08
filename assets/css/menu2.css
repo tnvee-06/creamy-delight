@@ -145,3 +145,46 @@ body{background:#EAF6FC!important;background-image:
   .menu-list{grid-template-columns:1fr!important;max-width:640px!important}
 }
 @media (max-width:820px){.brd-list::before{display:none}}
+
+/* ===== gelateria v2: real cones, price board ===== */
+.gl-row{grid-template-columns:110px 1fr}
+.gl-cone{display:flex;align-items:flex-end;justify-content:center;height:118px;transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+.gl-cone img{height:100%;width:auto;filter:drop-shadow(0 8px 8px rgba(19,41,75,.18))}
+.gl-scoop:hover .gl-cone{transform:translateY(-4px)}
+.gl-scoop[aria-pressed="true"] .gl-cone{transform:translateY(-8px) scale(1.12)}
+.gl-draw{position:relative;width:46px;height:110px}
+.gl-draw i{position:absolute;left:4px;right:4px;top:22px;height:38px;border-radius:50% 50% 40% 40%/65% 65% 35% 35%;background:var(--c);box-shadow:inset -5px -5px 0 rgba(0,0,0,.08),inset 5px 4px 0 rgba(255,255,255,.35)}
+.gl-draw b{position:absolute;left:9px;right:9px;top:52px;bottom:0;background:linear-gradient(90deg,#E3A85A,#C98A40);clip-path:polygon(0 0,100% 0,50% 100%)}
+.gl-draw::before{content:"";position:absolute;left:50%;top:0;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:repeating-linear-gradient(45deg,#F2B451 0 3px,#E09A35 3px 5px)}
+/* price board like a real billing counter */
+.gl-bill{margin:20px clamp(14px,3vw,34px) 0;padding:18px clamp(14px,2.4vw,26px) 14px;border-radius:12px;background:#13294B;color:#F8F0E0;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 0 0 7px #13294B,inset 0 0 0 8px rgba(248,240,224,.25)}
+.gl-bill-h{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:0 0 10px;padding-bottom:10px;border-bottom:1px dashed rgba(248,240,224,.35)}
+.gl-bill-h span{font:600 12px/1 "DM Sans",system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase}
+.gl-bill-h i{font:italic 400 15px "Bodoni Moda",Georgia,serif;color:#F6D2D5}
+.gl-bill table{width:100%;border-collapse:collapse;font-family:"DM Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.gl-bill th,.gl-bill td{padding:10px 6px;text-align:right;white-space:nowrap}
+.gl-bill thead th{font:600 11px/1.2 "DM Sans",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#BFE2F5;border-bottom:1px solid rgba(248,240,224,.2)}
+.gl-bill thead small{display:block;font-size:9.5px;letter-spacing:.14em;opacity:.7;margin-top:2px}
+.gl-bill tbody th{text-align:left;font:500 18px "Bodoni Moda",Georgia,serif;color:#fff}
+.gl-bill tbody td{font-size:16px;font-weight:600}
+.gl-bill tbody tr + tr th,.gl-bill tbody tr + tr td{border-top:1px dashed rgba(248,240,224,.25)}
+.gl-bill td:nth-child(2){color:#F2C14E}
+.gl-bill-f{margin:8px 0 0;font:400 12px "DM Sans",system-ui,sans-serif;opacity:.7;text-align:right}
+@media (max-width:1000px){.gl-row{grid-template-columns:1fr;gap:6px}.gl-lab{text-align:left}}
+@media (max-width:560px){
+  .gl-cone{height:104px}
+  .gl-bill th,.gl-bill td{padding:9px 3px}
+  .gl-bill tbody th{font-size:15px}.gl-bill tbody td{font-size:13.5px}
+  .gl-bill thead th{font-size:9.5px;letter-spacing:.06em}
+}
+
+/* ===== golden best-seller stars ===== */
+.gstar{width:14px;height:14px;display:inline-block;vertical-align:-2px;margin-right:4px;filter:drop-shadow(0 0 3px rgba(242,193,78,.7));animation:twinkleStar 2.4s ease-in-out infinite}
+@keyframes twinkleStar{50%{transform:scale(1.18) rotate(8deg)}}
+.badge.best{background:#FFF4D6!important;color:#8A5A00!important;box-shadow:inset 0 0 0 1px rgba(184,134,11,.35)}
+.ck-best{position:absolute;z-index:2;left:10px;top:10px;display:inline-flex;align-items:center;padding:6px 11px;border-radius:99px;background:#FFF4D6;color:#8A5A00;font:700 11px "DM Sans",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 6px 14px rgba(19,41,75,.15)}
+.cake-card .ph{position:relative}
+.best-pill{display:inline-flex;align-items:center;margin-top:6px;padding:5px 10px;border-radius:99px;background:rgba(255,244,214,.95);color:#8A5A00!important}
+@media (prefers-reduced-motion:reduce){.gstar{animation:none}}
+@media (min-width:761px){.gl-bill{max-width:620px;margin-left:auto;margin-right:auto}}
